@@ -32,7 +32,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-[100svh] items-end">
+    <section ref={sectionRef} className="relative flex min-h-[100svh] items-start">
       <div className="absolute inset-0">
         <SkeletonImage
           src="/images/pic_20260519165228_02157.jpg.jpeg"
@@ -44,7 +44,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="relative z-10 w-full pb-16 pt-28 sm:pb-20 sm:pt-36">
+      <div className="relative z-10 w-full pb-16 pt-16 sm:pt-20">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <motion.div
             className="max-w-xl"
@@ -66,6 +66,15 @@ export function Hero() {
               >
                 Where next?
               </motion.h1>
+              <motion.p
+                variants={staggerItem}
+                className="mt-3 max-w-sm text-sm leading-snug text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] sm:text-base"
+              >
+                Quiet power. Long range.
+                <span className="mt-1 block">
+                  Electric cars, ready for Ghana’s roads.
+                </span>
+              </motion.p>
 
               <motion.div
                 variants={staggerItem}
