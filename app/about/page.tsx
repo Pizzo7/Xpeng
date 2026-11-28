@@ -90,7 +90,7 @@ export default function AboutPage() {
               >
                 <TiltCard
                   as="article"
-                  className="h-full border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8"
+                  className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8"
                 >
                   <p className="text-xs uppercase tracking-brand text-gold">
                     {count} model{count === 1 ? "" : "s"}
@@ -128,7 +128,7 @@ export default function AboutPage() {
             >
               <TiltCard
                 as="article"
-                className="flex h-full flex-col border border-silver/15 bg-ink-soft p-5 transition-colors hover:border-gold/40 sm:p-6"
+                className="flex h-full flex-col border border-transparent bg-ink-soft p-5 transition-colors hover:border-gold/40 sm:p-6"
               >
                 <p className="text-xs uppercase tracking-brand text-gold">
                   {model.category.toUpperCase()}
@@ -165,7 +165,7 @@ export default function AboutPage() {
             >
               <TiltCard
                 as="article"
-                className="h-full border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40"
+                className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40"
               >
                 <h3 className="font-display text-2xl text-mist">{pillar.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-mist-dim">
@@ -183,7 +183,7 @@ export default function AboutPage() {
         </Stagger>
 
         <Reveal direction="right" className="mt-16">
-          <TiltCard className="border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
             <h3 className="font-display text-2xl text-mist sm:text-3xl">
               Serving customers across Ghana
             </h3>

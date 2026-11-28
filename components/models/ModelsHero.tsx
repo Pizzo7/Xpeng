@@ -48,13 +48,12 @@ export function ModelsHero() {
             alt={`${featured?.name ?? "XPENG"} lineup visual`}
             fill
             priority
-            quality={80}
             className="object-contain object-right object-bottom p-6 sm:p-10 md:p-14"
             sizes="100vw"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30" />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[78svh] max-w-content flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8">
@@ -67,17 +66,17 @@ export function ModelsHero() {
               transition: { staggerChildren: 0.12, delayChildren: 0.08 },
             },
           }}
-          className="max-w-2xl"
+          className="max-w-2xl [text-shadow:0_2px_16px_rgba(0,0,0,0.55)]"
         >
           <motion.h1
             variants={staggerItem}
-            className="font-display text-3xl leading-[1.05] text-white sm:text-5xl md:text-6xl"
+            className="font-display text-4xl leading-[1.12] text-balance text-white sm:text-5xl md:text-6xl"
           >
             {models.headline}
           </motion.h1>
           <motion.p
             variants={staggerItem}
-            className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base md:text-lg"
+            className="mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg"
           >
             {models.subheadline}
           </motion.p>
@@ -100,13 +99,13 @@ export function ModelsHero() {
               href="/test-drive"
               variant="secondary"
               size="lg"
-              className="w-full border-white/45 text-white hover:border-white hover:bg-white/10 sm:w-auto"
+              className="w-full !border-white/80 !text-white hover:!border-gold hover:!bg-white/10 sm:w-auto"
             >
               Book a Test Drive
             </Button>
           </motion.div>
           {featured ? (
-            <motion.p variants={staggerItem} className="mt-6 text-sm text-white/65">
+            <motion.p variants={staggerItem} className="mt-6 text-base text-white">
               Featured:{" "}
               <Link
                 href={featured.href}

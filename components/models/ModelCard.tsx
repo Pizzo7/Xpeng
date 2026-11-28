@@ -16,13 +16,13 @@ export function ModelCard({ model }: ModelCardProps) {
   return (
     <TiltCard
       as="article"
-      className="group relative h-full overflow-hidden rounded-sm border border-silver/15 bg-ink-soft"
+      className="group relative h-full overflow-hidden rounded-sm border border-transparent bg-ink-soft"
     >
       <Link
         href={model.href}
         className="flex h-full cursor-pointer flex-col outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-black">
+        <div className="relative aspect-[16/10] overflow-hidden bg-ink-muted">
           <SkeletonImage
             src={model.poster}
             alt={`${model.fullName} visual`}
@@ -46,10 +46,10 @@ export function ModelCard({ model }: ModelCardProps) {
             </p>
           </div>
 
-          <dl className="mt-auto grid grid-cols-3 gap-1.5 border-t border-silver/10 pt-4 sm:gap-2">
+          <dl className="mt-auto grid grid-cols-3 gap-1.5 border-t border-transparent pt-4 sm:gap-2">
             {model.highlights.map((item) => (
               <div key={item.label} className="min-w-0">
-                <dt className="text-[10px] uppercase tracking-brand text-silver">
+                <dt className="text-xs uppercase tracking-brand text-mist-dim">
                   {item.label}
                 </dt>
                 <dd className="mt-1 break-words text-[11px] leading-snug text-mist sm:text-xs">

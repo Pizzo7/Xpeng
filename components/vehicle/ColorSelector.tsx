@@ -19,7 +19,7 @@ export function ColorSelector({ colors }: ColorSelectorProps) {
 
   return (
     <div className="space-y-5">
-      <MediaReveal className="relative aspect-[16/10] overflow-hidden rounded-sm bg-black">
+      <MediaReveal className="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink-muted shadow-card">
         <AnimatePresence mode="wait">
           <motion.div
             key={active.id}
@@ -61,7 +61,7 @@ export function ColorSelector({ colors }: ColorSelectorProps) {
                   onClick={() => setSelected(color.id)}
                   className={[
                     "h-9 w-9 cursor-pointer rounded-full border-2 transition-colors",
-                    checked ? "border-gold" : "border-silver/40",
+                    checked ? "border-gold" : "border-transparent",
                   ].join(" ")}
                   style={{ backgroundColor: color.hex }}
                 />

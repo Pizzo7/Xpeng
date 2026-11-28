@@ -8,7 +8,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Official XPENG mark (white on dark).
+ * Official XPENG mark, drawn in black for the white page.
  */
 export function BrandLogo({
   className = "relative h-9 w-[168px]",
@@ -21,7 +21,7 @@ export function BrandLogo({
         fill
         priority
         sizes="168px"
-        className="object-contain object-left"
+        className="object-contain object-left brightness-0"
       />
     </div>
   );

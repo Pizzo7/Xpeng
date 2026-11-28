@@ -97,7 +97,7 @@ export function NavDropdown({
             transition={{ duration: durations.fast, ease: easeOut }}
             className="absolute left-1/2 top-full z-50 w-40 -translate-x-1/2 pt-3"
           >
-            <div className="overflow-hidden rounded border border-silver/20 bg-ink-soft shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]">
+            <div className="overflow-hidden rounded border border-transparent bg-ink-soft shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]">
               {items.map((item) => {
                 const itemActive =
                   pathname === item.href ||

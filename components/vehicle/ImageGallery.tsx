@@ -29,7 +29,7 @@ export function ImageGallery({ items }: ImageGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <MediaReveal className="relative aspect-[16/10] overflow-hidden rounded-sm bg-black">
+      <MediaReveal className="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink-muted shadow-card">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.src}
@@ -57,7 +57,7 @@ export function ImageGallery({ items }: ImageGalleryProps) {
               type="button"
               aria-label="Previous image"
               onClick={goPrev}
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:left-4"
+              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:left-4"
               whileHover={pressPresets.icon.whileHover}
               whileTap={pressPresets.icon.whileTap}
               transition={transitions.button}
@@ -70,7 +70,7 @@ export function ImageGallery({ items }: ImageGalleryProps) {
               type="button"
               aria-label="Next image"
               onClick={goNext}
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:right-4"
+              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:right-4"
               whileHover={pressPresets.icon.whileHover}
               whileTap={pressPresets.icon.whileTap}
               transition={transitions.button}
@@ -95,7 +95,7 @@ export function ImageGallery({ items }: ImageGalleryProps) {
               aria-selected={active === index}
               onClick={() => setActive(index)}
               className={[
-                "relative aspect-video w-full cursor-pointer overflow-hidden rounded-sm border bg-black",
+                "relative aspect-video w-full cursor-pointer overflow-hidden rounded-sm border bg-ink-muted",
                 active === index
                   ? "border-gold"
                   : "border-transparent opacity-70 hover:opacity-100",

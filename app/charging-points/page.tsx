@@ -40,7 +40,7 @@ export default function ChargingPointsPage() {
               key={point.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <TiltCard className="flex h-full flex-col border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40">
+              <TiltCard className="flex h-full flex-col border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40">
                 <p className="text-xs uppercase tracking-brand text-gold">
                   {point.city}
                 </p>

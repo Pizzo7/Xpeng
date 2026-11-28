@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CinematicVideo } from "@/components/media/CinematicVideo";
+import { SkeletonImage } from "@/components/media/SkeletonImage";
 import { Button } from "@/components/ui/Button";
 import { easeOut, staggerItem, useIsSmallScreen } from "@/lib/motion";
 
@@ -34,22 +34,20 @@ export function Hero() {
   return (
     <section ref={sectionRef} className="relative flex min-h-[100svh] items-end">
       <div className="absolute inset-0">
-        <CinematicVideo
-          src="/videos/hero-page.mp4"
-          poster="/videos/posters/hero-page.jpg"
-          alt="XPENG driving in Ghana"
-          className="h-full w-full"
-          autoPlayWhenAllowed
+        <SkeletonImage
+          src="/images/pic_20260519165228_02157.jpg.jpeg"
+          alt="XPENG GX beside a reflecting pool"
+          fill
           priority
-          loop
+          sizes="100vw"
+          className="object-cover"
         />
       </div>
 
-      {/* CHANGE 1: lighter gradient + much less padding = smaller dark area */}
-      <div className="relative z-10 w-full bg-gradient-to-t from-black/80 via-black/30 to-transparent pb-20 pt-24 sm:pb-20 md:pb-24">
+      <div className="relative z-10 w-full pb-16 pt-28 sm:pb-20 sm:pt-36">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <motion.div
-            className="max-w-md"
+            className="max-w-xl"
             style={{ opacity: copyOpacity, y: copyY }}
           >
             <motion.div
@@ -62,32 +60,24 @@ export function Hero() {
                 },
               }}
             >
-              {/* CHANGE 3: smaller headline */}
               <motion.h1
                 variants={staggerItem}
-                className="font-display text-[1.85rem] leading-[1.05] text-balance text-white sm:text-4xl md:text-5xl"
+                className="font-display text-4xl leading-[1.12] text-balance text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl"
               >
                 Where next?
               </motion.h1>
-
-              <motion.p
-                variants={staggerItem}
-                className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base"
-              >
-                Explore the XPENG lineup in Ghana.
-              </motion.p>
 
               <motion.div
                 variants={staggerItem}
                 className="mt-6 flex flex-wrap items-center gap-4 sm:gap-5"
                 transition={{ duration: 0.55, ease: easeOut }}
               >
-                <Button href="/models" variant="gold" size="md">
+                <Button href="/models" variant="gold" size="md" className="!text-black">
                   Explore Models
                 </Button>
                 <Link
                   href="/about"
-                  className="text-sm text-white/80 underline-offset-4 transition hover:text-white hover:underline"
+                  className="text-base font-medium text-white underline-offset-4 [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] transition hover:underline"
                 >
                   About Us
                 </Link>

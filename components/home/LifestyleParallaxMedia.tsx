@@ -18,7 +18,7 @@ export function LifestyleParallaxMedia({
   alt,
 }: LifestyleParallaxMediaProps) {
   return (
-    <ParallaxFrame className="aspect-video bg-black" distance={40}>
+    <ParallaxFrame className="aspect-video bg-ink-muted" distance={40}>
       <InViewVideo
         src={video}
         poster={poster}

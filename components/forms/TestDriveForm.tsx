@@ -78,7 +78,7 @@ export function TestDriveForm() {
     return (
       <PopIn>
         <div
-          className="rounded-sm border border-gold/40 bg-ink-soft p-8"
+          className="rounded-sm border border-gold/40 bg-ink-soft p-8 shadow-card"
           role="status"
         >
           <h3 className="font-display text-2xl text-mist">Request received</h3>

@@ -33,23 +33,12 @@ const config: Config = {
         "surface-hover": "var(--surface-hover)",
       },
       fontFamily: {
-        display: [
-          "Cormorant Garamond",
-          "Georgia",
-          "Times New Roman",
-          "serif",
-        ],
-        sans: [
-          "Outfit",
-          "Segoe UI",
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif",
-        ],
+        display: ["Lato", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
+        sans: ["Lato", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
       },
       spacing: {
-        section: "6rem",
-        "section-sm": "4rem",
+        section: "2.25rem",
+        "section-sm": "1.25rem",
       },
       maxWidth: {
         content: "72rem",

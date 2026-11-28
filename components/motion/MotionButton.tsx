@@ -11,7 +11,7 @@ type Size = "sm" | "md" | "lg";
 const variantClasses: Record<Variant, string> = {
   primary: "bg-mist text-ink hover:opacity-90 border border-transparent",
   secondary:
-    "bg-transparent text-mist border border-silver/40 hover:border-mist hover:bg-surface-hover",
+    "bg-transparent text-mist border border-transparent hover:border-gold hover:bg-surface-hover",
   ghost: "bg-transparent text-mist hover:bg-surface-hover border border-transparent",
   gold: "bg-gold text-on-gold hover:bg-gold-soft border border-transparent",
 };

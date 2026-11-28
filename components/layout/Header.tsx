@@ -36,10 +36,10 @@ export function Header() {
   return (
     <motion.header
       className={[
-        "sticky top-0 z-50 border-b backdrop-blur-md",
+        "sticky top-0 z-50 border-b shadow-[0_8px_30px_-18px_rgba(14,14,14,0.25)] backdrop-blur-md",
         scrolled
-          ? "border-silver/25 bg-header"
-          : "border-silver/15 bg-header-top",
+          ? "border-transparent bg-header"
+          : "border-transparent bg-header-top",
       ].join(" ")}
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -108,7 +108,7 @@ export function Header() {
           </Button>
           <motion.button
             type="button"
-            className="relative z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-silver/30 text-mist sm:h-10 sm:w-10 lg:hidden"
+            className="relative z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-transparent text-mist sm:h-10 sm:w-10 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"

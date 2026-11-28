@@ -40,7 +40,7 @@ export default function ServicesPage() {
               key={item.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <TiltCard className="h-full border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+              <TiltCard className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
                 <h2 className="font-display text-2xl text-mist">{item.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-mist-dim">
                   {item.description}
@@ -51,7 +51,7 @@ export default function ServicesPage() {
         </Stagger>
 
         <Reveal>
-          <TiltCard className="border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
             <p className="text-xs uppercase tracking-brand text-gold">
               Book service
             </p>

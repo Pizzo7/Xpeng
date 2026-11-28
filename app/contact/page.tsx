@@ -37,7 +37,7 @@ export default function ContactPage() {
 
           <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
             <Reveal direction="left" className="h-full min-h-0">
-              <TiltCard className="h-full border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+              <TiltCard className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
                 <div className="flex h-full min-h-[22rem] flex-col justify-between gap-6">
                   <div className="space-y-6">
                     <div>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                         href={location.mapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex cursor-pointer items-center justify-center rounded-sm border border-silver/40 bg-transparent px-6 py-3 text-sm font-medium tracking-wide text-mist transition-colors hover:border-mist hover:bg-surface-hover"
+                        className="inline-flex cursor-pointer items-center justify-center rounded-sm border border-transparent bg-transparent px-6 py-3 text-sm font-medium tracking-wide text-mist transition-colors hover:border-gold hover:bg-surface-hover"
                       >
                         Get directions
                       </a>
@@ -90,7 +90,7 @@ export default function ContactPage() {
 
             <Stagger className="grid h-full min-h-0 grid-rows-3 gap-3">
               <StaggerItem direction="right" className="min-h-0 h-full">
-                <TiltCard className="h-full border border-silver/15 bg-ink-soft px-6 py-4 transition-colors hover:border-gold/40">
+                <TiltCard className="h-full border border-transparent bg-ink-soft px-6 py-4 transition-colors hover:border-gold/40">
                   <div className="flex h-full flex-col justify-center">
                     <p className="text-xs uppercase tracking-brand text-gold">
                       Phone
@@ -105,7 +105,7 @@ export default function ContactPage() {
                 </TiltCard>
               </StaggerItem>
               <StaggerItem direction="left" className="min-h-0 h-full">
-                <TiltCard className="h-full border border-silver/15 bg-ink-soft px-6 py-4 transition-colors hover:border-gold/40">
+                <TiltCard className="h-full border border-transparent bg-ink-soft px-6 py-4 transition-colors hover:border-gold/40">
                   <div className="flex h-full flex-col justify-center">
                     <p className="text-xs uppercase tracking-brand text-gold">
                       WhatsApp
@@ -117,7 +117,7 @@ export default function ContactPage() {
                 </TiltCard>
               </StaggerItem>
               <StaggerItem direction="right" className="min-h-0 h-full">
-                <TiltCard className="h-full border border-silver/15 bg-ink-soft px-6 py-4 transition-colors hover:border-gold/40">
+                <TiltCard className="h-full border border-transparent bg-ink-soft px-6 py-4 transition-colors hover:border-gold/40">
                   <div className="flex h-full flex-col justify-center">
                     <p className="text-xs uppercase tracking-brand text-gold">
                       Email

@@ -21,7 +21,7 @@ export function Accordion({ items }: AccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-silver/15 border-y border-silver/15">
+    <div className="divide-y divide-transparent border-y border-transparent">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const panelId = `faq-panel-${index}`;

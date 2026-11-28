@@ -18,7 +18,7 @@ export function FeatureHighlights({ features }: FeatureHighlightsProps) {
         >
           <TiltCard
             as="article"
-            className="h-full border border-silver/15 bg-ink-soft p-6"
+            className="h-full border border-transparent bg-ink-soft p-6"
           >
             <div className="flex h-full flex-col">
               <h3 className="font-display text-xl text-mist">{feature.title}</h3>

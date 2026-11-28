@@ -136,7 +136,7 @@ export function CinematicVideo({
       <button
         type="button"
         onClick={toggle}
-        className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-sm border border-white/30 bg-black/75 px-3.5 py-2 text-sm font-medium text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-black/90 sm:bottom-5 sm:right-5 sm:px-4"
+        className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-sm border border-transparent bg-black/75 px-3.5 py-2 text-sm font-medium text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-black/90 sm:bottom-5 sm:right-5 sm:px-4"
         aria-label={playing ? "Pause video" : "Play video"}
       >
         <span aria-hidden className="text-white">

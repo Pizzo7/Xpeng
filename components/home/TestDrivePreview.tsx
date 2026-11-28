@@ -5,9 +5,9 @@ import { site } from "@/lib/data";
 
 export function TestDrivePreview() {
   return (
-    <section className="py-section-sm sm:py-section bg-ink-soft border-y border-white/5">
+    <section className="py-section-sm sm:py-section bg-ink-soft border-y border-transparent">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <Reveal direction="left">
             <div>
               <p className="mb-3 text-xs uppercase tracking-brand text-gold">
@@ -25,7 +25,7 @@ export function TestDrivePreview() {
             </div>
           </Reveal>
           <Reveal delay={0.1} direction="right">
-            <TiltCard className="space-y-4 border border-silver/15 bg-ink p-6 transition-colors hover:border-gold/40">
+            <TiltCard className="space-y-4 border border-transparent bg-ink p-6 transition-colors hover:border-gold/40">
               <p className="text-sm text-mist-dim">
                 Call {site.phone} · WhatsApp {site.whatsapp}
               </p>

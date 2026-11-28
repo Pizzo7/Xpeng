@@ -126,7 +126,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
           <motion.aside
             key="mobile-drawer"
             id="mobile-nav"
-            className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-[min(100%,20rem)] flex-col border-l border-silver/20 bg-ink-soft lg:hidden"
+            className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-[min(100%,20rem)] flex-col border-l border-transparent bg-ink-soft lg:hidden"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -135,11 +135,11 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
             aria-modal="true"
             aria-label="Mobile navigation"
           >
-            <div className="flex items-center justify-between border-b border-silver/15 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-transparent px-5 py-4">
               <p className="text-sm tracking-wide text-mist-dim">Menu</p>
               <motion.button
                 type="button"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-silver/30 text-mist"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-transparent text-mist"
                 aria-label="Close menu"
                 onClick={onClose}
                 whileHover={pressPresets.icon.whileHover}

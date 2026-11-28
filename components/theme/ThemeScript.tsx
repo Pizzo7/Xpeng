@@ -1,8 +1,8 @@
 /**
- * Force dark brand theme before paint (clears any old light preference).
+ * Keep the white page theme before paint.
  */
 export function ThemeScript() {
-  const code = `(function(){try{localStorage.removeItem('xpeng-ghana-theme');}catch(e){}document.documentElement.setAttribute('data-theme','dark');})();`;
+  const code = `(function(){try{localStorage.removeItem('xpeng-ghana-theme');}catch(e){}document.documentElement.setAttribute('data-theme','light');})();`;
 
   return (
     <script

@@ -81,8 +81,8 @@ export function ModelShowcase({
   const usingVideo = Boolean(spinVideo && showVideo);
 
   return (
-    <div className="overflow-hidden rounded-sm border border-silver/15 bg-ink-soft">
-      <MediaReveal className="relative aspect-[16/9] bg-black sm:aspect-[16/10]">
+    <div className="overflow-hidden rounded-sm border border-transparent bg-ink-soft shadow-card">
+      <MediaReveal className="relative aspect-[16/9] bg-ink-muted sm:aspect-[16/10]">
         {usingVideo && spinVideo ? (
           <video
             key={spinVideo}
@@ -121,7 +121,7 @@ export function ModelShowcase({
         ) : null}
       </MediaReveal>
 
-      <div className="grid gap-5 border-t border-silver/15 p-4 sm:gap-6 sm:p-6 md:grid-cols-2 md:items-center md:gap-8">
+      <div className="grid gap-5 border-t border-transparent p-4 sm:gap-6 sm:p-6 md:grid-cols-2 md:items-center md:gap-8">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {activeColor ? (
@@ -140,7 +140,7 @@ export function ModelShowcase({
                   "cursor-pointer rounded-sm border px-2.5 py-1 text-xs uppercase tracking-brand transition-colors",
                   usingVideo
                     ? "border-gold bg-gold/10 text-gold"
-                    : "border-silver/40 text-mist-dim hover:border-gold hover:text-gold",
+                    : "border-transparent text-mist-dim hover:border-gold hover:text-gold",
                 ].join(" ")}
               >
                 360°
@@ -174,7 +174,7 @@ export function ModelShowcase({
                       onClick={() => selectColor(color.id)}
                       className={[
                         "h-8 w-8 cursor-pointer rounded-full border-2 transition-colors sm:h-9 sm:w-9",
-                        checked ? "border-gold" : "border-silver/40",
+                        checked ? "border-gold" : "border-transparent",
                       ].join(" ")}
                       style={{ backgroundColor: color.hex }}
                     />
@@ -207,10 +207,10 @@ export function ModelShowcase({
                         setShowVideo(false);
                       }}
                       className={[
-                        "relative h-12 w-[4.5rem] cursor-pointer overflow-hidden rounded-sm border bg-black sm:h-14 sm:w-24",
+                        "relative h-12 w-[4.5rem] cursor-pointer overflow-hidden rounded-sm border bg-ink-muted sm:h-14 sm:w-24",
                         selected
                           ? "border-gold"
-                          : "border-silver/25 opacity-80 hover:opacity-100",
+                          : "border-transparent opacity-80 hover:opacity-100",
                       ].join(" ")}
                     >
                       <SkeletonImage
@@ -228,7 +228,7 @@ export function ModelShowcase({
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-silver/10 pt-5 md:items-end md:border-t-0 md:pt-0 md:text-right">
+        <div className="flex flex-col gap-4 border-t border-transparent pt-5 md:items-end md:border-t-0 md:pt-0 md:text-right">
           <div>
             <p className="text-xs uppercase tracking-brand text-gold">From</p>
             <p className="mt-1 break-words font-display text-2xl leading-none text-mist sm:text-3xl md:text-4xl">

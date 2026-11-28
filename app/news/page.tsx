@@ -33,7 +33,7 @@ export default function NewsPage() {
               key={article.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <TiltCard className="border border-silver/15 bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+              <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
                 <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-brand">
                   <span className="text-gold">{article.category}</span>
                   <span className="text-silver">{article.date}</span>

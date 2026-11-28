@@ -144,8 +144,8 @@ export function ModelFinder() {
                 className={[
                   "cursor-pointer rounded border px-3 py-2 text-sm tracking-wide transition-colors duration-75",
                   selected
-                    ? "border-mist bg-mist text-ink"
-                    : "border-silver/30 bg-transparent text-mist-dim hover:border-gold hover:bg-gold/15 hover:text-mist",
+                    ? "border-transparent bg-mist text-ink"
+                    : "border-transparent bg-transparent text-mist-dim hover:border-gold hover:bg-gold/15 hover:text-mist",
                 ].join(" ")}
                 whileHover={{ scale: 1.06, y: -2 }}
                 whileTap={{ scale: 0.96 }}
@@ -157,7 +157,7 @@ export function ModelFinder() {
           })}
         </div>
 
-        <div className="relative mt-10 overflow-hidden rounded border border-silver/15 bg-black">
+        <div className="relative mt-6 overflow-hidden rounded border border-transparent bg-ink-muted shadow-card">
           <div
             ref={mediaRef}
             className="relative aspect-[16/9] sm:aspect-[21/9]"
@@ -174,7 +174,7 @@ export function ModelFinder() {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.55, ease: easeOut }}
-                className="absolute inset-0 bg-black"
+                className="absolute inset-0 bg-ink-muted"
               >
                 {spinVideo ? (
                   <>
@@ -231,7 +231,7 @@ export function ModelFinder() {
                   href={active.href}
                   variant="secondary"
                   size="sm"
-                  className="w-full rounded sm:w-auto"
+                  className="w-full rounded !border-white/80 !bg-black/55 !text-white hover:!border-gold hover:!bg-black/70 sm:w-auto"
                 >
                   Explore {active.name}
                 </Button>
@@ -242,7 +242,7 @@ export function ModelFinder() {
               type="button"
               aria-label="Previous model"
               onClick={goPrev}
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:left-4 sm:h-11 sm:w-11"
+              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:left-4 sm:h-11 sm:w-11"
               whileHover={pressPresets.icon.whileHover}
               whileTap={pressPresets.icon.whileTap}
               transition={transitions.button}
@@ -256,7 +256,7 @@ export function ModelFinder() {
               type="button"
               aria-label="Next model"
               onClick={goNext}
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:right-4 sm:h-11 sm:w-11"
+              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:right-4 sm:h-11 sm:w-11"
               whileHover={pressPresets.icon.whileHover}
               whileTap={pressPresets.icon.whileTap}
               transition={transitions.button}

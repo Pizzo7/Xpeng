@@ -67,7 +67,7 @@ export function InViewVideo({
   return (
     <div
       ref={ref}
-      className={["relative overflow-hidden bg-black", className].join(" ")}
+      className={["relative overflow-hidden bg-ink-muted", className].join(" ")}
     >
       {poster && !playing ? (
         // eslint-disable-next-line @next/next/no-img-element

@@ -37,7 +37,7 @@ export default function OwnershipPage() {
             >
               <TiltCard
                 as="article"
-                className="h-full border border-silver/15 bg-ink-soft p-6"
+                className="h-full border border-transparent bg-ink-soft p-6"
               >
                 <h2 className="font-display text-2xl text-mist">{block.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-mist-dim">

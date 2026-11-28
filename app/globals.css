@@ -2,50 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dark is the default brand look */
+/* White page, near-black type — same family of look as xpeng.com/ae */
 :root,
+[data-theme="light"],
 [data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #0a0a0a;
-  --ink-soft: #121212;
-  --ink-muted: #1a1a1a;
-  --mist: #f5f5f5;
-  --mist-dim: #c8c8c8;
-  --mist-soft: #9a9a9a;
-  --silver: #a8a8a8;
-  --silver-bright: #d4d4d4;
-  --silver-dark: #6b6b6b;
-  --gold: #c4a35a;
-  --gold-soft: #d4b96a;
-  --gold-dim: #8a7340;
-  /* Always-dark text on gold / primary solid fills */
-  --on-gold: #0a0a0a;
-  --surface-hover: rgba(255, 255, 255, 0.06);
-  --header-bg: rgba(10, 10, 10, 0.88);
-  --header-bg-top: rgba(10, 10, 10, 0.7);
-  --overlay: rgba(10, 10, 10, 0.7);
-}
-
-/* Light / white mode — stronger ink contrast for body copy */
-[data-theme="light"] {
   color-scheme: light;
-  --ink: #f3f3f0;
+  --ink: #f5f5f3;
   --ink-soft: #ffffff;
-  --ink-muted: #e6e6e1;
-  --mist: #0c0c0c;
-  --mist-dim: #2e2e2e;
-  --mist-soft: #525252;
-  --silver: #6f6f6f;
-  --silver-bright: #404040;
-  --silver-dark: #9a9a9a;
+  --ink-muted: #eceae6;
+  --mist: #0e0e0e;
+  --mist-dim: #3d3d3d;
+  --mist-soft: #555555;
+  --silver: #6b6b6b;
+  --silver-bright: #3a3a3a;
+  --silver-dark: #5a5a5a;
   --gold: #8f7132;
   --gold-soft: #a8883f;
   --gold-dim: #7a612c;
-  --on-gold: #0a0a0a;
-  --surface-hover: rgba(0, 0, 0, 0.05);
-  --header-bg: rgba(255, 255, 255, 0.94);
-  --header-bg-top: rgba(243, 243, 240, 0.88);
-  --overlay: rgba(18, 18, 18, 0.45);
+  --on-gold: #0e0e0e;
+  --surface-hover: rgba(14, 14, 14, 0.05);
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --header-bg-top: rgba(255, 255, 255, 0.92);
+  --overlay: rgba(14, 14, 14, 0.45);
+  --card-shadow: 0 18px 50px -22px rgba(14, 14, 14, 0.2),
+    0 4px 14px rgba(14, 14, 14, 0.06);
 }
 
 html {
@@ -134,6 +114,15 @@ button {
 
   .text-on-gold {
     color: var(--on-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--card-shadow);
+  }
+
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 }
 

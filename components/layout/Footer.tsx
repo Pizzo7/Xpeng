@@ -100,7 +100,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/5 bg-ink-soft">
+    <footer className="border-t border-transparent bg-ink-soft">
       <Container className="py-14 sm:py-16">
         <Reveal>
           <div className="grid gap-10 md:grid-cols-3">
@@ -165,7 +165,7 @@ export function Footer() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-12 flex flex-col gap-3 border-t border-white/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-3 border-t border-transparent pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-silver-dark">
               © {year} {site.companyName}. All rights reserved.
             </p>

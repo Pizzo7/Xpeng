@@ -17,7 +17,7 @@ export function SpecsTable({ rows }: SpecsTableProps) {
             <StaggerItem
               as="tr"
               key={row.label}
-              className="border-b border-silver/15"
+              className="border-b border-transparent"
             >
               <th
                 scope="row"

@@ -18,11 +18,11 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "xpeng-ghana-theme";
 
 /**
- * Locks the site to dark brand mode.
+ * Locks the site to the white page.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-theme", "light");
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -30,7 +30,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ theme: "dark" as const }), []);
+  const value = useMemo(() => ({ theme: "light" as const }), []);
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

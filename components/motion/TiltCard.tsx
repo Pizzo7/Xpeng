@@ -35,7 +35,7 @@ export function TiltCard({
   const rotateY = useMotionValue(0);
   const lift = useMotionValue(0);
   const scale = useMotionValue(1);
-  const shadowDepth = useMotionValue(8);
+  const shadowDepth = useMotionValue(22);
 
   const springCfg = springs.tilt;
   const rX = useSpring(rotateX, springCfg);
@@ -43,14 +43,14 @@ export function TiltCard({
   const y = useSpring(lift, springCfg);
   const s = useSpring(scale, springCfg);
   const depth = useSpring(shadowDepth, springCfg);
-  const boxShadow = useMotionTemplate`0 ${depth}px ${depth}px -8px rgba(0,0,0,0.55)`;
+  const boxShadow = useMotionTemplate`0 12px 32px -16px rgba(14,14,14,0.18), 0 ${depth}px ${depth}px -14px rgba(14,14,14,0.2)`;
 
   const reset = () => {
     rotateX.set(0);
     rotateY.set(0);
     lift.set(0);
     scale.set(1);
-    shadowDepth.set(8);
+    shadowDepth.set(22);
   };
 
   const onPointerMove = (event: PointerEvent) => {
@@ -62,13 +62,13 @@ export function TiltCard({
     rotateY.set(nx * tiltLimits.maxRotate);
     lift.set(tiltLimits.liftY);
     scale.set(tiltLimits.hoverScale);
-    shadowDepth.set(36);
+    shadowDepth.set(44);
   };
 
   if (!enableTilt) {
     return (
       <Tag
-        className={className}
+        className={[className, "shadow-card"].filter(Boolean).join(" ")}
         whileHover={disabled ? undefined : { y: -8, scale: 1.02 }}
         whileTap={disabled ? undefined : { scale: tiltLimits.tapScale }}
         transition={springs.snappy}

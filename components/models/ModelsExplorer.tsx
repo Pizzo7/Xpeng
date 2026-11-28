@@ -39,7 +39,7 @@ export function ModelsExplorer() {
                 "cursor-pointer rounded-sm border px-4 py-2 text-sm tracking-wide transition-all duration-300",
                 selected
                   ? "border-gold bg-gold/10 text-mist"
-                  : "border-silver/20 text-mist-dim hover:border-silver/50 hover:text-mist",
+                  : "border-transparent text-mist-dim hover:border-gold hover:text-mist",
               ].join(" ")}
             >
               {cat.label}
