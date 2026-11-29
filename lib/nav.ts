@@ -15,12 +15,6 @@ export type NavItem =
   | { type: "link"; link: NavLink }
   | { type: "group"; group: NavGroup };
 
-export const discoverLinks: NavLink[] = [
-  { href: "/charging-points", label: "Charging points" },
-  { href: "/news", label: "News" },
-  { href: "/services", label: "Services" },
-];
-
 export const modelLinks: NavLink[] = [
   ...models.models.map((model) => ({
     href: model.href,
@@ -29,10 +23,24 @@ export const modelLinks: NavLink[] = [
   { href: "/models", label: "View all models" },
 ];
 
-export const flatNavLinks: NavLink[] = [
-  { href: "/showrooms", label: "Showrooms" },
-  { href: "/ownership", label: "Ownership" },
+export const technologyLinks: NavLink[] = [
+  { href: "/#why-xpeng", label: "Why XPENG" },
+  { href: "/#ngp", label: "NGP" },
+  { href: "/#xmart-os", label: "Xmart OS" },
+  { href: "/#ota", label: "OTA updates" },
+  { href: "/#safety", label: "Safety" },
+];
+
+export const discoverLinks: NavLink[] = [
   { href: "/about", label: "About" },
+  { href: "/news", label: "News" },
+  { href: "/showrooms", label: "Showrooms" },
+];
+
+export const supportLinks: NavLink[] = [
+  { href: "/charging-points", label: "Charging" },
+  { href: "/services", label: "Services" },
+  { href: "/ownership", label: "Ownership" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -40,48 +48,44 @@ export const flatNavLinks: NavLink[] = [
 export const primaryNav: NavItem[] = [
   {
     type: "group",
-    group: {
-      id: "models",
-      label: "Models",
-      children: modelLinks,
-    },
+    group: { id: "models", label: "Models", children: modelLinks },
   },
   {
     type: "group",
     group: {
-      id: "discover",
-      label: "Discover",
-      children: discoverLinks,
+      id: "technology",
+      label: "Technology",
+      children: technologyLinks,
     },
   },
-  ...flatNavLinks.map((link) => ({ type: "link" as const, link })),
+  {
+    type: "group",
+    group: { id: "discover", label: "Discover", children: discoverLinks },
+  },
+  {
+    type: "group",
+    group: { id: "support", label: "Support", children: supportLinks },
+  },
 ];
 
 /** @deprecated Prefer primaryNav — kept for any leftover imports */
 export const mainNavLinks: NavLink[] = [
   { href: "/models", label: "Models" },
-  ...flatNavLinks,
+  ...supportLinks,
 ];
 
 export function isActivePath(pathname: string, href: string): boolean {
+  if (href.includes("#")) return false;
   if (href === "/models") {
     return pathname === "/models" || pathname.startsWith("/models/");
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function isModelsActive(pathname: string): boolean {
-  return pathname === "/models" || pathname.startsWith("/models/");
-}
-
-export function isDiscoverActive(pathname: string): boolean {
-  return discoverLinks.some(
-    (link) => pathname === link.href || pathname.startsWith(`${link.href}/`),
-  );
-}
-
 export function isGroupActive(pathname: string, groupId: string): boolean {
-  if (groupId === "models") return isModelsActive(pathname);
-  if (groupId === "discover") return isDiscoverActive(pathname);
-  return false;
+  const item = primaryNav.find(
+    (entry) => entry.type === "group" && entry.group.id === groupId,
+  );
+  if (!item || item.type !== "group") return false;
+  return item.group.children.some((link) => isActivePath(pathname, link.href));
 }

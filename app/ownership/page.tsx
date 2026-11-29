@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
 import { getOwnershipContent } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Ownership",
   description:
     "Charging, warranty, service, and FAQ guidance for XPENG owners in Ghana.",
-};
+  path: "/ownership",
+});
 
 export default function OwnershipPage() {
   const ownership = getOwnershipContent();

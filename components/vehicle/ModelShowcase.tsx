@@ -114,7 +114,6 @@ export function ModelShowcase({
                 quality={80}
                 className="object-contain object-center p-4 sm:p-8"
                 sizes="(max-width: 1024px) 100vw, 960px"
-                priority
               />
             </motion.div>
           </AnimatePresence>
@@ -139,8 +138,8 @@ export function ModelShowcase({
                 className={[
                   "cursor-pointer rounded-sm border px-2.5 py-1 text-xs uppercase tracking-brand transition-colors",
                   usingVideo
-                    ? "border-gold bg-gold/10 text-gold"
-                    : "border-transparent text-mist-dim hover:border-gold hover:text-gold",
+                    ? "border-mist bg-mist/10 text-mist"
+                    : "border-transparent text-mist-dim hover:border-mist hover:text-mist",
                 ].join(" ")}
               >
                 360°
@@ -174,7 +173,7 @@ export function ModelShowcase({
                       onClick={() => selectColor(color.id)}
                       className={[
                         "h-8 w-8 cursor-pointer rounded-full border-2 transition-colors sm:h-9 sm:w-9",
-                        checked ? "border-gold" : "border-transparent",
+                        checked ? "border-mist" : "border-transparent",
                       ].join(" ")}
                       style={{ backgroundColor: color.hex }}
                     />
@@ -209,7 +208,7 @@ export function ModelShowcase({
                       className={[
                         "relative h-12 w-[4.5rem] cursor-pointer overflow-hidden rounded-sm border bg-ink-muted sm:h-14 sm:w-24",
                         selected
-                          ? "border-gold"
+                          ? "border-mist"
                           : "border-transparent opacity-80 hover:opacity-100",
                       ].join(" ")}
                     >
@@ -230,7 +229,7 @@ export function ModelShowcase({
 
         <div className="flex flex-col gap-4 border-t border-transparent pt-5 md:items-end md:border-t-0 md:pt-0 md:text-right">
           <div>
-            <p className="text-xs uppercase tracking-brand text-gold">From</p>
+            <p className="text-xs uppercase tracking-brand text-mist">From</p>
             <p className="mt-1 break-words font-display text-2xl leading-none text-mist sm:text-3xl md:text-4xl">
               {priceGhs > 0 ? formatGhs(priceGhs) : "Ask for pricing"}
             </p>

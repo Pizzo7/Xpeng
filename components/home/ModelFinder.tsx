@@ -11,6 +11,7 @@ import { models } from "@/lib/data";
 import { getModelSpinVideo } from "@/lib/modelMedia";
 import { playMuted } from "@/lib/autoplay";
 import { easeOut, pressPresets, transitions } from "@/lib/motion";
+import { moveTabIndex } from "@/lib/keyboard";
 
 const SWAP_MS = 700;
 
@@ -141,11 +142,22 @@ export function ModelFinder() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => goTo(index)}
+                onKeyDown={(event) => {
+                  const next = moveTabIndex(event.key, index, list.length);
+                  if (next === null) return;
+                  event.preventDefault();
+                  goTo(next);
+                  const tabs =
+                    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                      '[role="tab"]',
+                    );
+                  tabs?.[next]?.focus();
+                }}
                 className={[
                   "cursor-pointer rounded border px-3 py-2 text-sm tracking-wide transition-colors duration-75",
                   selected
                     ? "border-transparent bg-mist text-ink"
-                    : "border-transparent bg-transparent text-mist-dim hover:border-gold hover:bg-gold/15 hover:text-mist",
+                    : "border-transparent bg-transparent text-mist-dim hover:border-mist hover:bg-mist/10 hover:text-mist",
                 ].join(" ")}
                 whileHover={{ scale: 1.06, y: -2 }}
                 whileTap={{ scale: 0.96 }}
@@ -231,7 +243,7 @@ export function ModelFinder() {
                   href={active.href}
                   variant="secondary"
                   size="sm"
-                  className="w-full rounded !border-white/80 !bg-black/55 !text-white hover:!border-gold hover:!bg-black/70 sm:w-auto"
+                  className="w-full rounded !border-white/80 !bg-black/55 !text-white hover:!border-white hover:!bg-black/70 sm:w-auto"
                 >
                   Explore {active.name}
                 </Button>
@@ -242,7 +254,7 @@ export function ModelFinder() {
               type="button"
               aria-label="Previous model"
               onClick={goPrev}
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:left-4 sm:h-11 sm:w-11"
+              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-mist sm:left-4 sm:h-11 sm:w-11"
               whileHover={pressPresets.icon.whileHover}
               whileTap={pressPresets.icon.whileTap}
               transition={transitions.button}
@@ -256,7 +268,7 @@ export function ModelFinder() {
               type="button"
               aria-label="Next model"
               onClick={goNext}
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:text-gold sm:right-4 sm:h-11 sm:w-11"
+              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-black/55 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-mist sm:right-4 sm:h-11 sm:w-11"
               whileHover={pressPresets.icon.whileHover}
               whileTap={pressPresets.icon.whileTap}
               transition={transitions.button}
@@ -271,7 +283,7 @@ export function ModelFinder() {
         <Reveal direction="right" className="mt-8 text-center">
           <Link
             href="/models"
-            className="cursor-pointer text-sm text-gold underline-offset-4 hover:underline"
+            className="cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
           >
             View full lineup →
           </Link>

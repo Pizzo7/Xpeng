@@ -7,7 +7,12 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import { springs, tiltLimits, useIsSmallScreen } from "@/lib/motion";
+import {
+  springs,
+  tiltLimits,
+  useIsSmallScreen,
+  usePrefersReducedMotion,
+} from "@/lib/motion";
 
 interface TiltCardProps {
   children: ReactNode;
@@ -29,7 +34,8 @@ export function TiltCard({
   const Tag = motion[as];
   const ref = useRef<HTMLElement | null>(null);
   const small = useIsSmallScreen();
-  const enableTilt = !disabled && !small;
+  const reduced = usePrefersReducedMotion();
+  const enableTilt = !disabled && !small && !reduced;
 
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
@@ -69,8 +75,8 @@ export function TiltCard({
     return (
       <Tag
         className={[className, "shadow-card"].filter(Boolean).join(" ")}
-        whileHover={disabled ? undefined : { y: -8, scale: 1.02 }}
-        whileTap={disabled ? undefined : { scale: tiltLimits.tapScale }}
+        whileHover={disabled || reduced ? undefined : { y: -8, scale: 1.02 }}
+        whileTap={disabled || reduced ? undefined : { scale: tiltLimits.tapScale }}
         transition={springs.snappy}
       >
         {children}

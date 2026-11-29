@@ -33,7 +33,7 @@ export function Accordion({ items }: AccordionProps) {
               <motion.button
                 id={buttonId}
                 type="button"
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-mist transition-colors hover:text-gold"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-mist transition-colors hover:text-mist"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
@@ -44,7 +44,7 @@ export function Accordion({ items }: AccordionProps) {
                   {item.q}
                 </span>
                 <span
-                  className="shrink-0 text-xl leading-none text-gold"
+                  className="shrink-0 text-xl leading-none text-mist"
                   aria-hidden
                 >
                   {isOpen ? "−" : "+"}

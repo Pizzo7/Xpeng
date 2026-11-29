@@ -8,6 +8,7 @@ import p7PlusDetail from "@/data/models/p7-plus.json";
 import g9Detail from "@/data/models/g9.json";
 import g6Detail from "@/data/models/g6.json";
 import p7Detail from "@/data/models/p7.json";
+import { catalogSpecRows, modelCatalog } from "@/data/models";
 import type {
   DiscoverData,
   ModelDetail,
@@ -16,8 +17,16 @@ import type {
 } from "@/lib/types";
 
 export const site: SiteData = siteJson as SiteData;
-export const models: ModelsData = modelsJson as ModelsData;
 export const discover: DiscoverData = discoverJson as DiscoverData;
+
+const modelsSource = modelsJson as ModelsData;
+export const models: ModelsData = {
+  ...modelsSource,
+  models: modelsSource.models.map((model) => ({
+    ...model,
+    highlights: catalogSpecRows(modelCatalog[model.id]),
+  })),
+};
 
 const modelDetails: Record<string, ModelDetail> = {
   g9l: g9lDetail as ModelDetail,
@@ -34,7 +43,21 @@ export function getModelSlugs(): string[] {
 }
 
 export function getModelDetail(slug: string): ModelDetail | null {
-  return modelDetails[slug] ?? null;
+  const detail = modelDetails[slug];
+  if (!detail) return null;
+  const specRows = catalogSpecRows(modelCatalog[detail.id]);
+  const range = specRows.find((row) => row.label === "Range")?.value ?? "";
+  const charging =
+    specRows.find((row) => row.label === "Charging")?.value ?? "";
+  return {
+    ...detail,
+    specRows,
+    specs: {
+      ...detail.specs,
+      range,
+      charging,
+    },
+  };
 }
 
 export function getFeaturedModel(): ModelDetail {

@@ -55,7 +55,7 @@ export function Header() {
         </Link>
 
         <nav
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center justify-center gap-7 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center justify-center gap-5 lg:flex"
           aria-label="Main navigation"
         >
           {primaryNav.map((item) => {
@@ -77,7 +77,7 @@ export function Header() {
                 key={item.link.href}
                 href={item.link.href}
                 className={[
-                  "group relative cursor-pointer py-1 text-sm tracking-wide transition-colors duration-75",
+                  "group relative cursor-pointer rounded-sm py-1 text-sm tracking-wide transition-colors duration-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist",
                   active ? "text-mist" : "text-mist-dim hover:text-mist",
                 ].join(" ")}
                 aria-current={active ? "page" : undefined}
@@ -86,7 +86,7 @@ export function Header() {
                 <span
                   aria-hidden
                   className={[
-                    "pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-gold transition-transform duration-200 ease-out",
+                    "pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-mist transition-transform duration-200 ease-out",
                     active
                       ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100",

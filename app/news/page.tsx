@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
 import { discover } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "News",
   description: "News and updates from XPENG Ghana.",
-};
+  path: "/news",
+});
 
 export default function NewsPage() {
   const content = discover.news;
@@ -33,9 +34,9 @@ export default function NewsPage() {
               key={article.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+              <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8">
                 <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-brand">
-                  <span className="text-gold">{article.category}</span>
+                  <span className="text-mist">{article.category}</span>
                   <span className="text-silver">{article.date}</span>
                 </div>
                 <h2 className="mt-3 font-display text-2xl text-mist sm:text-3xl">

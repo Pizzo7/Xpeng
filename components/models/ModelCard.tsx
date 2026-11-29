@@ -20,12 +20,12 @@ export function ModelCard({ model }: ModelCardProps) {
     >
       <Link
         href={model.href}
-        className="flex h-full cursor-pointer flex-col outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="flex h-full cursor-pointer flex-col outline-none focus-visible:ring-2 focus-visible:ring-mist"
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-ink-muted">
           <SkeletonImage
             src={model.poster}
-            alt={`${model.fullName} visual`}
+            alt={`${model.fullName} exterior`}
             fill
             quality={75}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -38,7 +38,7 @@ export function ModelCard({ model }: ModelCardProps) {
             <p className="text-xs uppercase tracking-brand text-silver">
               {model.category}
             </p>
-            <h3 className="mt-1 font-display text-xl text-mist transition-colors group-hover:text-gold">
+            <h3 className="mt-1 font-display text-xl text-mist transition-colors group-hover:text-mist">
               {model.fullName}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-mist-dim">
@@ -59,7 +59,7 @@ export function ModelCard({ model }: ModelCardProps) {
             ))}
           </dl>
 
-          <span className="inline-flex items-center gap-2 text-sm text-gold transition-transform duration-300 group-hover:translate-x-1">
+          <span className="inline-flex items-center gap-2 text-sm text-mist transition-transform duration-300 group-hover:translate-x-1">
             Explore model
             <span aria-hidden>→</span>
           </span>

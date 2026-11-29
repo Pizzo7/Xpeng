@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
 import { models, site } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description: `${site.companyName} — ${site.distributorWording}`,
-};
+  path: "/about",
+});
 
 const CATEGORY_COPY: Record<string, { title: string; description: string }> = {
   suv: {
@@ -90,9 +91,9 @@ export default function AboutPage() {
               >
                 <TiltCard
                   as="article"
-                  className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8"
+                  className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8"
                 >
-                  <p className="text-xs uppercase tracking-brand text-gold">
+                  <p className="text-xs uppercase tracking-brand text-mist">
                     {count} model{count === 1 ? "" : "s"}
                   </p>
                   <h3 className="mt-2 font-display text-2xl text-mist">
@@ -103,7 +104,7 @@ export default function AboutPage() {
                   </p>
                   <Link
                     href={`/models?category=${category.id}`}
-                    className="mt-5 inline-block cursor-pointer text-sm text-gold underline-offset-4 hover:underline"
+                    className="mt-5 inline-block cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
                   >
                     View {category.label} →
                   </Link>
@@ -128,9 +129,9 @@ export default function AboutPage() {
             >
               <TiltCard
                 as="article"
-                className="flex h-full flex-col border border-transparent bg-ink-soft p-5 transition-colors hover:border-gold/40 sm:p-6"
+                className="flex h-full flex-col border border-transparent bg-ink-soft p-5 transition-colors hover:border-mist sm:p-6"
               >
-                <p className="text-xs uppercase tracking-brand text-gold">
+                <p className="text-xs uppercase tracking-brand text-mist">
                   {model.category.toUpperCase()}
                 </p>
                 <h3 className="mt-2 font-display text-xl text-mist sm:text-2xl">
@@ -141,7 +142,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href={model.href}
-                  className="mt-4 inline-block cursor-pointer text-sm text-gold underline-offset-4 hover:underline"
+                  className="mt-4 inline-block cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
                 >
                   Explore {model.name} →
                 </Link>
@@ -165,7 +166,7 @@ export default function AboutPage() {
             >
               <TiltCard
                 as="article"
-                className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40"
+                className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist"
               >
                 <h3 className="font-display text-2xl text-mist">{pillar.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-mist-dim">
@@ -173,7 +174,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href={pillar.href}
-                  className="mt-4 inline-block cursor-pointer text-sm text-gold underline-offset-4 hover:underline"
+                  className="mt-4 inline-block cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
                 >
                   Learn more →
                 </Link>
@@ -183,14 +184,14 @@ export default function AboutPage() {
         </Stagger>
 
         <Reveal direction="right" className="mt-16">
-          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8">
             <h3 className="font-display text-2xl text-mist sm:text-3xl">
               Serving customers across Ghana
             </h3>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-mist-dim sm:text-base">
               {site.ghanaNotes.roads} {site.ghanaNotes.charging}
             </p>
-            <p className="mt-5 text-xs uppercase tracking-brand text-gold">
+            <p className="mt-5 text-xs uppercase tracking-brand text-mist">
               Cities we support
             </p>
             <p className="mt-2 text-mist">{site.cities.join(" · ")}</p>

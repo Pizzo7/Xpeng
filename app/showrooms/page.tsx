@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ShowroomList } from "@/components/showrooms/ShowroomList";
@@ -6,11 +6,12 @@ import { ShowroomsHero } from "@/components/showrooms/ShowroomsHero";
 import { Reveal } from "@/components/motion";
 import { site } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Showrooms",
   description:
-    "Visit XPENG Ghana showrooms in Accra, Kumasi, and other major cities.",
-};
+    "Visit XPENG Ghana showrooms in Accra and Kumasi.",
+  path: "/showrooms",
+});
 
 export default function ShowroomsPage() {
   return (

@@ -26,7 +26,7 @@ export function SectionHeading({
         .join(" ")}
     >
       {eyebrow ? (
-        <p className="mb-3 text-xs uppercase tracking-brand text-gold">
+        <p className="mb-3 text-xs uppercase tracking-brand text-mist">
           {eyebrow}
         </p>
       ) : null}

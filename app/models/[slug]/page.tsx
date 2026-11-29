@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,7 +7,9 @@ import { Reveal } from "@/components/motion";
 import { ModelShowcase } from "@/components/vehicle/ModelShowcase";
 import { SpecsTable } from "@/components/vehicle/SpecsTable";
 import { FeatureHighlights } from "@/components/vehicle/FeatureHighlights";
+import { Button } from "@/components/ui/Button";
 import { getModelDetail, getModelSlugs } from "@/lib/data";
+import { formatGhs } from "@/lib/format";
 import { getModelSpinVideo } from "@/lib/modelMedia";
 
 interface PageProps {
@@ -23,10 +26,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const model = getModelDetail(slug);
   if (!model) return { title: "Model" };
-  return {
-    title: model.name,
+  const title = model.name.startsWith("XPENG")
+    ? model.name
+    : `XPENG ${model.name}`;
+  return pageMetadata({
+    title,
     description: model.subheadline,
-  };
+    path: `/models/${slug}`,
+  }) satisfies Metadata;
 }
 
 export default async function ModelDetailPage({ params }: PageProps) {
@@ -40,7 +47,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
     model.gallery.length > 0;
 
   return (
-    <div className="pb-section-sm sm:pb-section">
+    <div className="pb-28 sm:pb-section md:pb-section">
       <section className="bg-ink-soft pt-8 pb-5 sm:pt-10 sm:pb-6">
         <Container>
           <Reveal>
@@ -88,6 +95,26 @@ export default async function ModelDetailPage({ params }: PageProps) {
           </div>
         ) : null}
       </Container>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-transparent bg-white px-4 py-3 shadow-card md:hidden">
+        <div className="mx-auto flex max-w-content items-center justify-between gap-3">
+          <div>
+            <p className="text-[10px] uppercase tracking-brand text-mist-dim">
+              From
+            </p>
+            <p className="font-display text-lg text-mist">
+              {model.priceGhs > 0 ? formatGhs(model.priceGhs) : "Ask for pricing"}
+            </p>
+          </div>
+          <Button
+            href={`/test-drive?model=${model.id}`}
+            variant="gold"
+            size="sm"
+          >
+            Book a Test Drive
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

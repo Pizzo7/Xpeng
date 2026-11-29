@@ -70,12 +70,12 @@ function FooterLink({
   external?: boolean;
 }) {
   const className =
-    "group relative inline-block cursor-pointer py-0.5 text-sm text-mist-dim transition-colors duration-200 ease-out hover:text-mist";
+    "group relative inline-block cursor-pointer rounded-sm py-0.5 text-sm text-mist-dim transition-colors duration-200 ease-out hover:text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist";
 
   const underline = (
     <span
       aria-hidden
-      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-gold transition-transform duration-200 ease-out group-hover:scale-x-100"
+      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-mist transition-transform duration-200 ease-out group-hover:scale-x-100"
     />
   );
 
@@ -148,14 +148,14 @@ export function Footer() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative inline-flex cursor-pointer items-center gap-1.5 py-0.5 text-sm capitalize text-mist-dim transition-colors duration-200 ease-out hover:text-gold"
+                    className="group relative inline-flex cursor-pointer items-center gap-1.5 py-0.5 text-sm capitalize text-mist-dim transition-colors duration-200 ease-out hover:text-mist"
                     aria-label={name}
                   >
                     <SocialIcon name={name} />
                     {name}
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-gold transition-transform duration-200 ease-out group-hover:scale-x-100"
+                      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-mist transition-transform duration-200 ease-out group-hover:scale-x-100"
                     />
                   </a>
                 ))}
@@ -179,7 +179,7 @@ export function Footer() {
                     {link.label}
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-gold transition-transform duration-200 ease-out group-hover:scale-x-100"
+                      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-mist transition-transform duration-200 ease-out group-hover:scale-x-100"
                     />
                   </Link>
                 </li>

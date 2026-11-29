@@ -45,9 +45,8 @@ export function ModelsHero() {
         ) : (
           <SkeletonImage
             src={still}
-            alt={`${featured?.name ?? "XPENG"} lineup visual`}
+            alt={`${featured?.fullName ?? "XPENG"} exterior`}
             fill
-            priority
             className="object-contain object-right object-bottom p-6 sm:p-10 md:p-14"
             sizes="100vw"
           />
@@ -99,7 +98,7 @@ export function ModelsHero() {
               href="/test-drive"
               variant="secondary"
               size="lg"
-              className="w-full !border-white/80 !text-white hover:!border-gold hover:!bg-white/10 sm:w-auto"
+              className="w-full !border-white/80 !text-white hover:!border-white hover:!bg-white/10 sm:w-auto"
             >
               Book a Test Drive
             </Button>
@@ -109,7 +108,7 @@ export function ModelsHero() {
               Featured:{" "}
               <Link
                 href={featured.href}
-                className="cursor-pointer text-white underline-offset-4 transition-colors hover:text-gold hover:underline"
+                className="cursor-pointer text-white underline-offset-4 transition-colors hover:underline"
               >
                 {featured.fullName}
               </Link>

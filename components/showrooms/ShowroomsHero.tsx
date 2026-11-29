@@ -9,9 +9,8 @@ export function ShowroomsHero() {
       <div className="absolute inset-0">
         <SkeletonImage
           src="/images/pic_20260412172739_26767.jpg.jpeg"
-          alt="XPENG GX on a city terrace"
+          alt="XPENG electric SUV on a city terrace"
           fill
-          priority
           sizes="100vw"
           className="object-cover"
         />

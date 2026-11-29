@@ -38,7 +38,7 @@ export function CookieNotice() {
     >
       <p className="text-sm text-mist-dim leading-relaxed">
         We use essential cookies to keep this site working. See our{" "}
-        <Link href="/privacy" className="text-gold hover:underline">
+        <Link href="/privacy" className="text-mist hover:underline">
           Privacy Policy
         </Link>
         .

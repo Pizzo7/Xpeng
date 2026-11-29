@@ -3,40 +3,14 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { InViewVideo } from "@/components/media/InViewVideo";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
 import { Reveal, TiltCard } from "@/components/motion";
 import { getFeaturedModel, site } from "@/lib/data";
 
-function CardVideo({
-  src,
-  poster,
-  label,
-}: {
-  src: string;
-  poster: string;
-  label: string;
-}) {
-  return (
-    <InViewVideo
-      src={src}
-      poster={poster}
-      label={label}
-      className="aspect-[4/3]"
-    />
-  );
-}
-
 /** Home spotlight for the featured model — showroom-style stagger + tilt */
 export function FeaturedModelShowcase() {
   const model = getFeaturedModel();
-
-  const keySpecs = [
-    { label: "Range", value: model.specs.range },
-    { label: "Acceleration", value: model.specs.acceleration },
-    { label: "Battery", value: model.specs.battery },
-    { label: "Charging", value: model.specs.charging },
-  ];
+  const keySpecs = model.specRows;
 
   return (
     <section className="bg-ink pb-section-sm pt-6 sm:pb-section sm:pt-8">
@@ -52,13 +26,17 @@ export function FeaturedModelShowcase() {
           <Reveal direction="left">
             <TiltCard
               as="article"
-              className="overflow-hidden border border-transparent bg-ink transition-colors hover:border-gold/40"
+              className="overflow-hidden border border-transparent bg-ink transition-colors hover:border-mist"
             >
-              <CardVideo
-                src="/videos/xpeng_x9_intelligent_parking.mp4"
-                poster="/videos/posters/xpeng_x9_intelligent_parking.jpg"
-                label="XPENG intelligent parking"
-              />
+              <div className="relative aspect-[4/3] bg-ink-muted">
+                <SkeletonImage
+                  src="/brand/xpeng_models/XPENG_G9L_Arctic_White_Front.jpg"
+                  alt="XPENG G9L"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain object-center p-6"
+                />
+              </div>
               <div className="space-y-3 p-6">
                 <h3 className="font-display text-2xl text-mist">
                   Intelligent Parking
@@ -73,12 +51,12 @@ export function FeaturedModelShowcase() {
           <Reveal direction="right" delay={0.08}>
             <TiltCard
               as="article"
-              className="overflow-hidden border border-transparent bg-ink transition-colors hover:border-gold/40"
+              className="overflow-hidden border border-transparent bg-ink transition-colors hover:border-mist"
             >
               <div className="relative aspect-[4/3] bg-ink-muted">
                 <SkeletonImage
                   src="/images/pic_20260412172739_26767.jpg.jpeg"
-                  alt="XPENG GX on a city terrace"
+                  alt="XPENG electric SUV on a city terrace"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -99,7 +77,12 @@ export function FeaturedModelShowcase() {
         </div>
 
         <Reveal className="mt-6 grid gap-px overflow-hidden rounded-sm bg-[color:var(--ink-muted)] shadow-card">
-          <dl className="grid grid-cols-2 gap-px md:grid-cols-4">
+          <dl
+            className={[
+              "grid grid-cols-2 gap-px",
+              keySpecs.length > 3 ? "md:grid-cols-4" : "md:grid-cols-3",
+            ].join(" ")}
+          >
             {keySpecs.map((spec) => (
               <div key={spec.label} className="bg-white px-4 py-4 sm:px-5 sm:py-5">
                 <dt className="text-xs font-medium uppercase tracking-brand text-mist-dim">
@@ -125,7 +108,7 @@ export function FeaturedModelShowcase() {
 
           <div className="grid gap-px bg-[color:var(--ink-muted)] md:grid-cols-2">
             <aside className="bg-white px-4 py-4 sm:px-5 sm:py-5">
-              <p className="text-xs font-medium uppercase tracking-brand text-gold">
+              <p className="text-xs font-medium uppercase tracking-brand text-mist">
                 Ghana roads
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-mist-dim">
@@ -133,7 +116,7 @@ export function FeaturedModelShowcase() {
               </p>
             </aside>
             <aside className="bg-white px-4 py-4 sm:px-5 sm:py-5">
-              <p className="text-xs font-medium uppercase tracking-brand text-gold">
+              <p className="text-xs font-medium uppercase tracking-brand text-mist">
                 Charging in Ghana
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-mist-dim">

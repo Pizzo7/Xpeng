@@ -11,9 +11,9 @@ type Size = "sm" | "md" | "lg";
 const variantClasses: Record<Variant, string> = {
   primary: "bg-mist text-ink hover:opacity-90 border border-transparent",
   secondary:
-    "bg-transparent text-mist border border-transparent hover:border-gold hover:bg-surface-hover",
+    "bg-transparent text-mist border border-transparent hover:border-mist hover:bg-surface-hover",
   ghost: "bg-transparent text-mist hover:bg-surface-hover border border-transparent",
-  gold: "bg-gold text-on-gold hover:bg-gold-soft border border-transparent",
+  gold: "bg-mist text-white border border-white hover:opacity-90",
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -50,7 +50,7 @@ function buttonClasses(
   className: string,
 ): string {
   return [
-    "inline-flex items-center justify-center gap-2 rounded font-medium tracking-wide transition-colors duration-300 ease-premium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 rounded font-medium tracking-wide transition-colors duration-300 ease-premium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist disabled:opacity-50 disabled:pointer-events-none",
     variantClasses[variant],
     sizeClasses[size],
     className,

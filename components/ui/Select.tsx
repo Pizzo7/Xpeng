@@ -29,7 +29,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             "w-full rounded-sm border bg-ink-soft px-4 py-3 text-mist transition-colors appearance-none",
             error
               ? "border-red-400/70 focus:border-red-400"
-              : "border-silver/20 focus:border-gold/60",
+              : "border-silver/20 focus:border-mist",
             className,
           ].join(" ")}
           aria-invalid={Boolean(error)}
@@ -37,9 +37,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           {...props}
         >
           {placeholder ? (
-            <option value="" disabled>
-              {placeholder}
-            </option>
+            <option value="">{placeholder}</option>
           ) : null}
           {options.map((opt) => (
             <option key={opt.value} value={opt.value}>

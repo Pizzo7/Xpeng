@@ -24,7 +24,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             "w-full rounded-sm border bg-ink-soft px-4 py-3 text-mist placeholder:text-silver-dark transition-colors",
             error
               ? "border-red-400/70 focus:border-red-400"
-              : "border-silver/20 focus:border-gold/60",
+              : "border-silver/20 focus:border-mist",
             className,
           ].join(" ")}
           aria-invalid={Boolean(error)}

@@ -33,8 +33,8 @@ const config: Config = {
         "surface-hover": "var(--surface-hover)",
       },
       fontFamily: {
-        display: ["Lato", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
-        sans: ["Lato", "Segoe UI", "Helvetica", "Arial", "sans-serif"],
+        display: ["var(--font-figtree)", "system-ui", "sans-serif"],
+        sans: ["var(--font-figtree)", "system-ui", "sans-serif"],
       },
       spacing: {
         section: "2.25rem",

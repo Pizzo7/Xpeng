@@ -143,10 +143,12 @@ export interface TestDrivePayload {
   name: string;
   phone: string;
   email: string;
+  model: string;
   city: string;
-  showroomId: string;
+  showroomId?: string;
   preferredDate: string;
   preferredTime: string;
+  preferWhatsApp?: boolean;
   message?: string;
 }
 

@@ -57,7 +57,7 @@ export function NavDropdown({
       <button
         type="button"
         className={[
-          "group relative inline-flex cursor-pointer items-center gap-1 py-1 text-sm tracking-wide transition-colors duration-75",
+          "group relative inline-flex cursor-pointer items-center gap-1 rounded-sm py-1 text-sm tracking-wide transition-colors duration-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist",
           active || open ? "text-mist" : "text-mist-dim hover:text-mist",
         ].join(" ")}
         aria-expanded={open}
@@ -77,7 +77,7 @@ export function NavDropdown({
         <span
           aria-hidden
           className={[
-            "pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-gold transition-transform duration-200 ease-out",
+            "pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-mist transition-transform duration-200 ease-out",
             active || open
               ? "scale-x-100"
               : "scale-x-0 group-hover:scale-x-100",
@@ -95,7 +95,7 @@ export function NavDropdown({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: durations.fast, ease: easeOut }}
-            className="absolute left-1/2 top-full z-50 w-40 -translate-x-1/2 pt-3"
+            className="absolute left-1/2 top-full z-50 w-52 -translate-x-1/2 pt-3"
           >
             <div className="overflow-hidden rounded border border-transparent bg-ink-soft shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]">
               {items.map((item) => {
@@ -109,9 +109,9 @@ export function NavDropdown({
                     href={item.href}
                     role="menuitem"
                     className={[
-                      "block cursor-pointer px-3 py-2.5 text-sm transition-colors duration-300",
+                      "block cursor-pointer px-3 py-2.5 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-mist",
                       itemActive
-                        ? "bg-gold/10 text-mist"
+                        ? "bg-mist/10 text-mist"
                         : "text-mist-dim hover:bg-surface-hover hover:text-mist",
                     ].join(" ")}
                     onClick={() => setOpen(false)}

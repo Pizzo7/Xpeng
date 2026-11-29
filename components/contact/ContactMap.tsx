@@ -24,7 +24,7 @@ export function ContactMap({ location }: ContactMapProps) {
           href={location.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-pointer text-sm text-gold underline-offset-4 hover:underline"
+          className="cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
         >
           Open in Maps →
         </a>

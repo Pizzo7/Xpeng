@@ -10,7 +10,7 @@ export function TestDrivePreview() {
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <Reveal direction="left">
             <div>
-              <p className="mb-3 text-xs uppercase tracking-brand text-gold">
+              <p className="mb-3 text-xs uppercase tracking-brand text-mist">
                 Visit us
               </p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-mist text-balance">
@@ -25,7 +25,7 @@ export function TestDrivePreview() {
             </div>
           </Reveal>
           <Reveal delay={0.1} direction="right">
-            <TiltCard className="space-y-4 border border-transparent bg-ink p-6 transition-colors hover:border-gold/40">
+            <TiltCard className="space-y-4 border border-transparent bg-ink p-6 transition-colors hover:border-mist">
               <p className="text-sm text-mist-dim">
                 Call {site.phone} · WhatsApp {site.whatsapp}
               </p>
@@ -33,7 +33,7 @@ export function TestDrivePreview() {
                 Email{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-gold hover:underline"
+                  className="text-mist hover:underline"
                 >
                   {site.email}
                 </a>

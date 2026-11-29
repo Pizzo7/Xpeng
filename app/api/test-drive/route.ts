@@ -1,16 +1,31 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { site } from "@/lib/data";
 
-const payloadSchema = z.object({
-  name: z.string().min(2),
-  phone: z.string().min(7),
-  email: z.string().email(),
-  city: z.string().min(1),
-  showroomId: z.string().min(1),
-  preferredDate: z.string().min(1),
-  preferredTime: z.string().min(1),
-  message: z.string().optional(),
-});
+const showroomCities = new Set(site.showrooms.map((room) => room.city));
+
+const payloadSchema = z
+  .object({
+    name: z.string().min(2),
+    phone: z.string().min(7),
+    email: z.string().email(),
+    model: z.string().min(1),
+    city: z.string().min(1),
+    showroomId: z.string().optional(),
+    preferredDate: z.string().min(1),
+    preferredTime: z.string().min(1),
+    preferWhatsApp: z.boolean().optional(),
+    message: z.string().optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (showroomCities.has(data.city) && !data.showroomId) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["showroomId"],
+        message: "Select a showroom",
+      });
+    }
+  });
 
 export async function POST(request: Request) {
   try {

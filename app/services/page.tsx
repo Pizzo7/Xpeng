@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
 import { discover, site } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
-  description:
-    "Maintenance, warranty, and owner services from XPENG Ghana.",
-};
+  description: "Maintenance, warranty, and owner services from XPENG Ghana.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const content = discover.services;
@@ -40,7 +40,7 @@ export default function ServicesPage() {
               key={item.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <TiltCard className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
+              <TiltCard className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8">
                 <h2 className="font-display text-2xl text-mist">{item.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-mist-dim">
                   {item.description}
@@ -51,8 +51,8 @@ export default function ServicesPage() {
         </Stagger>
 
         <Reveal>
-          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40 sm:p-8">
-            <p className="text-xs uppercase tracking-brand text-gold">
+          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8">
+            <p className="text-xs uppercase tracking-brand text-mist">
               Book service
             </p>
             <h2 className="mt-2 font-display text-2xl text-mist">

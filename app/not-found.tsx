@@ -1,9 +1,16 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Page not found",
+  description: "This XPENG Ghana page is not available.",
+  path: "/404",
+});
 
 export default function NotFound() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 text-center">
-      <p className="text-xs uppercase tracking-brand text-gold">404</p>
+      <p className="text-xs uppercase tracking-brand text-mist">404</p>
       <h1 className="mt-3 font-display text-4xl sm:text-5xl text-mist">
         Page not found
       </h1>
@@ -14,13 +21,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex cursor-pointer items-center justify-center rounded border border-transparent px-6 py-3 text-sm font-medium text-mist transition-colors hover:border-gold hover:bg-surface-hover"
+          className="inline-flex cursor-pointer items-center justify-center rounded border border-transparent px-6 py-3 text-sm font-medium text-mist transition-colors hover:border-mist hover:bg-surface-hover"
         >
           Home
         </Link>
         <Link
           href="/test-drive"
-          className="inline-flex cursor-pointer items-center justify-center rounded bg-gold px-6 py-3 text-sm font-medium text-on-gold transition-colors hover:bg-gold-soft"
+          className="inline-flex cursor-pointer items-center justify-center rounded border border-white bg-mist px-6 py-3 text-sm font-medium text-white transition-colors hover:opacity-90"
         >
           Book a Test Drive
         </Link>

@@ -54,7 +54,7 @@ svg {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--gold) 35%, transparent);
+  background: color-mix(in srgb, var(--mist) 16%, transparent);
   color: var(--mist);
 }
 
@@ -80,7 +80,7 @@ button {
 
 /* Focus rings for accessibility */
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-gold;
+  @apply outline-2 outline-offset-2 outline-mist;
 }
 
 @layer utilities {

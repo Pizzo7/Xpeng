@@ -35,11 +35,11 @@
       "highlights": [
         {
           "label": "Range",
-          "value": "650 km*"
+          "value": "650 km"
         },
         {
           "label": "Charging",
-          "value": "10–80% ~20 min*"
+          "value": "10 to 80% in 20 min"
         },
         {
           "label": "Drive",
@@ -63,15 +63,15 @@
       "highlights": [
         {
           "label": "Range",
-          "value": "520 km*"
+          "value": "520 km"
         },
         {
           "label": "Charging",
-          "value": "Fast DC*"
+          "value": "Fast DC"
         },
         {
           "label": "Drive",
-          "value": "RWD*"
+          "value": "RWD"
         }
       ],
       "featured": false
@@ -91,15 +91,15 @@
       "highlights": [
         {
           "label": "Seating",
-          "value": "6–7 seats*"
+          "value": "6 to 7 seats"
         },
         {
           "label": "Range",
-          "value": "580 km*"
+          "value": "580 km"
         },
         {
           "label": "Drive",
-          "value": "AWD*"
+          "value": "AWD"
         }
       ],
       "featured": false
@@ -119,15 +119,15 @@
       "highlights": [
         {
           "label": "Range",
-          "value": "620 km*"
+          "value": "620 km"
         },
         {
           "label": "Charging",
-          "value": "Fast DC*"
+          "value": "Fast DC"
         },
         {
           "label": "Drive",
-          "value": "RWD*"
+          "value": "RWD"
         }
       ],
       "featured": false
@@ -147,15 +147,15 @@
       "highlights": [
         {
           "label": "Range",
-          "value": "640 km*"
+          "value": "640 km"
         },
         {
           "label": "Charging",
-          "value": "Fast DC*"
+          "value": "Fast DC"
         },
         {
           "label": "Drive",
-          "value": "AWD*"
+          "value": "AWD"
         }
       ],
       "featured": false
@@ -175,15 +175,15 @@
       "highlights": [
         {
           "label": "Range",
-          "value": "570 km*"
+          "value": "570 km"
         },
         {
           "label": "Charging",
-          "value": "Fast DC*"
+          "value": "Fast DC"
         },
         {
           "label": "Drive",
-          "value": "RWD / AWD*"
+          "value": "RWD or AWD"
         }
       ],
       "featured": false
@@ -203,15 +203,15 @@
       "highlights": [
         {
           "label": "Range",
-          "value": "600 km*"
+          "value": "600 km"
         },
         {
           "label": "Charging",
-          "value": "Fast DC*"
+          "value": "Fast DC"
         },
         {
           "label": "Drive",
-          "value": "RWD*"
+          "value": "RWD"
         }
       ],
       "featured": false

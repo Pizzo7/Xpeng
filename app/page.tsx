@@ -1,5 +1,7 @@
 import dynamic from "next/dynamic";
 import { Hero } from "@/components/home/Hero";
+import { WhyXpeng } from "@/components/home/WhyXpeng";
+import { pageMetadata } from "@/lib/seo";
 import { ModelFinder } from "@/components/home/ModelFinder";
 
 const FeaturedModelShowcase = dynamic(
@@ -22,6 +24,13 @@ const AssemblyStory = dynamic(
   { ssr: true },
 );
 
+export const metadata = pageMetadata({
+  title: "Electric cars in Ghana",
+  description:
+    "Quiet power. Long range. Explore XPENG electric cars and book a test drive in Ghana.",
+  path: "/",
+});
+
 const TestDrivePreview = dynamic(
   () =>
     import("@/components/home/TestDrivePreview").then(
@@ -35,6 +44,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ModelFinder />
+      <WhyXpeng />
       <FeaturedModelShowcase />
       <LifestyleSection />
       <AssemblyStory />

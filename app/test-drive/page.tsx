@@ -1,17 +1,23 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TestDriveForm } from "@/components/forms/TestDriveForm";
 import { Reveal } from "@/components/motion";
 import { site } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Book a Test Drive",
   description:
-    "Book an XPENG test drive in Accra, Kumasi, and other major cities in Ghana.",
-};
+    "Book an XPENG test drive in Accra, Kumasi, or another city in Ghana.",
+  path: "/test-drive",
+});
 
-export default function TestDrivePage() {
+export default async function TestDrivePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ model?: string }>;
+}) {
+  const { model } = await searchParams;
   return (
     <div className="pt-8 pb-12 sm:pt-10 sm:pb-16">
       <Container>
@@ -29,7 +35,7 @@ export default function TestDrivePage() {
               </div>
             </div>
           </Reveal>
-          <TestDriveForm />
+          <TestDriveForm initialModel={model} />
         </div>
       </Container>
     </div>

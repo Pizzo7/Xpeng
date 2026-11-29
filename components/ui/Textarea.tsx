@@ -24,7 +24,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             "w-full rounded-sm border bg-ink-soft px-4 py-3 text-mist placeholder:text-silver-dark transition-colors min-h-[120px] resize-y",
             error
               ? "border-red-400/70 focus:border-red-400"
-              : "border-silver/20 focus:border-gold/60",
+              : "border-silver/20 focus:border-mist",
             className,
           ].join(" ")}
           aria-invalid={Boolean(error)}

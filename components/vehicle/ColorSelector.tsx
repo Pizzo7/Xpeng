@@ -61,7 +61,7 @@ export function ColorSelector({ colors }: ColorSelectorProps) {
                   onClick={() => setSelected(color.id)}
                   className={[
                     "h-9 w-9 cursor-pointer rounded-full border-2 transition-colors",
-                    checked ? "border-gold" : "border-transparent",
+                    checked ? "border-mist" : "border-transparent",
                   ].join(" ")}
                   style={{ backgroundColor: color.hex }}
                 />

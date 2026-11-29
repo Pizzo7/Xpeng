@@ -19,7 +19,6 @@ export function BrandLogo({
         src="/brand/xpeng-logo-white.png"
         alt={`${site.companyName} logo`}
         fill
-        priority
         sizes="168px"
         className="object-contain object-left brightness-0"
       />

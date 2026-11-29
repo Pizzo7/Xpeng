@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
 import { discover } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Charging points",
-  description:
-    "XPENG charging points and partner locations across Ghana.",
-};
+export const metadata = pageMetadata({
+  title: "Charging",
+  description: "XPENG charging points and partner locations across Ghana.",
+  path: "/charging-points",
+});
 
 export default function ChargingPointsPage() {
   const content = discover.chargingPoints;
@@ -40,8 +40,8 @@ export default function ChargingPointsPage() {
               key={point.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <TiltCard className="flex h-full flex-col border border-transparent bg-ink-soft p-6 transition-colors hover:border-gold/40">
-                <p className="text-xs uppercase tracking-brand text-gold">
+              <TiltCard className="flex h-full flex-col border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist">
+                <p className="text-xs uppercase tracking-brand text-mist">
                   {point.city}
                 </p>
                 <h2 className="mt-2 font-display text-2xl text-mist">

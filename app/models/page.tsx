@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -7,11 +7,12 @@ import { ModelsHero } from "@/components/models/ModelsHero";
 import { ModelsExplorer } from "@/components/models/ModelsExplorer";
 import { models } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Models",
   description:
     "Explore the XPENG lineup in Ghana — SUV, sedan, and MPV. Specs and availability are confirmed model by model.",
-};
+  path: "/models",
+});
 
 export default function ModelsPage() {
   const featured = models.models.find((m) => m.featured);
@@ -39,7 +40,7 @@ export default function ModelsPage() {
             <Reveal>
               <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
                 <div>
-                  <p className="text-xs uppercase tracking-brand text-gold mb-3">
+                  <p className="text-xs uppercase tracking-brand text-mist mb-3">
                     Spotlight
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-mist">
@@ -58,7 +59,7 @@ export default function ModelsPage() {
                   </div>
                 </div>
                 <Reveal direction="right" delay={0.08}>
-                  <TiltCard className="border border-transparent bg-ink p-6 transition-colors hover:border-gold/40 sm:p-8">
+                  <TiltCard className="border border-transparent bg-ink p-6 transition-colors hover:border-mist sm:p-8">
                     <p className="font-sans text-4xl tracking-tight text-mist sm:text-5xl md:text-6xl">
                       {featured.name}
                     </p>

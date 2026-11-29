@@ -71,9 +71,9 @@ function MobileAccordion({
                     href={link.href}
                     onClick={onClose}
                     className={[
-                      "block cursor-pointer rounded px-3 py-2.5 text-sm transition-colors duration-300",
+                      "block cursor-pointer rounded px-3 py-2.5 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",
                       itemActive
-                        ? "bg-gold/10 text-mist"
+                        ? "bg-mist/10 text-mist"
                         : "text-mist-dim hover:bg-surface-hover hover:text-mist",
                     ].join(" ")}
                   >

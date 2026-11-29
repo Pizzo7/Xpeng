@@ -6,6 +6,7 @@ import { ModelCard } from "@/components/models/ModelCard";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { models } from "@/lib/data";
 import { durations, easeOut } from "@/lib/motion";
+import { moveTabIndex } from "@/lib/keyboard";
 
 /**
  * Category filter + animated model grid.
@@ -26,7 +27,7 @@ export function ModelsExplorer() {
         role="tablist"
         aria-label="Model categories"
       >
-        {models.categories.map((cat) => {
+        {models.categories.map((cat, index) => {
           const selected = active === cat.id;
           return (
             <button
@@ -35,11 +36,28 @@ export function ModelsExplorer() {
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(cat.id)}
+              onKeyDown={(event) => {
+                const next = moveTabIndex(
+                  event.key,
+                  index,
+                  models.categories.length,
+                );
+                if (next === null) return;
+                event.preventDefault();
+                const nextCat = models.categories[next];
+                if (!nextCat) return;
+                setActive(nextCat.id);
+                const tabs =
+                  event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                    '[role="tab"]',
+                  );
+                tabs?.[next]?.focus();
+              }}
               className={[
                 "cursor-pointer rounded-sm border px-4 py-2 text-sm tracking-wide transition-all duration-300",
                 selected
-                  ? "border-gold bg-gold/10 text-mist"
-                  : "border-transparent text-mist-dim hover:border-gold hover:text-mist",
+                  ? "border-mist bg-mist/10 text-mist"
+                  : "border-transparent text-mist-dim hover:border-mist hover:text-mist",
               ].join(" ")}
             >
               {cat.label}

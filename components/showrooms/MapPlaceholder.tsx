@@ -13,16 +13,16 @@ export function MapPlaceholder({ mapUrl, label }: MapPlaceholderProps) {
 
   return (
     <div className="relative flex h-36 items-center justify-center overflow-hidden bg-ink-muted grain sm:h-40">
-      <div className="absolute inset-0 bg-gradient-to-br from-ink via-transparent to-gold/10" />
+      <div className="absolute inset-0 bg-gradient-to-br from-ink via-transparent to-mist/10" />
       <div className="relative z-10 px-4 text-center">
-        <p className="text-xs uppercase tracking-brand text-gold">Location</p>
+        <p className="text-xs uppercase tracking-brand text-mist">Location</p>
         {hasLink ? (
           <Pressable as="span" variant="icon" className="mt-3 inline-block">
             <a
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer text-sm text-gold hover:underline"
+              className="cursor-pointer text-sm text-mist hover:underline"
               aria-label={`Open map for ${label}`}
             >
               Open map →
