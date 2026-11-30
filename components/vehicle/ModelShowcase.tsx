@@ -70,7 +70,7 @@ export function ModelShowcase({
     viewOverride?.src ?? activeColor?.image ?? gallery[0]?.src ?? "";
   const displayAlt =
     viewOverride?.alt ??
-    (activeColor ? `${modelName} — ${activeColor.name}` : modelName);
+    (activeColor ? `${modelName}, ${activeColor.name}` : modelName);
 
   const selectColor = (id: string) => {
     setSelectedId(id);

@@ -4,24 +4,48 @@
   "headline": "XPENG X9",
   "subheadline": "Space-first electric MPV for families in Ghana",
   "priceGhs": 1650000,
-  "priceNote": "Indicative Ghana price — confirm final offer with our team",
+  "priceNote": "Indicative Ghana price, confirm final offer with our team",
   "availableInGhana": false,
   "specs": {
-    "range": "Up to 600 km*",
-    "acceleration": "Under 6.0 s*",
-    "battery": "High-voltage pack*",
-    "charging": "Fast DC supported*",
-    "dimensions": "See brochure*"
+    "range": "Up to 600 km",
+    "acceleration": "Under 6.0 s",
+    "battery": "High-voltage pack",
+    "charging": "Fast DC supported",
+    "dimensions": "See brochure"
   },
   "specRows": [
-    { "label": "Range", "value": "Up to 600 km*" },
-    { "label": "Acceleration", "value": "Under 6.0 s 0–100*" },
-    { "label": "Battery", "value": "High-voltage pack*" },
-    { "label": "Charging", "value": "10–80% fast DC*" },
-    { "label": "Dimensions", "value": "See brochure*" },
-    { "label": "Drivetrain", "value": "Electric*" },
-    { "label": "Seating", "value": "5–7*" },
-    { "label": "Boot capacity", "value": "Generous*" }
+    {
+      "label": "Range",
+      "value": "Up to 600 km"
+    },
+    {
+      "label": "Acceleration",
+      "value": "Under 6.0 s 0 to 100"
+    },
+    {
+      "label": "Battery",
+      "value": "High-voltage pack"
+    },
+    {
+      "label": "Charging",
+      "value": "10 to 80% fast DC"
+    },
+    {
+      "label": "Dimensions",
+      "value": "See brochure"
+    },
+    {
+      "label": "Drivetrain",
+      "value": "Electric"
+    },
+    {
+      "label": "Seating",
+      "value": "5 to 7"
+    },
+    {
+      "label": "Boot capacity",
+      "value": "Generous"
+    }
   ],
   "features": [
     {
@@ -60,16 +84,38 @@
     }
   ],
   "wheels": [
-    { "id": "w1", "name": "Aero 20\"", "image": "/images/g9l/wheel-1.jpg" },
-    { "id": "w2", "name": "Sport 21\"", "image": "/images/g9l/wheel-2.jpg" }
+    {
+      "id": "w1",
+      "name": "Aero 20\"",
+      "image": "/images/g9l/wheel-1.jpg"
+    },
+    {
+      "id": "w2",
+      "name": "Sport 21\"",
+      "image": "/images/g9l/wheel-2.jpg"
+    }
   ],
   "interiors": [
-    { "id": "i1", "name": "Light Cabin", "image": "/images/g9l/interior-1.jpg" },
-    { "id": "i2", "name": "Dark Cabin", "image": "/images/g9l/interior-2.jpg" }
+    {
+      "id": "i1",
+      "name": "Light Cabin",
+      "image": "/images/g9l/interior-1.jpg"
+    },
+    {
+      "id": "i2",
+      "name": "Dark Cabin",
+      "image": "/images/g9l/interior-2.jpg"
+    }
   ],
   "gallery": [
-    { "src": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg", "alt": "XPENG X9 Arctic White front view" },
-    { "src": "/brand/xpeng_models/XPENG_X9_Pearl_White.jpg", "alt": "XPENG X9 Pearl White" }
+    {
+      "src": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg",
+      "alt": "XPENG X9 Arctic White front view"
+    },
+    {
+      "src": "/brand/xpeng_models/XPENG_X9_Pearl_White.jpg",
+      "alt": "XPENG X9 Pearl White"
+    }
   ],
   "lifestyle": [
     {

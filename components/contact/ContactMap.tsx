@@ -32,7 +32,7 @@ export function ContactMap({ location }: ContactMapProps) {
 
       <div className="relative h-44 w-full bg-ink-muted sm:h-52 md:h-56">
         <iframe
-          title={`Map — ${location.name}`}
+          title={`Map, ${location.name}`}
           src={location.mapEmbedUrl}
           className="absolute inset-0 h-full w-full border-0 grayscale-[20%] contrast-[1.05]"
           loading="lazy"

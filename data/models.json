@@ -1,6 +1,6 @@
 {
   "headline": "XPENG Models",
-  "subheadline": "Explore the XPENG lineup for Ghana — SUVs, sedans, and family MPVs.",
+  "subheadline": "Explore the XPENG lineup for Ghana, SUVs, sedans, and family MPVs.",
   "categories": [
     {
       "id": "all",
@@ -25,7 +25,7 @@
       "name": "G9L",
       "fullName": "XPENG G9L",
       "category": "suv",
-      "tagline": "Flagship SUV — now in Ghana",
+      "tagline": "Flagship SUV, now in Ghana",
       "description": "Our flagship electric SUV for family and executive journeys, with refined comfort and confident highway range.",
       "status": "available",
       "statusLabel": "",
@@ -138,7 +138,7 @@
       "fullName": "XPENG G9",
       "category": "suv",
       "tagline": "Premium electric SUV",
-      "description": "A premium SUV with a quiet cabin and strong presence — built for mixed city traffic and intercity routes.",
+      "description": "A premium SUV with a quiet cabin and strong presence, built for mixed city traffic and intercity routes.",
       "status": "coming",
       "statusLabel": "",
       "href": "/models/g9",

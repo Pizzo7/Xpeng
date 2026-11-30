@@ -17,7 +17,7 @@ export function pageMetadata({
     url: "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "XPENG Ghana — electric cars in Ghana",
+    alt: "XPENG Ghana, electric cars in Ghana",
   };
 
   return {

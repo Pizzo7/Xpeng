@@ -123,7 +123,7 @@ export function ModelFinder() {
               Find your ideal XPENG
             </h2>
             <p className="mt-3 text-mist-dim">
-              Pick a model — browse with the arrows or the tabs above.
+              Pick a model. Browse with the arrows or the tabs above.
             </p>
           </div>
         </Reveal>

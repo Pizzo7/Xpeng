@@ -21,7 +21,7 @@
         "address": "American House area, East Legon, Accra",
         "type": "AC",
         "access": "Public",
-        "hours": "Daily 07:00–22:00",
+        "hours": "Daily 07:00 to 22:00",
         "note": "Convenient for residential and office charging."
       },
       {
@@ -31,7 +31,7 @@
         "address": "Harper Road, Adum, Kumasi",
         "type": "AC",
         "access": "Partner site",
-        "hours": "Daily 08:00–20:00",
+        "hours": "Daily 08:00 to 20:00",
         "note": "Near the Kumasi showroom for easy service visits."
       }
     ]

@@ -81,7 +81,7 @@ export default function ContactPage() {
                       </a>
                     </div>
                     <p className="text-xs text-mist-dim">
-                      Located in Airport City, Accra — open directions for the
+                      Located in Airport City, Accra. Open directions for the
                       exact pin.
                     </p>
                   </div>

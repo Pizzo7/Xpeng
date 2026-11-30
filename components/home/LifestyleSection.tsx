@@ -17,7 +17,7 @@ export function LifestyleSection() {
       <Container>
         <Reveal direction="left">
           <SectionHeading
-            title="Made for the road — and the people in it"
+            title="Made for the road, and the people in it"
             description="Coastal weekends, city evenings, and family days across Ghana."
           />
         </Reveal>

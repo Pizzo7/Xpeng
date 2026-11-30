@@ -11,7 +11,7 @@ export function WhatsAppButton() {
   const href =
     number.length > 0
       ? `https://wa.me/${number}`
-      : `https://wa.me/?text=${encodeURIComponent("Hello XPENG Ghana — I am interested in the XPENG lineup.")}`;
+      : `https://wa.me/?text=${encodeURIComponent("Hello XPENG Ghana. I am interested in the XPENG lineup.")}`;
 
   return (
     <a

@@ -42,7 +42,7 @@ export function FeaturedModelShowcase() {
                   Intelligent Parking
                 </h3>
                 <p className="leading-relaxed text-mist-dim">
-                  Park with precision in tight city spaces — cameras and sensors
+                  Park with precision in tight city spaces. Cameras and sensors
                   guide every move so everyday manoeuvres feel effortless.
                 </p>
               </div>
@@ -67,7 +67,7 @@ export function FeaturedModelShowcase() {
                   Road presence
                 </h3>
                 <p className="leading-relaxed text-mist-dim">
-                  Composed electric power for Ghana’s roads — from city streets
+                  Composed electric power for Ghana’s roads, from city streets
                   to coastal stretches, with a planted stance and quiet
                   confidence.
                 </p>

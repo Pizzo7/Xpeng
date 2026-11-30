@@ -8,7 +8,7 @@ import { models, site } from "@/lib/data";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: `${site.companyName} — ${site.distributorWording}`,
+  description: `${site.companyName}. ${site.distributorWording}`,
   path: "/about",
 });
 
@@ -43,7 +43,7 @@ const PILLARS = [
   },
   {
     title: "Charging",
-    body: "Home wallboxes and partner public chargers — we help you choose the right setup.",
+    body: "Home wallboxes and partner public chargers. We help you choose the right setup.",
     href: "/charging-points",
   },
   {
@@ -76,7 +76,7 @@ export default function AboutPage() {
         <Reveal direction="left" className="mt-12">
           <SectionHeading
             title="Vehicle types for every journey"
-            description="The XPENG Ghana lineup covers SUVs, sedans, and MPVs — so you can match the car to how you drive."
+            description="The XPENG Ghana lineup covers SUVs, sedans, and MPVs, so you can match the car to how you drive."
             className="max-w-4xl mb-8"
           />
         </Reveal>
@@ -117,7 +117,7 @@ export default function AboutPage() {
         <Reveal direction="left" className="mt-16">
           <SectionHeading
             title="The XPENG Ghana lineup"
-            description="Explore every model we offer — specs, availability, and test drives confirmed with our team."
+            description="Explore every model we offer. Specs, availability, and test drives are confirmed with our team."
             className="max-w-4xl mb-8"
           />
         </Reveal>
@@ -154,7 +154,7 @@ export default function AboutPage() {
         <Reveal direction="left" className="mt-16">
           <SectionHeading
             title="How we support you"
-            description="From first visit to everyday ownership — local help, clear advice, and a team close by."
+            description="From first visit to everyday ownership. Local help, clear advice, and a team close by."
             className="max-w-4xl mb-8"
           />
         </Reveal>

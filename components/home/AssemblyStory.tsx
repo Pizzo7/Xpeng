@@ -166,7 +166,7 @@ export function AssemblyStory() {
                     transition={{ duration: durations.fast, ease: easeOut }}
                     className="w-full cursor-pointer border-l-2 pl-5 text-left"
                     style={{
-                      borderColor: isActive ? "#C4A35A" : "transparent",
+                      borderColor: isActive ? "#0e0e0e" : "transparent",
                     }}
                   >
                     <h3 className="font-display text-2xl text-mist">

@@ -10,7 +10,7 @@ import { models } from "@/lib/data";
 export const metadata = pageMetadata({
   title: "Models",
   description:
-    "Explore the XPENG lineup in Ghana — SUV, sedan, and MPV. Specs and availability are confirmed model by model.",
+    "Explore the XPENG lineup in Ghana. SUV, sedan, and MPV. Specs and availability are confirmed model by model.",
   path: "/models",
 });
 
