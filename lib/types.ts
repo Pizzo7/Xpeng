@@ -13,6 +13,9 @@ export interface Showroom {
   phone: string;
   hours: string;
   mapUrl: string;
+  /** Pin position for the mini map on the showroom card */
+  lat?: number;
+  lng?: number;
 }
 
 export interface ContactLocation {

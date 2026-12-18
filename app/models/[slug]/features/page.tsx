@@ -14,17 +14,13 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-/** Only models with grouped detail data get a features page. */
+/** Every model has a features and details page. */
 function getFeaturesModel(slug: string) {
-  const model = getModelDetail(slug);
-  if (!model?.detailGroups || model.detailGroups.length === 0) return null;
-  return model;
+  return getModelDetail(slug);
 }
 
 export function generateStaticParams() {
-  return getModelSlugs()
-    .filter((slug) => getFeaturesModel(slug))
-    .map((slug) => ({ slug }));
+  return getModelSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -47,6 +43,12 @@ export default async function ModelFeaturesPage({ params }: PageProps) {
   if (!model) notFound();
 
   const image = model.gallery[0];
+  const groups =
+    model.detailGroups && model.detailGroups.length > 0
+      ? model.detailGroups
+      : model.specRows.length > 0
+        ? [{ title: "Key specifications", rows: model.specRows }]
+        : [];
 
   return (
     <div className="pb-section-sm sm:pb-section">
@@ -91,7 +93,7 @@ export default async function ModelFeaturesPage({ params }: PageProps) {
               Details
             </h2>
           </Reveal>
-          {model.detailGroups?.map((group) => (
+          {groups.map((group) => (
             <section key={group.title} aria-labelledby={`group-${group.title}`}>
               <h3
                 id={`group-${group.title}`}
@@ -104,11 +106,10 @@ export default async function ModelFeaturesPage({ params }: PageProps) {
               </div>
             </section>
           ))}
-          {model.detailNote ? (
-            <p className="max-w-3xl text-sm leading-relaxed text-mist-dim">
-              {model.detailNote}
-            </p>
-          ) : null}
+          <p className="max-w-3xl text-sm leading-relaxed text-mist-dim">
+            {model.detailNote ??
+              "Specifications, equipment and availability for Ghana are confirmed by our team. Contact us for the full details of this model."}
+          </p>
         </div>
 
         <Reveal>

@@ -12,6 +12,13 @@ export function FeaturedModelShowcase() {
   const model = getFeaturedModel();
   const keySpecs = model.specRows;
   const lead = model.features[0];
+  // Pick a column count that fills every row, so no grey gaps show
+  const featureCols =
+    model.features.length % 4 === 0
+      ? "lg:grid-cols-4"
+      : model.features.length % 3 === 0
+        ? "lg:grid-cols-3"
+        : "lg:grid-cols-2";
   const leadImage = model.gallery[0];
 
   return (
@@ -32,7 +39,7 @@ export function FeaturedModelShowcase() {
             >
               <div className="relative aspect-[4/3] bg-ink-muted">
                 <SkeletonImage
-                  src={leadImage?.src ?? "/brand/xpeng_models/XPENG_G7_placeholder.png"}
+                  src={leadImage?.src ?? "/brand/xpeng_models/Xpeng-G7-8.jpg"}
                   alt={leadImage?.alt ?? model.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -96,7 +103,12 @@ export function FeaturedModelShowcase() {
             ))}
           </dl>
 
-          <div className="grid gap-px bg-[color:var(--ink-muted)] sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className={[
+              "grid gap-px bg-[color:var(--ink-muted)] sm:grid-cols-2",
+              featureCols,
+            ].join(" ")}
+          >
             {model.features.map((feature) => (
               <article key={feature.id} className="bg-white px-4 py-4 sm:px-5 sm:py-5">
                 <h3 className="font-display text-lg text-mist">{feature.title}</h3>

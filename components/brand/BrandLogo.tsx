@@ -5,6 +5,8 @@ import { site } from "@/lib/data";
 
 interface BrandLogoProps {
   className?: string;
+  /** "dark" draws a black mark (light backgrounds), "light" a white mark */
+  tone?: "dark" | "light";
 }
 
 /**
@@ -12,6 +14,7 @@ interface BrandLogoProps {
  */
 export function BrandLogo({
   className = "relative h-9 w-[168px]",
+  tone = "dark",
 }: BrandLogoProps) {
   return (
     <div className={className}>
@@ -20,7 +23,10 @@ export function BrandLogo({
         alt={`${site.companyName} logo`}
         fill
         sizes="168px"
-        className="object-contain object-left brightness-0"
+        className={[
+          "object-contain object-left",
+          tone === "dark" ? "brightness-0" : "",
+        ].join(" ")}
       />
     </div>
   );

@@ -15,7 +15,12 @@ export function ShowroomCard({ showroom }: ShowroomCardProps) {
       as="article"
       className="overflow-hidden border border-transparent bg-ink-soft transition-colors hover:border-mist"
     >
-      <MapPlaceholder mapUrl={showroom.mapUrl} label={showroom.name} />
+      <MapPlaceholder
+        mapUrl={showroom.mapUrl}
+        label={showroom.name}
+        lat={showroom.lat}
+        lng={showroom.lng}
+      />
       <div className="space-y-3 p-6">
         <p className="text-xs uppercase tracking-brand text-mist">
           {showroom.city}

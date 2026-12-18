@@ -4,7 +4,7 @@
   "tagline": "Electric mobility, available in Ghana",
   "phone": "+233 24 493 2485",
   "whatsapp": "+233 54 432 5689",
-  "email": "hyundaisalesghana@stalliongroup.com",
+  "email": "hello@xpengghana.com",
   "siteUrl": "https://www.xpengghana.com",
   "socials": {
     "instagram": "https://instagram.com/xpengghana",
@@ -35,7 +35,9 @@
       "address": "Greater Accra Region, Ghana",
       "phone": "+233 24 493 2485",
       "hours": "Contact the showroom to confirm opening hours",
-      "mapUrl": "https://www.openstreetmap.org/search?query=Obetsebi%20Lamptey%20Circle%2C%20Accra"
+      "mapUrl": "https://www.openstreetmap.org/search?query=Obetsebi%20Lamptey%20Circle%2C%20Accra",
+      "lat": 5.5703,
+      "lng": -0.2253
     },
     {
       "id": "takoradi-main",
@@ -44,7 +46,9 @@
       "address": "Western Region, Ghana",
       "phone": "+233 24 493 2485",
       "hours": "Contact the showroom to confirm opening hours",
-      "mapUrl": "https://www.openstreetmap.org/search?query=Takoradi%2C%20Ghana"
+      "mapUrl": "https://www.openstreetmap.org/search?query=Takoradi%2C%20Ghana",
+      "lat": 4.8962,
+      "lng": -1.7554
     },
     {
       "id": "kumasi-main",
@@ -53,7 +57,9 @@
       "address": "Ashanti Region, Ghana",
       "phone": "+233 24 493 2485",
       "hours": "Contact the showroom to confirm opening hours",
-      "mapUrl": "https://www.openstreetmap.org/search?query=Kumasi%2C%20Ghana"
+      "mapUrl": "https://www.openstreetmap.org/search?query=Kumasi%2C%20Ghana",
+      "lat": 6.6885,
+      "lng": -1.6244
     }
   ],
   "ghanaNotes": {
@@ -66,10 +72,10 @@
   },
   "privacy": {
     "headline": "Privacy Policy",
-    "body": "XPENG Ghana respects your privacy. When you book a test drive, request a quote, or contact our team, we collect only the details needed to respond, such as your name, phone number, email, preferred city, and message.\n\nWe use this information to confirm appointments, share model information, and improve our customer experience. We do not sell your personal data. Access is limited to authorised staff and service partners who help fulfil your request.\n\nYou may ask us to update or delete your contact details by emailing hyundaisalesghana@stalliongroup.com. This policy may be updated as our services grow; the latest version will always appear on this page."
+    "body": "XPENG Ghana respects your privacy. When you book a test drive, request a quote, or contact our team, we collect only the details needed to respond, such as your name, phone number, email, preferred city, and message.\n\nWe use this information to confirm appointments, share model information, and improve our customer experience. We do not sell your personal data. Access is limited to authorised staff and service partners who help fulfil your request.\n\nYou may ask us to update or delete your contact details by emailing hello@xpengghana.com. This policy may be updated as our services grow; the latest version will always appear on this page."
   },
   "terms": {
     "headline": "Terms of Use",
-    "body": "By using the XPENG Ghana website, you agree to browse model information, showroom details, and forms for personal enquiry purposes only.\n\nVehicle specifications, pricing, colours, and availability shown on this site are illustrative and may change. Final offers are confirmed by XPENG Ghana in writing at the point of sale.\n\nContent on this site, including text, imagery, and branding, belongs to XPENG Ghana or its licensors and may not be copied for commercial use without permission.\n\nFor sales, service, or ownership questions, contact our Accra Experience Centre or email hyundaisalesghana@stalliongroup.com."
+    "body": "By using the XPENG Ghana website, you agree to browse model information, showroom details, and forms for personal enquiry purposes only.\n\nVehicle specifications, pricing, colours, and availability shown on this site are illustrative and may change. Final offers are confirmed by XPENG Ghana in writing at the point of sale.\n\nContent on this site, including text, imagery, and branding, belongs to XPENG Ghana or its licensors and may not be copied for commercial use without permission.\n\nFor sales, service, or ownership questions, contact our Accra Experience Centre or email hello@xpengghana.com."
   }
 }

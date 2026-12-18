@@ -74,13 +74,13 @@ export function Hero() {
                 variants={staggerItem}
                 className="font-display text-4xl leading-[1.12] text-balance text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl"
               >
-                XPENG electric cars in Ghana
+                The XPENG G7 in Ghana
               </motion.h1>
               <motion.p
                 variants={staggerItem}
                 className="mt-3 max-w-sm text-sm leading-snug text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] sm:text-base"
               >
-                Quiet power. Long range.
+                AI-powered electric SUV. Fast charging. Long range.
               </motion.p>
 
               <motion.div
@@ -88,14 +88,14 @@ export function Hero() {
                 className="mt-6 flex flex-wrap items-center gap-4 sm:gap-5"
                 transition={{ duration: 0.55, ease: easeOut }}
               >
-                <Button href="/test-drive" variant="gold" size="md">
-                  Book a Test Drive
+                <Button href="/test-drive?model=g7" variant="gold" size="md">
+                  Book a G7 Test Drive
                 </Button>
                 <Link
-                  href="/models"
+                  href="/models/g7/features"
                   className="text-base font-medium text-white underline-offset-4 [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  Explore Models
+                  Explore the G7
                 </Link>
               </motion.div>
             </motion.div>
