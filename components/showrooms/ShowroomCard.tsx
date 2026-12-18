@@ -2,6 +2,7 @@
 
 import { TiltCard } from "@/components/motion";
 import type { Showroom } from "@/lib/types";
+import { telHref } from "@/lib/format";
 import { MapPlaceholder } from "@/components/showrooms/MapPlaceholder";
 
 interface ShowroomCardProps {
@@ -22,7 +23,7 @@ export function ShowroomCard({ showroom }: ShowroomCardProps) {
         <h2 className="font-display text-2xl text-mist">{showroom.name}</h2>
         <p className="text-sm text-mist-dim">{showroom.address}</p>
         <p className="text-sm text-mist-dim">
-          <a href={`tel:${showroom.phone}`} className="hover:text-mist">
+          <a href={telHref(showroom.phone)} className="hover:text-mist">
             {showroom.phone}
           </a>
         </p>

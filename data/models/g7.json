@@ -1,0 +1,217 @@
+{
+  "id": "g7",
+  "name": "XPENG G7",
+  "headline": "XPENG G7",
+  "subheadline": "The AI-powered electric SUV for Ghana journeys",
+  "overview": "The XPENG G7 is a five-seat, mid-size electric SUV built around XPENG's own Turing AI chips. It pairs a long-range LFP battery with an 800 V platform for fast charging, a head-up display developed with Huawei, and a quiet, spacious cabin.",
+  "priceGhs": 0,
+  "priceNote": "Pricing is confirmed by our team. Contact us for a written offer.",
+  "availableInGhana": true,
+  "specs": {
+    "range": "",
+    "acceleration": "",
+    "battery": "68.5 kWh or 80.8 kWh LFP",
+    "charging": "",
+    "dimensions": "4,892 x 1,925 x 1,655 mm"
+  },
+  "specRows": [],
+  "features": [
+    {
+      "id": "turing",
+      "title": "Turing AI intelligence",
+      "description": "XPENG's own Turing AI chips run the assisted driving and the cabin. The Ultra trim carries three of them, for over 2,200 TOPS of computing power."
+    },
+    {
+      "id": "charging",
+      "title": "800 V fast charging",
+      "description": "An 800 V platform with 5C charging support, built so a short stop can add a long stretch of range."
+    },
+    {
+      "id": "range",
+      "title": "Long range",
+      "description": "Up to 702 km on the CLTC test cycle with the 80.8 kWh battery, and 602 km with the 68.5 kWh battery."
+    },
+    {
+      "id": "hud",
+      "title": "AR head-up display",
+      "description": "A head-up display developed with Huawei shows navigation and driving prompts in your line of sight."
+    },
+    {
+      "id": "cabin",
+      "title": "Smart cabin screens",
+      "description": "A 15.6 inch centre screen, an 8 inch rear screen and a 9 inch digital rearview mirror."
+    },
+    {
+      "id": "ride",
+      "title": "Adaptive suspension",
+      "description": "Intelligent adaptive damping is standard, for a smooth and quiet ride on city streets and highways."
+    }
+  ],
+  "detailGroups": [
+    {
+      "title": "Performance",
+      "rows": [
+        {
+          "label": "Drive",
+          "value": "Rear-wheel drive, single motor"
+        },
+        {
+          "label": "Power",
+          "value": "218 kW (296 hp)"
+        },
+        {
+          "label": "Torque",
+          "value": "450 Nm"
+        },
+        {
+          "label": "Top speed",
+          "value": "202 km/h"
+        }
+      ]
+    },
+    {
+      "title": "Battery and charging",
+      "rows": [
+        {
+          "label": "Battery type",
+          "value": "Lithium iron phosphate (LFP)"
+        },
+        {
+          "label": "Battery sizes",
+          "value": "68.5 kWh or 80.8 kWh"
+        },
+        {
+          "label": "Range (CLTC)",
+          "value": "602 km or 702 km"
+        },
+        {
+          "label": "Charging",
+          "value": "800 V platform, 5C fast charging"
+        }
+      ]
+    },
+    {
+      "title": "Size and space",
+      "rows": [
+        {
+          "label": "Length",
+          "value": "4,892 mm"
+        },
+        {
+          "label": "Width",
+          "value": "1,925 mm"
+        },
+        {
+          "label": "Height",
+          "value": "1,655 mm"
+        },
+        {
+          "label": "Wheelbase",
+          "value": "2,890 mm"
+        },
+        {
+          "label": "Seats",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "title": "Intelligence and cabin",
+      "rows": [
+        {
+          "label": "Max trim",
+          "value": "Dual NVIDIA Orin-X chips, 508 TOPS"
+        },
+        {
+          "label": "Ultra trim",
+          "value": "Three XPENG Turing AI chips, over 2,200 TOPS"
+        },
+        {
+          "label": "Assisted driving",
+          "value": "Vision-based XNGP system"
+        },
+        {
+          "label": "Head-up display",
+          "value": "AR-HUD developed with Huawei"
+        },
+        {
+          "label": "Screens",
+          "value": "15.6 in centre, 8 in rear, 9 in digital rearview mirror"
+        },
+        {
+          "label": "Suspension",
+          "value": "Intelligent adaptive damping"
+        }
+      ]
+    }
+  ],
+  "detailNote": "Figures are the published China-market specification for the XPENG G7 at launch, and range is on the CLTC cycle, which is usually higher than real-world range. Ghana trims, equipment and availability are confirmed by our team.",
+  "colors": [],
+  "gallery": [
+    {
+      "src": "/brand/xpeng_models/XPENG_G7_placeholder.png",
+      "alt": "XPENG G7 (official photo coming soon)"
+    }
+  ],
+  "lifestyle": [
+    {
+      "id": "coast",
+      "title": "Coastal drives",
+      "description": "Quiet electric power for Accra-to-coast weekends and smooth highway cruising.",
+      "poster": "/images/pic_20260412172739_26767.jpg.jpeg",
+      "video": "/videos/driving-scene.mp4"
+    },
+    {
+      "id": "interior-lux",
+      "title": "Cabin calm",
+      "description": "A refined cabin for family days, executive trips, and evening city drives.",
+      "poster": "/images/pic_20260412172739_26767.jpg.jpeg",
+      "video": "/videos/_users_1a03c492_9658_4404_b72b_497614eb29a5_generated_be1f3182_45a3.mp4"
+    }
+  ],
+  "assemblyStory": [
+    {
+      "id": "battery",
+      "title": "Battery architecture",
+      "description": "A high-voltage pack engineered for everyday range and confident fast charging."
+    },
+    {
+      "id": "motors",
+      "title": "Electric motors",
+      "description": "Smooth, responsive power delivery tuned for city traffic and open roads."
+    },
+    {
+      "id": "chassis",
+      "title": "Chassis and structure",
+      "description": "A rigid structure that supports comfort, stability, and a premium driving feel."
+    },
+    {
+      "id": "cabin",
+      "title": "Seats and cabin",
+      "description": "Thoughtful seating and materials that stay comfortable in Ghana’s climate."
+    }
+  ],
+  "ownership": {
+    "charging": "Charge at home with a wallbox, or use partner public chargers in Accra, Kumasi, and coastal cities. Our team can help you choose the right setup for your model.",
+    "warranty": "Every XPENG includes manufacturer-backed warranty coverage. Visit our Accra or Kumasi showroom for full terms and claim support.",
+    "service": "Scheduled maintenance, software updates, and body repairs are handled through authorised XPENG service partners across Ghana.",
+    "faq": [
+      {
+        "q": "Where can I charge an XPENG in Ghana?",
+        "a": "Home wallboxes and partner public chargers are available in Accra, with growing coverage in Kumasi and other major cities. Ask our team for a route plan that fits your model."
+      },
+      {
+        "q": "What warranty coverage is included?",
+        "a": "Coverage includes the vehicle and high-voltage battery under standard manufacturer terms. Exact periods are confirmed at purchase."
+      },
+      {
+        "q": "How do I book a service appointment?",
+        "a": "Call our Accra Experience Centre, message us on WhatsApp, or visit a showroom. We will confirm a slot at the nearest authorised service point."
+      },
+      {
+        "q": "Can I arrange a test drive?",
+        "a": "Yes. Book online or contact the team to drive available models in Accra, Kumasi, or another supported city."
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
@@ -92,6 +92,7 @@ function MobileAccordion({
 /** Mobile drawer — portaled to body so header transforms cannot trap it */
 export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
   const [mounted, setMounted] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -105,6 +106,16 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
       document.body.style.overflow = previous;
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
 
   if (!mounted) return null;
 
@@ -138,6 +149,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
             <div className="flex items-center justify-between border-b border-transparent px-5 py-4">
               <p className="text-sm tracking-wide text-mist-dim">Menu</p>
               <motion.button
+                ref={closeRef}
                 type="button"
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-transparent text-mist"
                 aria-label="Close menu"

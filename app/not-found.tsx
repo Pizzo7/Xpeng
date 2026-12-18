@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = {
   title: "Page not found",
   description: "This XPENG Ghana page is not available.",
-  path: "/404",
-});
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

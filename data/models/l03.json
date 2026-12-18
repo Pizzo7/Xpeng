@@ -77,30 +77,6 @@
       "image": "/brand/xpeng_models/XPENG_L03_Space_Silver.jpg"
     }
   ],
-  "wheels": [
-    {
-      "id": "w1",
-      "name": "Aero 20\"",
-      "image": "/images/g9l/wheel-1.jpg"
-    },
-    {
-      "id": "w2",
-      "name": "Sport 21\"",
-      "image": "/images/g9l/wheel-2.jpg"
-    }
-  ],
-  "interiors": [
-    {
-      "id": "i1",
-      "name": "Light Cabin",
-      "image": "/images/g9l/interior-1.jpg"
-    },
-    {
-      "id": "i2",
-      "name": "Dark Cabin",
-      "image": "/images/g9l/interior-2.jpg"
-    }
-  ],
   "gallery": [
     {
       "src": "/brand/xpeng_models/XPENG_L03_Space_Silver.jpg",

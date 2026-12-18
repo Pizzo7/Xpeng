@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getModelSlugs, site } from "@/lib/data";
+import { getModelDetail, getModelSlugs, site } from "@/lib/data";
 
 const staticRoutes = [
   "",
@@ -19,7 +19,10 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const modelRoutes = getModelSlugs().map((slug) => `/models/${slug}`);
-  return [...staticRoutes, ...modelRoutes].map((path) => ({
+  const featureRoutes = getModelSlugs()
+    .filter((slug) => (getModelDetail(slug)?.detailGroups?.length ?? 0) > 0)
+    .map((slug) => `/models/${slug}/features`);
+  return [...staticRoutes, ...modelRoutes, ...featureRoutes].map((path) => ({
     url: `${site.siteUrl}${path}`,
     lastModified: now,
     changeFrequency: path === "" ? "weekly" : "monthly",

@@ -73,6 +73,24 @@ export default async function ModelDetailPage({ params }: PageProps) {
           </Reveal>
         ) : null}
 
+        {model.detailGroups && model.detailGroups.length > 0 ? (
+          <Reveal>
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-ink-soft px-4 py-5 shadow-card sm:px-6">
+              <p className="max-w-xl text-sm leading-relaxed text-mist-dim">
+                See the full specification, technology and cabin details for
+                the {model.name}.
+              </p>
+              <Button
+                href={`/models/${model.id}/features`}
+                variant="gold"
+                size="sm"
+              >
+                Features and details
+              </Button>
+            </div>
+          </Reveal>
+        ) : null}
+
         <div>
           <Reveal>
             <h2 className="mb-5 font-display text-2xl text-mist sm:text-3xl">

@@ -32,7 +32,8 @@ npm start
 |------|-----------------|
 | [`data/site.json`](data/site.json) | Company name, phone, WhatsApp, email, Accra contactLocation (map), showrooms, Ghana notes, about/privacy/terms |
 | [`data/models.json`](data/models.json) | Full Ghana lineup cards (SUV / sedan / MPV) |
-| [`data/models/*.json`](data/models/) | Per-model detail pages (gallery, specs, colours, price) — e.g. `g9l.json` |
+| [`data/models/*.json`](data/models/) | Per-model detail pages (gallery, colours, price, features) — e.g. `g9l.json` |
+| [`data/models.ts`](data/models.ts) | The Range / Charging / Drive / Seating rows shown on cards and detail pages (overrides spec rows in the JSON) |
 | [`data/discover.json`](data/discover.json) | Charging points, news, and services (Discover menu) |
 
 All marketing numbers and legal statements are marked **PLACEHOLDER**. Do not publish invented range, price, or warranty claims.
@@ -45,21 +46,19 @@ Confirm exact wording with the client before launch.
 
 ## Brand & media assets
 
-Replace these files with official assets (keep the same paths):
+Replace these with official assets (keep the same paths):
 
 ```text
-public/brand/logo.svg
-public/brand/logo-light.svg
-public/videos/hero.mp4
-public/videos/hero-poster.jpg
-public/videos/assembly.mp4
-public/videos/assembly-poster.jpg
-public/videos/interior.mp4
-public/videos/interior-poster.jpg
-public/videos/tracking.mp4
-public/videos/tracking-poster.jpg
-public/images/g9l/*.jpg
+public/brand/xpeng-logo-white.png          logo (drawn black on the white page)
+public/brand/xpeng_models/*.jpg            model photos used by data/models*.json
+public/images/*.jpeg                       hero and lifestyle photos
+public/videos/xpeng_360_videos/*.mp4       360 views (lib/modelMedia.ts)
+public/videos/xpeng_tech_videos/*.mp4      technology story (AssemblyStory)
+public/videos/posters/*.jpg                matching poster images
+public/videos/driving-scene.mp4            lifestyle clip
 ```
+
+Known gap: `public/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg` is an empty file and must be replaced.
 
 ### Video guidelines
 
@@ -71,7 +70,8 @@ public/images/g9l/*.jpg
   - Clear play/pause control
   - `playsInline`, muted, loop where suitable
   - Lazy load below the fold
-  - No autoplay on mobile, slow connections, or `prefers-reduced-motion`
+  - Muted clips autoplay on every screen size once they are near the viewport
+  - Animation follows the visitor's OS "reduce motion" setting
 
 ## Forms / CRM
 
@@ -85,11 +85,9 @@ TODO: Connect email (Resend/SendGrid) or CRM webhook before production.
 
 Colours, fonts, and spacing live in [`tailwind.config.ts`](tailwind.config.ts) and CSS variables in [`app/globals.css`](app/globals.css).
 
-- Display font: Cormorant Garamond
-- Body font: Outfit
-- Palette: ink / mist / silver / gold
-- **Dark mode** is the default brand look
-- **Light mode** toggle is in the header (choice saved in `localStorage`)
+- Font: Figtree (display and body), loaded in `app/layout.tsx`
+- Palette: ink / mist / silver / gold, as CSS variables
+- The site is locked to a **white page** theme. `ThemeProvider` and `ThemeScript` force `data-theme="light"`; there is no dark mode or toggle.
 
 ## Deploy on Vercel
 
@@ -103,6 +101,7 @@ Colours, fonts, and spacing live in [`tailwind.config.ts`](tailwind.config.ts) a
 ## Accessibility & SEO
 
 - Skip link, keyboard-friendly nav/forms, ARIA on accordions/video controls
+- Mobile menu closes with Escape
 - Per-page metadata, Open Graph defaults, `sitemap.xml`, `robots.txt`
 - Organization JSON-LD in the root layout
 

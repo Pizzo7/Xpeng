@@ -61,7 +61,6 @@ export function NavDropdown({
           active || open ? "text-mist" : "text-mist-dim hover:text-mist",
         ].join(" ")}
         aria-expanded={open}
-        aria-haspopup="menu"
         onClick={() => setOpen((v) => !v)}
       >
         {label}
@@ -89,8 +88,6 @@ export function NavDropdown({
         {open ? (
           <motion.div
             key={`${label}-menu`}
-            role="menu"
-            aria-label={label}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
@@ -107,7 +104,6 @@ export function NavDropdown({
                   <Link
                     key={`${item.href}-${item.label}`}
                     href={item.href}
-                    role="menuitem"
                     className={[
                       "block cursor-pointer px-3 py-2.5 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-mist",
                       itemActive

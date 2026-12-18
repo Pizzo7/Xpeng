@@ -12,8 +12,12 @@ import { moveTabIndex } from "@/lib/keyboard";
  * Category filter + animated model grid.
  * Hover states live on each ModelCard.
  */
-export function ModelsExplorer() {
-  const [active, setActive] = useState("all");
+export function ModelsExplorer({
+  initialCategory = "all",
+}: {
+  initialCategory?: string;
+}) {
+  const [active, setActive] = useState(initialCategory);
 
   const filtered = useMemo(() => {
     if (active === "all") return models.models;

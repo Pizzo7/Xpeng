@@ -123,7 +123,7 @@ export function ModelShowcase({
       <div className="grid gap-5 border-t border-transparent p-4 sm:gap-6 sm:p-6 md:grid-cols-2 md:items-center md:gap-8">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {activeColor ? (
+            {activeColor && colors.length > 0 ? (
               <p className="text-sm text-mist-dim">
                 Colour: <span className="text-mist">{activeColor.name}</span>
               </p>
@@ -147,7 +147,7 @@ export function ModelShowcase({
             ) : null}
           </div>
 
-          {palette.length > 0 ? (
+          {colors.length > 0 ? (
             <div
               className="flex flex-wrap items-center gap-3"
               role="radiogroup"

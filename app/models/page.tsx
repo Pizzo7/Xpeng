@@ -14,7 +14,16 @@ export const metadata = pageMetadata({
   path: "/models",
 });
 
-export default function ModelsPage() {
+const validCategories = new Set(models.categories.map((c) => c.id));
+
+export default async function ModelsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category } = await searchParams;
+  const initialCategory =
+    category && validCategories.has(category) ? category : "all";
   const featured = models.models.find((m) => m.featured);
 
   return (
@@ -30,7 +39,7 @@ export default function ModelsPage() {
               className="mb-8"
             />
           </Reveal>
-          <ModelsExplorer />
+          <ModelsExplorer initialCategory={initialCategory} />
         </Container>
       </section>
 

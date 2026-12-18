@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "#0e0e0e",
-          color: "#ffffff",
+          background: "#ffffff",
+          color: "#0e0e0e",
           padding: "72px",
         }}
       >
@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
           style={{
             fontSize: 22,
             letterSpacing: "0.16em",
-            color: "#c4a35a",
+            color: "#8f7132",
           }}
         >
           XPENG GHANA
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
         >
           Electric cars in Ghana
         </div>
-        <div style={{ fontSize: 28, marginTop: 18, color: "#d8d8d8" }}>
+        <div style={{ fontSize: 28, marginTop: 18, color: "#3d3d3d" }}>
           Quiet power. Long range.
         </div>
       </div>

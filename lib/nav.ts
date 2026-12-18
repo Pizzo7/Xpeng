@@ -68,12 +68,6 @@ export const primaryNav: NavItem[] = [
   },
 ];
 
-/** @deprecated Prefer primaryNav — kept for any leftover imports */
-export const mainNavLinks: NavLink[] = [
-  { href: "/models", label: "Models" },
-  ...supportLinks,
-];
-
 export function isActivePath(pathname: string, href: string): boolean {
   if (href.includes("#")) return false;
   if (href === "/models") {

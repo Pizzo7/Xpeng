@@ -11,6 +11,8 @@ import { getFeaturedModel, site } from "@/lib/data";
 export function FeaturedModelShowcase() {
   const model = getFeaturedModel();
   const keySpecs = model.specRows;
+  const lead = model.features[0];
+  const leadImage = model.gallery[0];
 
   return (
     <section className="bg-ink pb-section-sm pt-6 sm:pb-section sm:pt-8">
@@ -30,8 +32,8 @@ export function FeaturedModelShowcase() {
             >
               <div className="relative aspect-[4/3] bg-ink-muted">
                 <SkeletonImage
-                  src="/brand/xpeng_models/XPENG_G9L_Arctic_White_Front.jpg"
-                  alt="XPENG G9L"
+                  src={leadImage?.src ?? "/brand/xpeng_models/XPENG_G7_placeholder.png"}
+                  alt={leadImage?.alt ?? model.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-contain object-center p-6"
@@ -39,11 +41,10 @@ export function FeaturedModelShowcase() {
               </div>
               <div className="space-y-3 p-6">
                 <h3 className="font-display text-2xl text-mist">
-                  Intelligent Parking
+                  {lead?.title ?? model.name}
                 </h3>
                 <p className="leading-relaxed text-mist-dim">
-                  Park with precision in tight city spaces. Cameras and sensors
-                  guide every move so everyday manoeuvres feel effortless.
+                  {lead?.description ?? model.subheadline}
                 </p>
               </div>
             </TiltCard>
@@ -126,8 +127,12 @@ export function FeaturedModelShowcase() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 bg-white px-4 py-4 sm:px-5">
-            <Button href="/models" variant="gold" size="sm">
-              Explore models
+            <Button
+              href={`/models/${model.id}/features`}
+              variant="gold"
+              size="sm"
+            >
+              Features and details
             </Button>
             <Button href="/models" variant="ghost" size="sm">
               All models

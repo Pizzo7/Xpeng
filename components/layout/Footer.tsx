@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { site } from "@/lib/data";
+import { telHref } from "@/lib/format";
 
 const footerLinks = [
   { href: "/models", label: "Models" },
@@ -130,7 +131,7 @@ export function Footer() {
               </p>
               <ul className="space-y-2.5">
                 <li>
-                  <FooterLink href={`tel:${site.phone}`} external>
+                  <FooterLink href={telHref(site.phone)} external>
                     {site.phone}
                   </FooterLink>
                 </li>

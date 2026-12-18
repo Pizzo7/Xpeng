@@ -90,6 +90,17 @@ export function AssemblyStory() {
     return playMuted(video);
   }, [active, near, onScreen]);
 
+  const goToStep = (index: number) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const total = section.offsetHeight - window.innerHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    // Land in the middle of that step's slice of the scroll range.
+    const target = top + total * ((index + 0.5) / steps.length);
+    window.scrollTo({ top: target, behavior: "smooth" });
+    setActive(index);
+  };
+
   if (steps.length === 0) return null;
 
   const clipIndex = Math.min(active, TECH_VIDEOS.length - 1);
@@ -155,7 +166,7 @@ export function AssemblyStory() {
                   <motion.button
                     key={step.id}
                     type="button"
-                    onClick={() => setActive(index)}
+                    onClick={() => goToStep(index)}
                     initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.3 }}

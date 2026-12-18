@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
 import { ContactMap } from "@/components/contact/ContactMap";
 import { site } from "@/lib/data";
+import { telHref } from "@/lib/format";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -13,7 +14,13 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ intent?: string }>;
+}) {
+  const { intent } = await searchParams;
+  const wantsQuote = intent === "quote";
   const location = site.contactLocation;
 
   return (
@@ -21,7 +28,15 @@ export default function ContactPage() {
       <section className="bg-ink-soft pt-8 pb-5 sm:pt-10 sm:pb-6">
         <Container>
           <Reveal>
-            <SectionHeading title="Visit us in Accra" align="center" />
+            <SectionHeading
+              title={wantsQuote ? "Request a quote" : "Visit us in Accra"}
+              description={
+                wantsQuote
+                  ? "Call, WhatsApp, or email the team below with the model you are interested in. We will reply with a written offer."
+                  : undefined
+              }
+              align="center"
+            />
           </Reveal>
         </Container>
       </section>
@@ -81,7 +96,7 @@ export default function ContactPage() {
                       </a>
                     </div>
                     <p className="text-xs text-mist-dim">
-                      Located in Airport City, Accra. Open directions for the
+                      Located at Obetsebi Lamptey Circle, Accra. Open directions for the
                       exact pin.
                     </p>
                   </div>
@@ -97,7 +112,7 @@ export default function ContactPage() {
                       Phone
                     </p>
                     <a
-                      href={`tel:${site.phone}`}
+                      href={telHref(site.phone)}
                       className="mt-2 block cursor-pointer font-display text-xl text-mist hover:text-mist sm:text-2xl"
                     >
                       {site.phone}

@@ -1,6 +1,6 @@
 {
   "headline": "XPENG Models",
-  "subheadline": "Explore the XPENG lineup for Ghana, SUVs, sedans, and family MPVs.",
+  "subheadline": "Explore the XPENG lineup for Ghana, led by the XPENG G7, with SUVs, sedans, and family MPVs.",
   "categories": [
     {
       "id": "all",
@@ -20,6 +20,21 @@
     }
   ],
   "models": [
+    {
+      "id": "g7",
+      "name": "G7",
+      "fullName": "XPENG G7",
+      "category": "suv",
+      "tagline": "AI-powered electric SUV",
+      "description": "Our focus model: a five-seat electric SUV with XPENG Turing AI chips, 800 V fast charging and up to 702 km of CLTC range.",
+      "status": "available",
+      "statusLabel": "",
+      "href": "/models/g7",
+      "image": "/brand/xpeng_models/XPENG_G7_placeholder.png",
+      "poster": "/brand/xpeng_models/XPENG_G7_placeholder.png",
+      "highlights": [],
+      "featured": true
+    },
     {
       "id": "g9l",
       "name": "G9L",
@@ -46,7 +61,7 @@
           "value": "AWD"
         }
       ],
-      "featured": true
+      "featured": false
     },
     {
       "id": "l03",

@@ -74,12 +74,6 @@ export interface ColorOption {
   image: string;
 }
 
-export interface MediaOption {
-  id: string;
-  name: string;
-  image: string;
-}
-
 export interface GalleryItem {
   src: string;
   alt: string;
@@ -99,6 +93,11 @@ export interface AssemblyStep {
   description: string;
 }
 
+export interface DetailGroup {
+  title: string;
+  rows: SpecRows[];
+}
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -110,6 +109,8 @@ export interface ModelDetail {
   name: string;
   headline: string;
   subheadline: string;
+  /** Short intro for the features and details page */
+  overview?: string;
   priceGhs: number;
   priceNote: string;
   availableInGhana: boolean;
@@ -121,10 +122,12 @@ export interface ModelDetail {
     dimensions: string;
   };
   specRows: SpecRows[];
+  /** Grouped detail tables for the features and details page */
+  detailGroups?: DetailGroup[];
+  /** Footnote shown under the detail tables */
+  detailNote?: string;
   features: Feature[];
   colors: ColorOption[];
-  wheels: MediaOption[];
-  interiors: MediaOption[];
   gallery: GalleryItem[];
   lifestyle: LifestyleItem[];
   assemblyStory: AssemblyStep[];
@@ -135,9 +138,6 @@ export interface ModelDetail {
     faq: FaqItem[];
   };
 }
-
-/** @deprecated Use ModelDetail — kept briefly for safer migrations */
-export type G9LData = ModelDetail;
 
 export interface TestDrivePayload {
   name: string;
