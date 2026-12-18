@@ -1,7 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TestDriveForm } from "@/components/forms/TestDriveForm";
+import { Suspense } from "react";
+import { TestDriveFormWithParams } from "@/components/forms/TestDriveFormWithParams";
 import { Reveal } from "@/components/motion";
 import { site } from "@/lib/data";
 
@@ -12,12 +13,7 @@ export const metadata = pageMetadata({
   path: "/test-drive",
 });
 
-export default async function TestDrivePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ model?: string }>;
-}) {
-  const { model } = await searchParams;
+export default function TestDrivePage() {
   return (
     <div className="pt-8 pb-12 sm:pt-10 sm:pb-16">
       <Container>
@@ -35,7 +31,9 @@ export default async function TestDrivePage({
               </div>
             </div>
           </Reveal>
-          <TestDriveForm initialModel={model} />
+          <Suspense fallback={<div className="min-h-[40rem]" />}>
+            <TestDriveFormWithParams />
+          </Suspense>
         </div>
       </Container>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
 import { MediaReveal, Pressable } from "@/components/motion";
 import type { ColorOption } from "@/lib/types";
@@ -21,7 +21,7 @@ export function ColorSelector({ colors }: ColorSelectorProps) {
     <div className="space-y-5">
       <MediaReveal className="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink-muted shadow-card">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={active.id}
             className="absolute inset-0"
             initial={{ opacity: 0 }}
@@ -37,7 +37,7 @@ export function ColorSelector({ colors }: ColorSelectorProps) {
               className="object-contain object-center p-4 sm:p-6"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </MediaReveal>
       <div>

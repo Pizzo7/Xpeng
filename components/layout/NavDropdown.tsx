@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type { NavLink } from "@/lib/nav";
 import { durations, easeOut } from "@/lib/motion";
 
@@ -86,7 +86,7 @@ export function NavDropdown({
 
       <AnimatePresence>
         {open ? (
-          <motion.div
+          <m.div
             key={`${label}-menu`}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export function NavDropdown({
                 );
               })}
             </div>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </div>

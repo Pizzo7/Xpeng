@@ -1,8 +1,7 @@
-"use client";
-
-import { PageTransition } from "@/components/motion";
-
-/** Soft page enter animation without turning root layout into a client component */
+/**
+ * Pages render straight away. A fade wrapper here would keep the whole page
+ * invisible until JavaScript loads, which delays the first paint.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <PageTransition>{children}</PageTransition>;
+  return <>{children}</>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { staggerContainer } from "@/lib/motion";
 
@@ -21,7 +21,7 @@ export function Stagger({
   once = true,
   as = "div",
 }: StaggerProps) {
-  const Tag = motion[as];
+  const Tag = m[as];
 
   return (
     <Tag

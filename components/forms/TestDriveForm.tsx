@@ -153,8 +153,20 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
 
   return (
     <Reveal>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-        <div className="grid gap-5 sm:grid-cols-2">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-4 rounded-md bg-ink-soft p-5 shadow-card sm:p-8"
+        noValidate
+      >
+        <div className="pb-1">
+          <h2 className="font-display text-2xl text-mist">
+            Request your test drive
+          </h2>
+          <p className="mt-1 text-sm text-mist-dim">
+            Tell us a little about you. It only takes a minute.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           <FieldShake shake={Boolean(errors.name)}>
             <Input
               label="Full name"
@@ -194,7 +206,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
             {...register("model")}
           />
         </FieldShake>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <FieldShake shake={Boolean(errors.city)}>
             <Select
               label="City"
@@ -221,14 +233,14 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
               />
             </FieldShake>
           ) : (
-            <p className="self-end text-sm leading-relaxed text-mist-dim">
+            <p className="self-end rounded-md bg-ink px-4 py-2.5 text-sm leading-relaxed text-mist-dim">
               {city
                 ? "We’ll contact you to arrange a drive."
                 : "Choose a city to see showrooms."}
             </p>
           )}
         </div>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <FieldShake shake={Boolean(errors.preferredDate)}>
             <Input
               label="Preferred date"
@@ -253,10 +265,10 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
             {...register("message")}
           />
         </FieldShake>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-mist">
+        <label className="flex cursor-pointer items-center gap-3 text-sm text-mist">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-[color:var(--mist)]"
+            className="h-5 w-5 cursor-pointer rounded accent-[color:var(--mist)]"
             {...register("preferWhatsApp")}
           />
           Prefer WhatsApp
@@ -268,7 +280,13 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
           </p>
         ) : null}
 
-        <Button type="submit" variant="gold" disabled={status === "loading"}>
+        <Button
+          type="submit"
+          variant="gold"
+          size="lg"
+          className="w-full sm:w-auto"
+          disabled={status === "loading"}
+        >
           {status === "loading" ? "Sending…" : "Book a Test Drive"}
         </Button>
       </form>

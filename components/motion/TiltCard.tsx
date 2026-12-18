@@ -2,7 +2,7 @@
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import {
-  motion,
+  m,
   useMotionTemplate,
   useMotionValue,
   useSpring,
@@ -31,7 +31,7 @@ export function TiltCard({
   as = "div",
   disabled = false,
 }: TiltCardProps) {
-  const Tag = motion[as];
+  const Tag = m[as];
   const ref = useRef<HTMLElement | null>(null);
   const small = useIsSmallScreen();
   const reduced = usePrefersReducedMotion();

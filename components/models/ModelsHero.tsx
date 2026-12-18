@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { playMuted } from "@/lib/autoplay";
 import { Button } from "@/components/ui/Button";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
@@ -56,7 +56,7 @@ export function ModelsHero() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[78svh] max-w-content flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8">
-        <motion.div
+        <m.div
           initial="hidden"
           animate="visible"
           variants={{
@@ -67,19 +67,19 @@ export function ModelsHero() {
           }}
           className="max-w-2xl [text-shadow:0_2px_16px_rgba(0,0,0,0.55)]"
         >
-          <motion.h1
+          <m.h1
             variants={staggerItem}
             className="font-display text-4xl leading-[1.12] text-balance text-white sm:text-5xl md:text-6xl"
           >
             {models.headline}
-          </motion.h1>
-          <motion.p
+          </m.h1>
+          <m.p
             variants={staggerItem}
             className="mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg"
           >
             {models.subheadline}
-          </motion.p>
-          <motion.div
+          </m.p>
+          <m.div
             variants={staggerItem}
             className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
             transition={{ duration: durations.normal, ease: easeOut }}
@@ -102,9 +102,9 @@ export function ModelsHero() {
             >
               Book a Test Drive
             </Button>
-          </motion.div>
+          </m.div>
           {featured ? (
-            <motion.p variants={staggerItem} className="mt-6 text-base text-white">
+            <m.p variants={staggerItem} className="mt-6 text-base text-white">
               Featured:{" "}
               <Link
                 href={featured.href}
@@ -112,9 +112,9 @@ export function ModelsHero() {
               >
                 {featured.fullName}
               </Link>
-            </motion.p>
+            </m.p>
           ) : null}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

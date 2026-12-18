@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { popInVariants } from "@/lib/motion";
 
@@ -22,7 +22,7 @@ export function PopIn({
   once = true,
 }: PopInProps) {
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={popInVariants}
       initial="hidden"
@@ -31,6 +31,6 @@ export function PopIn({
       transition={{ delay }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

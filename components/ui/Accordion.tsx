@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { durations, easeOut, pressPresets, transitions } from "@/lib/motion";
 
 interface AccordionItem {
@@ -30,7 +30,7 @@ export function Accordion({ items }: AccordionProps) {
         return (
           <div key={item.q} className="py-1">
             <h3>
-              <motion.button
+              <m.button
                 id={buttonId}
                 type="button"
                 className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-mist transition-colors hover:text-mist"
@@ -49,11 +49,11 @@ export function Accordion({ items }: AccordionProps) {
                 >
                   {isOpen ? "−" : "+"}
                 </span>
-              </motion.button>
+              </m.button>
             </h3>
             <AnimatePresence initial={false}>
               {isOpen ? (
-                <motion.div
+                <m.div
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
@@ -65,7 +65,7 @@ export function Accordion({ items }: AccordionProps) {
                   className="overflow-hidden"
                 >
                   <p className="pb-5 text-mist-dim leading-relaxed">{item.a}</p>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
           </div>

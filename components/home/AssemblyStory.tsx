@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion";
@@ -163,7 +163,7 @@ export function AssemblyStory() {
               {steps.map((step, index) => {
                 const isActive = active === index;
                 return (
-                  <motion.button
+                  <m.button
                     key={step.id}
                     type="button"
                     onClick={() => goToStep(index)}
@@ -186,7 +186,7 @@ export function AssemblyStory() {
                     <p className="mt-2 text-sm leading-relaxed text-mist-dim">
                       {step.description}
                     </p>
-                  </motion.button>
+                  </m.button>
                 );
               })}
             </Reveal>

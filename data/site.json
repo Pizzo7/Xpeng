@@ -25,7 +25,7 @@
     "lat": 5.5703,
     "lng": -0.2253,
     "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=-0.2353%2C5.5603%2C-0.2153%2C5.580299999999999&layer=mapnik&marker=5.5703%2C-0.2253",
-    "mapUrl": "https://www.openstreetmap.org/search?query=Obetsebi%20Lamptey%20Circle%2C%20Accra"
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=5.5703%2C-0.2253"
   },
   "showrooms": [
     {
@@ -35,7 +35,7 @@
       "address": "Greater Accra Region, Ghana",
       "phone": "+233 24 493 2485",
       "hours": "Contact the showroom to confirm opening hours",
-      "mapUrl": "https://www.openstreetmap.org/search?query=Obetsebi%20Lamptey%20Circle%2C%20Accra",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=5.5703%2C-0.2253",
       "lat": 5.5703,
       "lng": -0.2253
     },
@@ -46,7 +46,7 @@
       "address": "Western Region, Ghana",
       "phone": "+233 24 493 2485",
       "hours": "Contact the showroom to confirm opening hours",
-      "mapUrl": "https://www.openstreetmap.org/search?query=Takoradi%2C%20Ghana",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=4.8962%2C-1.7554",
       "lat": 4.8962,
       "lng": -1.7554
     },
@@ -57,7 +57,7 @@
       "address": "Ashanti Region, Ghana",
       "phone": "+233 24 493 2485",
       "hours": "Contact the showroom to confirm opening hours",
-      "mapUrl": "https://www.openstreetmap.org/search?query=Kumasi%2C%20Ghana",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=6.6885%2C-1.6244",
       "lat": 6.6885,
       "lng": -1.6244
     }

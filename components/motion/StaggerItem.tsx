@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { staggerItemFrom, type StaggerDirection } from "@/lib/motion";
 
@@ -22,7 +22,7 @@ export function StaggerItem({
   as = "div",
   direction = "up",
 }: StaggerItemProps) {
-  const Tag = motion[as];
+  const Tag = m[as];
 
   return (
     <Tag

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import {
   isActivePath,
@@ -51,7 +51,7 @@ function MobileAccordion({
       </button>
       <AnimatePresence initial={false}>
         {expanded ? (
-          <motion.div
+          <m.div
             key={`${group.id}-panel`}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -82,7 +82,7 @@ function MobileAccordion({
                 );
               })}
             </div>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </div>
@@ -123,7 +123,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
     <AnimatePresence>
       {open ? (
         <>
-          <motion.button
+          <m.button
             key="mobile-overlay"
             type="button"
             aria-label="Close menu"
@@ -134,7 +134,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
             transition={{ duration: durations.fast, ease: easeOut }}
             onClick={onClose}
           />
-          <motion.aside
+          <m.aside
             key="mobile-drawer"
             id="mobile-nav"
             className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-[min(100%,20rem)] flex-col border-l border-transparent bg-ink-soft lg:hidden"
@@ -148,7 +148,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
           >
             <div className="flex items-center justify-between border-b border-transparent px-5 py-4">
               <p className="text-sm tracking-wide text-mist-dim">Menu</p>
-              <motion.button
+              <m.button
                 ref={closeRef}
                 type="button"
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-transparent text-mist"
@@ -159,7 +159,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
                 transition={transitions.button}
               >
                 <span aria-hidden>✕</span>
-              </motion.button>
+              </m.button>
             </div>
 
             <nav
@@ -203,7 +203,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
                 </Button>
               </div>
             </nav>
-          </motion.aside>
+          </m.aside>
         </>
       ) : null}
     </AnimatePresence>,

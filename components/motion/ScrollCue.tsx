@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { durations, easeOut } from "@/lib/motion";
 
 interface ScrollCueProps {
@@ -27,7 +27,7 @@ export function ScrollCue({
     >
       <span className="sr-only">{label}</span>
       <div className="flex h-9 w-5 items-start justify-center rounded-full border border-mist/40 p-1">
-        <motion.span
+        <m.span
           className="mt-1 h-1.5 w-1 rounded-full bg-mist/70"
           animate={{
             y: [0, 8, 0],

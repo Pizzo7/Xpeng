@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { pressPresets, transitions } from "@/lib/motion";
 
@@ -80,7 +80,7 @@ export function MotionButton({
       );
     }
     return (
-      <motion.div
+      <m.div
         className="inline-flex"
         whileHover={pressPresets.button.whileHover}
         whileTap={pressPresets.button.whileTap}
@@ -89,14 +89,14 @@ export function MotionButton({
         <Link href={href} className={classes}>
           {children}
         </Link>
-      </motion.div>
+      </m.div>
     );
   }
 
   const { type = "button", disabled, onClick, ...rest } = props as ButtonAsButton;
 
   return (
-    <motion.div
+    <m.div
       className="inline-flex"
       whileHover={disabled ? undefined : pressPresets.button.whileHover}
       whileTap={disabled ? undefined : pressPresets.button.whileTap}
@@ -111,6 +111,6 @@ export function MotionButton({
       >
         {children}
       </button>
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface FieldShakeProps {
@@ -16,12 +16,12 @@ interface FieldShakeProps {
  */
 export function FieldShake({ children, shake, className }: FieldShakeProps) {
   return (
-    <motion.div
+    <m.div
       className={className}
       animate={shake ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

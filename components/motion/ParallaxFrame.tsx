@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useIsSmallScreen } from "@/lib/motion";
 
 interface ParallaxFrameProps {
@@ -39,9 +39,9 @@ export function ParallaxFrame({
       ref={ref}
       className={["relative overflow-hidden", className].filter(Boolean).join(" ")}
     >
-      <motion.div className="h-full w-full" style={{ y }}>
+      <m.div className="h-full w-full" style={{ y }}>
         <div className="h-[120%] w-full -mt-[10%]">{children}</div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

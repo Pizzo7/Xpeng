@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { pressPresets, transitions } from "@/lib/motion";
 
@@ -26,7 +26,7 @@ export function Pressable({
   as = "div",
   disabled = false,
 }: PressableProps) {
-  const Tag = motion[as];
+  const Tag = m[as];
   const preset = pressPresets[variant];
 
   return (

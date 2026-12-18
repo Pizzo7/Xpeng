@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useSearchParams } from "next/navigation";
+import { AnimatePresence, m } from "framer-motion";
 import { ModelCard } from "@/components/models/ModelCard";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { models } from "@/lib/data";
@@ -12,12 +13,13 @@ import { moveTabIndex } from "@/lib/keyboard";
  * Category filter + animated model grid.
  * Hover states live on each ModelCard.
  */
-export function ModelsExplorer({
-  initialCategory = "all",
-}: {
-  initialCategory?: string;
-}) {
-  const [active, setActive] = useState(initialCategory);
+export function ModelsExplorer() {
+  const categoryParam = useSearchParams().get("category");
+  const [active, setActive] = useState(
+    categoryParam && models.categories.some((c) => c.id === categoryParam)
+      ? categoryParam
+      : "all",
+  );
 
   const filtered = useMemo(() => {
     if (active === "all") return models.models;
@@ -71,7 +73,7 @@ export function ModelsExplorer({
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={active}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -94,7 +96,7 @@ export function ModelsExplorer({
               No models in this category yet.
             </p>
           ) : null}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

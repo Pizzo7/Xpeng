@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ContactHeading } from "@/components/contact/ContactHeading";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -14,13 +16,7 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ intent?: string }>;
-}) {
-  const { intent } = await searchParams;
-  const wantsQuote = intent === "quote";
+export default function ContactPage() {
   const location = site.contactLocation;
 
   return (
@@ -28,15 +24,13 @@ export default async function ContactPage({
       <section className="bg-ink-soft pt-8 pb-5 sm:pt-10 sm:pb-6">
         <Container>
           <Reveal>
-            <SectionHeading
-              title={wantsQuote ? "Request a quote" : "Visit us in Accra"}
-              description={
-                wantsQuote
-                  ? "Call, WhatsApp, or email the team below with the model you are interested in. We will reply with a written offer."
-                  : undefined
+            <Suspense
+              fallback={
+                <SectionHeading title="Visit us in Accra" align="center" />
               }
-              align="center"
-            />
+            >
+              <ContactHeading />
+            </Suspense>
           </Reveal>
         </Container>
       </section>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -14,16 +15,7 @@ export const metadata = pageMetadata({
   path: "/models",
 });
 
-const validCategories = new Set(models.categories.map((c) => c.id));
-
-export default async function ModelsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
-  const initialCategory =
-    category && validCategories.has(category) ? category : "all";
+export default function ModelsPage() {
   const featured = models.models.find((m) => m.featured);
 
   return (
@@ -39,7 +31,9 @@ export default async function ModelsPage({
               className="mb-8"
             />
           </Reveal>
-          <ModelsExplorer initialCategory={initialCategory} />
+          <Suspense fallback={<div className="min-h-[24rem]" />}>
+            <ModelsExplorer />
+          </Suspense>
         </Container>
       </section>
 

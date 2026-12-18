@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
 import { MediaReveal, Pressable } from "@/components/motion";
@@ -99,7 +99,7 @@ export function ModelShowcase({
           />
         ) : displaySrc ? (
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={displaySrc}
               className="absolute inset-0"
               initial={{ opacity: 0 }}
@@ -115,7 +115,7 @@ export function ModelShowcase({
                 className="object-contain object-center p-4 sm:p-8"
                 sizes="(max-width: 1024px) 100vw, 960px"
               />
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         ) : null}
       </MediaReveal>

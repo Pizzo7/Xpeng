@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
@@ -136,7 +136,7 @@ export function ModelFinder() {
           {list.map((model, index) => {
             const selected = model.id === active.id;
             return (
-              <motion.button
+              <m.button
                 key={model.id}
                 type="button"
                 role="tab"
@@ -164,7 +164,7 @@ export function ModelFinder() {
                 transition={{ duration: 0.12, ease: easeOut }}
               >
                 {model.name}
-              </motion.button>
+              </m.button>
             );
           })}
         </div>
@@ -178,7 +178,7 @@ export function ModelFinder() {
             onMouseLeave={() => setHovered(false)}
           >
             <AnimatePresence initial={false} custom={direction}>
-              <motion.div
+              <m.div
                 key={active.id}
                 custom={direction}
                 variants={yawVariants}
@@ -226,12 +226,12 @@ export function ModelFinder() {
                     sizes="100vw"
                   />
                 )}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-black/80 to-transparent pt-24" />
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={active.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -247,10 +247,10 @@ export function ModelFinder() {
                 >
                   Explore {active.name}
                 </Button>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
-            <motion.button
+            <m.button
               type="button"
               aria-label="Previous model"
               onClick={goPrev}
@@ -262,9 +262,9 @@ export function ModelFinder() {
               <span aria-hidden className="text-lg leading-none">
                 ‹
               </span>
-            </motion.button>
+            </m.button>
 
-            <motion.button
+            <m.button
               type="button"
               aria-label="Next model"
               onClick={goNext}
@@ -276,7 +276,7 @@ export function ModelFinder() {
               <span aria-hidden className="text-lg leading-none">
                 ›
               </span>
-            </motion.button>
+            </m.button>
           </div>
         </div>
 

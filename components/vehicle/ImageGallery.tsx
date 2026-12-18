@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
 import { MediaReveal, Pressable } from "@/components/motion";
@@ -32,7 +32,7 @@ export function ImageGallery({ items }: ImageGalleryProps) {
     <div className="space-y-4">
       <MediaReveal className="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink-muted shadow-card">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={current.src}
             className="absolute inset-0"
             initial={{ opacity: 0 }}
@@ -48,12 +48,12 @@ export function ImageGallery({ items }: ImageGalleryProps) {
               className="object-contain object-center p-4 sm:p-6"
               sizes="(max-width: 1024px) 100vw, 70vw"
             />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
 
         {showArrows ? (
           <>
-            <motion.button
+            <m.button
               type="button"
               aria-label="Previous image"
               onClick={goPrev}
@@ -65,8 +65,8 @@ export function ImageGallery({ items }: ImageGalleryProps) {
               <span aria-hidden className="text-lg leading-none">
                 ‹
               </span>
-            </motion.button>
-            <motion.button
+            </m.button>
+            <m.button
               type="button"
               aria-label="Next image"
               onClick={goNext}
@@ -78,7 +78,7 @@ export function ImageGallery({ items }: ImageGalleryProps) {
               <span aria-hidden className="text-lg leading-none">
                 ›
               </span>
-            </motion.button>
+            </m.button>
           </>
         ) : null}
       </MediaReveal>

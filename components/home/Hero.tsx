@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { SkeletonImage } from "@/components/media/SkeletonImage";
 import { Button } from "@/components/ui/Button";
 import {
@@ -56,11 +56,11 @@ export function Hero() {
 
       <div className="relative z-10 w-full pb-16 pt-16 sm:pt-20">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             className="max-w-2xl"
             style={{ opacity: copyOpacity, y: copyY }}
           >
-            <motion.div
+            <m.div
               initial="hidden"
               animate="visible"
               variants={{
@@ -70,20 +70,20 @@ export function Hero() {
                 },
               }}
             >
-              <motion.h1
+              <m.h1
                 variants={staggerItem}
                 className="font-display text-4xl leading-[1.12] text-balance text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl"
               >
                 The XPENG G7 in Ghana
-              </motion.h1>
-              <motion.p
+              </m.h1>
+              <m.p
                 variants={staggerItem}
                 className="mt-3 max-w-sm text-sm leading-snug text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)] sm:text-base"
               >
                 AI-powered electric SUV. Fast charging. Long range.
-              </motion.p>
+              </m.p>
 
-              <motion.div
+              <m.div
                 variants={staggerItem}
                 className="mt-6 flex flex-wrap items-center gap-4 sm:gap-5"
                 transition={{ duration: 0.55, ease: easeOut }}
@@ -97,9 +97,9 @@ export function Hero() {
                 >
                   Explore the G7
                 </Link>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+              </m.div>
+            </m.div>
+          </m.div>
         </div>
       </div>
     </section>
