@@ -1,14 +1,15 @@
 import Image from "next/image";
 import { models } from "@/lib/data";
+import { imageUrl } from "@/lib/media";
 
 /** Models page hero: the featured model photo with the page title. */
 export function ModelsHero() {
   const featured = models.models.find((model) => model.featured) ?? models.models[0];
   return (
-    <section className="relative flex min-h-[56svh] items-end overflow-hidden bg-[#0e0e0c]">
+    <section className="relative flex min-h-[56svh] items-end overflow-hidden bg-mist">
       {featured ? (
         <Image
-          src={featured.image}
+          src={imageUrl(featured.image)}
           alt={`${featured.fullName} exterior`}
           fill
           priority

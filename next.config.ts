@@ -1,19 +1,45 @@
 import type { NextConfig } from "next";
+import fs from "node:fs";
+import imageSizes from "./lib/image-sizes.json";
+import siteConfig from "./site/config.json";
+
+interface SiteRedirects {
+  links: Record<string, string>;
+  pages: { news: boolean };
+  redirects: { from: string; to: string }[];
+}
+
+/** Changes when a picture changes, so browsers never keep an old one. */
+function imagesVersion(): string {
+  if (process.env.NODE_ENV !== "production") return "";
+  try {
+    return JSON.parse(fs.readFileSync("public/_img/manifest.json", "utf8")).version;
+  } catch {
+    throw new Error("The picture sizes are missing. Build with: npm run build");
+  }
+}
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  env: { IMAGES_VERSION: imagesVersion() },
   images: {
-    // WebP only: AVIF takes many seconds to create for large photos.
-    formats: ["image/webp"],
-    qualities: [75, 85],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-    deviceSizes: [360, 640, 750, 828, 1080, 1200, 1600, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Sizes are made before the build, not while a visitor waits.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    imageSizes: imageSizes.small,
+    deviceSizes: imageSizes.large,
   },
   async redirects() {
-    // News lives on XPENG's global site.
-    return [{ source: "/news", destination: "https://www.xpeng.com/news", permanent: false }];
+    const { links, pages, redirects: extra } = siteConfig as SiteRedirects;
+    const redirects = [
+      ...extra,
+      // Old address of the model details, now part of the model page.
+      { from: "/models/:slug/features", to: "/models/:slug" },
+      // News lives on the brand's own site.
+      ...(pages.news && links.news ? [{ from: "/news", to: links.news }] : []),
+    ];
+    return redirects.map(({ from, to }) => ({ source: from, destination: to, permanent: false }));
   },
   async headers() {
     const longCache = [
@@ -23,6 +49,7 @@ const nextConfig: NextConfig = {
       },
     ];
     return [
+      { source: "/_img/:path*", headers: longCache },
       { source: "/videos/:path*", headers: longCache },
       { source: "/brand/:path*", headers: longCache },
       { source: "/images/:path*", headers: longCache },
@@ -30,9 +57,6 @@ const nextConfig: NextConfig = {
       { source: "/home/:path*", headers: longCache },
       { source: "/technology/:file(.*\\.webp)", headers: longCache },
     ];
-  },
-  experimental: {
-    optimizePackageImports: ["framer-motion"],
   },
 };
 

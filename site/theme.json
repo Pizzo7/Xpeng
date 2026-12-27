@@ -1,0 +1,18 @@
+{
+  "background": "#ffffff",
+  "backgroundSoft": "#f6f6f3",
+  "backgroundMuted": "#eceae6",
+  "text": "#0e0e0c",
+  "textDim": "#3d3d3d",
+  "placeholder": "#5a5a5a",
+  "line": "#d6d6d2",
+  "lineStrong": "#b4b4af",
+  "accent": "#6d9427",
+  "accentBright": "#9cc83c",
+  "accentSoft": "#a9cc63",
+  "accentLight": "#b7dc68",
+  "panel": "#f0efec",
+  "panelWarm": "#f4f3f0",
+  "panelCool": "#e9e9e7",
+  "panelLight": "#fbfbf8"
+}

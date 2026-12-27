@@ -1,18 +1,9 @@
-# XPENG Ghana
+# Car brand site
 
-Premium Next.js marketing site for the authorized XPENG distributor in Ghana.
+Marketing site for a car brand's distributor. XPENG Ghana is the current brand.
+To make a site for another brand, follow [TEMPLATE.md](TEMPLATE.md).
 
-## Stack
-
-- Next.js 15 (App Router)
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- React Hook Form + Zod
-- `next/image` + `next/font`
-- Deployable on Vercel
-
-## Getting started
+## Run it
 
 ```bash
 npm install
@@ -21,95 +12,42 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-```bash
-npm run build
-npm start
-```
-
-## Edit content (no code required)
-
-| File | What to replace |
-|------|-----------------|
-| [`data/site.json`](data/site.json) | Company name, phone, WhatsApp, email, Accra contactLocation (map), showrooms, Ghana notes, about/privacy/terms |
-| [`data/models.json`](data/models.json) | Full Ghana lineup cards (SUV / sedan / MPV) |
-| [`data/models/*.json`](data/models/) | Per-model detail pages (gallery, colours, price, features) — e.g. `g9l.json` |
-| [`data/models.ts`](data/models.ts) | The Range / Charging / Drive / Seating rows shown on cards and detail pages (overrides spec rows in the JSON) |
-| [`data/discover.json`](data/discover.json) | Charging points, news, and services (Discover menu) |
-
-All marketing numbers and legal statements are marked **PLACEHOLDER**. Do not publish invented range, price, or warranty claims.
-
-Distributor wording is currently:
-
-`[Authorized XPENG distributor in Ghana]`
-
-Confirm exact wording with the client before launch.
-
-## Brand & media assets
-
-Replace these with official assets (keep the same paths):
-
-```text
-public/brand/xpeng-logo-white.png          logo (drawn black on the white page)
-public/brand/xpeng_models/*.jpg            model photos used by data/models*.json
-public/images/*.jpeg                       hero and lifestyle photos
-public/videos/xpeng_360_videos/*.mp4       360 views (lib/modelMedia.ts)
-public/videos/xpeng_tech_videos/*.mp4      technology story (AssemblyStory)
-public/videos/posters/*.jpg                matching poster images
-public/videos/driving-scene.mp4            lifestyle clip
-```
-
-Known gap: `public/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg` is an empty file and must be replaced.
-
-### Video guidelines
-
-- Provide muted-friendly clips (site plays muted by default).
-- Use H.264 MP4, ideally under ~8–15 MB for hero where possible; compress for mobile data.
-- Always ship a matching poster JPG/WebP.
-- Site behaviour:
-  - Poster shown first
-  - Clear play/pause control
-  - `playsInline`, muted, loop where suitable
-  - Lazy load below the fold
-  - Muted clips autoplay on every screen size once they are near the viewport
-  - Animation follows the visitor's OS "reduce motion" setting
-
-## Forms / CRM
-
-`POST /api/test-drive` validates and **logs** submissions.
-
-```text
-TODO: Connect email (Resend/SendGrid) or CRM webhook before production.
-```
-
-## Design tokens
-
-Colours, fonts, and spacing live in [`tailwind.config.ts`](tailwind.config.ts) and CSS variables in [`app/globals.css`](app/globals.css).
-
-- Font: Figtree (display and body), loaded in `app/layout.tsx`
-- Palette: ink / mist / silver / gold, as CSS variables
-- The site is locked to a **white page** theme. `ThemeProvider` and `ThemeScript` force `data-theme="light"`; there is no dark mode or toggle.
-
-## Deploy on Vercel
-
-1. Push this repo to GitHub/GitLab/Bitbucket.
-2. Import the project in [Vercel](https://vercel.com).
-3. Framework preset: Next.js (auto-detected).
-4. Set `site.siteUrl` in `data/site.json` to your production domain.
-5. Deploy.
-6. Replace placeholders and media before public launch.
-
-## Accessibility & SEO
-
-- Skip link, keyboard-friendly nav/forms, ARIA on accordions/video controls
-- Mobile menu closes with Escape
-- Per-page metadata, Open Graph defaults, `sitemap.xml`, `robots.txt`
-- Organization JSON-LD in the root layout
-
-## Scripts
-
 | Command | Purpose |
 |---------|---------|
 | `npm run dev` | Local development |
-| `npm run build` | Production build |
-| `npm start` | Run production server |
+| `npm run check:site` | Finds missing pictures, broken links and heavy files. Add `-- --unused` to list unused media |
+| `npm run build` | Makes the picture sizes, then builds for production |
+| `npm start` | Runs the production build |
 | `npm run lint` | ESLint |
+
+## Where things are
+
+| Folder | Contents |
+|--------|----------|
+| `site/` | All text, settings, colours and the font |
+| `public/` | Pictures, films and the logo |
+| `app/`, `components/`, `lib/` | Pages and code, with no brand names in them |
+| `scripts/` | The content check and the picture sizes |
+
+Built with Next.js 15 (App Router), TypeScript, Tailwind CSS, React Hook Form and Zod.
+
+## Before launch
+
+- **Test-drive requests are not sent to anyone yet.** `app/api/test-drive/route.ts` checks
+  them and writes them to the server log. Connect email or a CRM there.
+- Set `siteUrl` in `site/config.json` to the real web address.
+- Confirm prices, range, warranty and the distributor wording with the client.
+
+## Deploy
+
+Any host that runs Next.js works. On Vercel, import the repository and keep the default
+settings, so that it builds with `npm run build`.
+
+## How it behaves
+
+- **Films** wait until the page has loaded, play without sound, pause off screen, and stay
+  still for visitors who prefer less motion.
+- **Animations** are plain CSS in `app/globals.css`. There is no animation library.
+- **Pictures** are resized before the build by `scripts/build-images.mjs`. Next's own resizer
+  is not used: on Next 15.5 a visitor who leaves at the wrong moment can make a picture
+  hang for everyone until the server restarts.

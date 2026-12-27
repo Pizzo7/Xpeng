@@ -1,16 +1,17 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
   type ReactNode,
 } from "react";
-import { m, useScroll, useTransform } from "framer-motion";
+import { useOnScroll } from "@/lib/motion";
 
 /**
  * Desktop: the panel holds still while its row travels sideways with the
- * scroll, like xpeng.com. Phones and tablets: a normal swipe row.
+ * scroll, as on the brand sites. Phones and tablets: a normal swipe row.
  */
 export function PinnedRail({
   id,
@@ -61,13 +62,14 @@ export function PinnedRail({
     };
   }, [offset]);
 
-  const { scrollY } = useScroll();
-  const x = useTransform(scrollY, () => {
-    const section = sectionRef.current;
-    if (!section) return 0;
-    const scrolled = size.top - section.getBoundingClientRect().top;
-    return -Math.min(Math.max(scrolled, 0), size.distance);
-  });
+  useOnScroll(
+    useCallback(() => {
+      if (!sectionRef.current || !trackRef.current) return;
+      const scrolled = size.top - sectionRef.current.getBoundingClientRect().top;
+      const x = Math.min(Math.max(scrolled, 0), size.distance);
+      trackRef.current.style.transform = x ? `translateX(${-x}px)` : "none";
+    }, [size]),
+  );
 
   return (
     <div id={id} className={`bg-white ${className}`}>
@@ -77,14 +79,13 @@ export function PinnedRail({
           className="section-gap sticky overflow-hidden"
           style={{ top: size.top }}
         >
-          <m.div
+          <div
             ref={trackRef}
-            style={{ x }}
             className="flex w-max items-center gap-9 px-10"
           >
             <div className="w-[430px] shrink-0">{intro}</div>
             {children}
-          </m.div>
+          </div>
         </div>
         {/* Scroll room for the sideways movement */}
         <div aria-hidden style={{ height: size.distance }} />
@@ -120,11 +121,11 @@ export function RailCard({
       <div className="flex min-h-[112px] flex-col px-[18px] pb-5 pt-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-lg font-semibold leading-snug text-mist">{title}</h3>
-          <span className="pt-1.5 text-[10px] tracking-[0.14em] text-[#6d9427]">
+          <span className="pt-1.5 text-[10px] tracking-[0.14em] text-accent">
             {String(number).padStart(2, "0")}
           </span>
         </div>
-        <p className="mt-1.5 text-[13px] leading-[1.6] text-[#0e0e0c]/65">{body}</p>
+        <p className="mt-1.5 text-[13px] leading-[1.6] text-mist/65">{body}</p>
       </div>
     </article>
   );

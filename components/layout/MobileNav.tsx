@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, m } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import {
-  isActivePath,
+  externalProps,
   isGroupActive,
   primaryNav,
-  type NavGroup, externalProps } from "@/lib/nav";
-import { durations, easeOut, pressPresets, transitions } from "@/lib/motion";
+  type NavGroup,
+} from "@/lib/nav";
+import { useDelayed } from "@/lib/motion";
+
+/** How long the drawer takes to slide, in milliseconds. */
+const SLIDE_MS = 550;
 
 interface MobileNavProps {
   open: boolean;
@@ -48,17 +51,9 @@ function MobileAccordion({
           {expanded ? "▴" : "▾"}
         </span>
       </button>
-      <AnimatePresence initial={false}>
-        {expanded ? (
-          <m.div
-            key={`${group.id}-panel`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: durations.fast, ease: easeOut }}
-            className="overflow-hidden"
-          >
-            <div className="space-y-1 pb-2 pl-3">
+      <div className="fold" data-open={expanded} inert={!expanded}>
+        <div>
+          <div className="space-y-1 pb-2 pl-3">
               {group.children.map((link) => {
                 const itemActive =
                   pathname === link.href ||
@@ -81,10 +76,9 @@ function MobileAccordion({
                   </Link>
                 );
               })}
-            </div>
-          </m.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -117,96 +111,60 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!mounted) return null;
+  // Stays in the page until it has slid out.
+  const closing = useDelayed(open, SLIDE_MS);
+  if (!mounted || (!open && !closing)) return null;
 
   return createPortal(
-    <AnimatePresence>
-      {open ? (
-        <>
-          <m.button
-            key="mobile-overlay"
+    <>
+          <button
             type="button"
             aria-label="Close menu"
-            className="fixed inset-0 z-[80] cursor-pointer bg-black/60 lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: durations.fast, ease: easeOut }}
+            className={`fixed inset-0 z-[80] cursor-pointer bg-black/60 lg:hidden ${open ? "veil-in" : "veil-out"}`}
             onClick={onClose}
           />
-          <m.aside
-            key="mobile-drawer"
+          <aside
             id="mobile-nav"
-            className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-[min(100%,20rem)] flex-col border-l border-transparent bg-ink-soft lg:hidden"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: durations.normal, ease: easeOut }}
+            className={`fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-[min(100%,20rem)] flex-col border-l border-transparent bg-ink-soft lg:hidden ${open ? "drawer-in" : "drawer-out"}`}
+            inert={!open}
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
           >
             <div className="flex items-center justify-between border-b border-transparent px-5 py-4">
               <p className="text-sm tracking-wide text-mist-dim">Menu</p>
-              <m.button
+              <button
                 ref={closeRef}
                 type="button"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-transparent text-mist"
+                className="press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-transparent text-mist"
                 aria-label="Close menu"
                 onClick={onClose}
-                whileHover={pressPresets.icon.whileHover}
-                whileTap={pressPresets.icon.whileTap}
-                transition={transitions.button}
               >
                 <span aria-hidden>✕</span>
-              </m.button>
+              </button>
             </div>
 
             <nav
               className="flex flex-1 flex-col gap-1 overflow-y-auto px-5 py-4"
               aria-label="Mobile navigation"
             >
-              {primaryNav.map((item) => {
-                if (item.type === "group") {
-                  return (
-                    <MobileAccordion
-                      key={item.group.id}
-                      group={item.group}
-                      pathname={pathname}
-                      onClose={onClose}
-                    />
-                  );
-                }
-
-                const active = isActivePath(pathname, item.link.href);
-                return (
-                  <Link
-                    key={item.link.href}
-                    href={item.link.href}
-                    onClick={onClose}
-                    className={[
-                      "block cursor-pointer rounded px-3 py-3 text-base transition-colors duration-300",
-                      active
-                        ? "bg-surface-hover text-mist"
-                        : "text-mist-dim hover:bg-surface-hover hover:text-mist",
-                    ].join(" ")}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.link.label}
-                  </Link>
-                );
-              })}
+              {primaryNav.map((group) => (
+                <MobileAccordion
+                  key={group.id}
+                  group={group}
+                  pathname={pathname}
+                  onClose={onClose}
+                />
+              ))}
 
               <div className="pt-4" onClick={onClose}>
-                <Button href="/test-drive" variant="gold" className="w-full rounded">
+                <Button href="/test-drive" variant="solid" className="w-full rounded">
                   Book a Test Drive
                 </Button>
               </div>
             </nav>
-          </m.aside>
-        </>
-      ) : null}
-    </AnimatePresence>,
+          </aside>
+    </>,
     document.body,
   );
 }

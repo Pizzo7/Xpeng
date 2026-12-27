@@ -3,30 +3,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { m } from "framer-motion";
-import { FadeIn } from "@/components/model/Motion";
+import { SlideIn } from "@/components/motion/SlideIn";
 import { models } from "@/lib/data";
 import { moveTabIndex } from "@/lib/keyboard";
+import type { TextBlock } from "@/lib/types";
 
 /**
- * "Find your ideal XPENG" — pill tabs, big model image with a faded name
- * behind it, tagline and an outlined button (same layout as xpeng.com).
+ * Model picker: pill tabs, big model image with a faded name
+ * behind it, tagline and an outlined button.
  */
-export function ModelFinder() {
+export function ModelFinder({ title, body }: TextBlock) {
   const list = models.models;
-  const [activeId, setActiveId] = useState(list[0]?.id ?? "gx");
+  const [activeId, setActiveId] = useState(list[0]?.id);
   const active = list.find((model) => model.id === activeId) ?? list[0];
   if (!active) return null;
 
   return (
-    <section className="section-gap overflow-hidden bg-[#f4f3f0]">
+    <section className="section-gap overflow-hidden bg-panel-warm">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-        <FadeIn x={-1}>
+        <SlideIn from="left">
         <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
-          Find Your Ideal XPENG
+          {title}
         </h2>
-        <p className="mt-2 text-sm text-mist/60">Pick your shape.</p>
-        </FadeIn>
+        <p className="mt-2 text-sm text-mist/60">{body}</p>
+        </SlideIn>
 
         <div
           className="mt-6 flex flex-wrap gap-2"
@@ -72,22 +72,15 @@ export function ModelFinder() {
           >
             {active.name}
           </span>
-          <m.div
-            key={active.id}
-            className="absolute inset-0"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div key={active.id} className="fade-from-side absolute inset-0">
           <Image
             src={`/models/finder/${active.id}.webp`}
             alt={`${active.fullName} preview`}
             fill
-            quality={85}
             sizes="(min-width: 1152px) 1000px, 100vw"
             className="object-contain"
           />
-          </m.div>
+          </div>
         </div>
 
         <div className="text-center">
@@ -104,7 +97,7 @@ export function ModelFinder() {
         <div className="mt-4">
           <Link
             href="/models"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6d9427] hover:underline"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
           >
             View full lineup
           </Link>

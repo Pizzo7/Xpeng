@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This XPENG Ghana page is not available.",
+  description: `This ${site.siteName} page is not available.`,
   robots: { index: false, follow: false },
 };
 

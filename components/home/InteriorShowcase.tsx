@@ -3,83 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { m } from "framer-motion";
-import { FadeIn } from "@/components/model/Motion";
+import { SlideIn } from "@/components/motion/SlideIn";
+import { getModel } from "@/lib/data";
 import { moveTabIndex } from "@/lib/keyboard";
-
-interface Shot {
-  image: string;
-  label: string;
-}
-interface Interior {
-  id: string;
-  name: string;
-  line: string;
-  shots: [Shot, Shot, Shot];
-}
-
-const interiors: Interior[] = [
-  {
-    id: "gx",
-    name: "GX",
-    line: "A first-class cabin with six seats and a starry skyline theme.",
-    shots: [
-      { image: "cabin", label: "Panoramic front cabin" },
-      { image: "starry", label: "Starry skyline lighting" },
-      { image: "rear-cabin", label: "Second-row comfort" },
-    ],
-  },
-  {
-    id: "g9",
-    name: "G9",
-    line: "Nappa leather, dual displays and full-recline rear seats.",
-    shots: [
-      { image: "dash", label: "Dual-display cockpit" },
-      { image: "cabin-white", label: "Light grey rear cabin" },
-      { image: "rear-lounge", label: "Rear lounge" },
-    ],
-  },
-  {
-    id: "g7",
-    name: "G7",
-    line: "A bright, quiet cabin with generous space for five.",
-    shots: [
-      { image: "dash", label: "Clean, open cockpit" },
-      { image: "sunroof", label: "Panoramic roof" },
-      { image: "rear-console", label: "Rear phone charging" },
-    ],
-  },
-  {
-    id: "g6",
-    name: "G6",
-    line: "A light, airy lounge with a floating centre console.",
-    shots: [
-      { image: "cabin-front", label: "Front cabin" },
-      { image: "cabin-2", label: "Panoramic glass roof" },
-      { image: "cabin-top", label: "Room for five" },
-    ],
-  },
-  {
-    id: "x9",
-    name: "X9",
-    line: "Seven seats, a flat floor and space to stretch out.",
-    shots: [
-      { image: "lounge", label: "Family lounge" },
-      { image: "recline", label: "Reclining rear seats" },
-      { image: "rear-seats", label: "Easy second-row access" },
-    ],
-  },
-  {
-    id: "p7-plus",
-    name: "P7+",
-    line: "Soft materials and calm light in a spacious fastback.",
-    shots: [
-      { image: "screen", label: "Driver's cockpit" },
-      { image: "recline", label: "Comfort front seats" },
-      { image: "cabin-3", label: "Relaxed front cabin" },
-    ],
-  },
-];
+import { imageUrl } from "@/lib/media";
+import type { HomeContent, Shot } from "@/lib/types";
 
 function Picture({
   id,
@@ -95,43 +23,41 @@ function Picture({
   className: string;
 }) {
   return (
-    <m.figure
-      className={`group relative overflow-hidden rounded-[2px] bg-white/5 ${className}`}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+    <figure
+      className={`fade-rise group relative overflow-hidden rounded-[2px] bg-white/5 ${className}`}
+      style={{ animationDelay: `${delay}s` }}
     >
       <Image
-        src={`/models/${id}/${shot.image}.webp`}
+        src={imageUrl(shot.image, id)}
         alt={shot.label}
         fill
-        quality={85}
         sizes={sizes}
         className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
       <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-xs font-medium text-white sm:px-5 sm:pb-4 sm:text-[13px]">
         {shot.label}
       </figcaption>
-    </m.figure>
+    </figure>
   );
 }
 
 /** Dark gallery of every model's cabin, one tab per model. */
-export function InteriorShowcase() {
+export function InteriorShowcase({ title, body, items: interiors }: HomeContent["interiors"]) {
   const [index, setIndex] = useState(0);
   const active = interiors[index] ?? interiors[0];
   if (!active) return null;
+  const model = getModel(active.model);
 
   return (
-    <section className="section-gap bg-[#0e0e0c] px-5 text-white sm:px-8 lg:px-10">
+    <section className="section-gap bg-mist px-5 text-white sm:px-8 lg:px-10">
       <div className="mx-auto max-w-[1280px]">
-        <FadeIn className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SlideIn className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="font-display text-3xl sm:text-[42px] sm:leading-tight">
-              Step Inside
+              {title}
             </h2>
             <p className="mt-2 text-[15px] text-white/65">
-              Explore the interior of every XPENG.
+              {body}
             </p>
           </div>
           <div
@@ -141,7 +67,7 @@ export function InteriorShowcase() {
           >
             {interiors.map((item, i) => (
               <button
-                key={item.id}
+                key={item.model}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
@@ -159,54 +85,54 @@ export function InteriorShowcase() {
                 className={[
                   "h-9 rounded-[2px] border px-5 text-xs font-semibold tracking-[0.04em] transition-colors",
                   i === index
-                    ? "border-white bg-white text-[#0e0e0c]"
+                    ? "border-white bg-white text-mist"
                     : "border-white/25 text-white hover:border-white",
                 ].join(" ")}
               >
-                {item.name}
+                {getModel(item.model).name}
               </button>
             ))}
           </div>
-        </FadeIn>
+        </SlideIn>
 
-        <FadeIn x={1}>
+        <SlideIn from="right">
         <div
-          key={active.id}
+          key={active.model}
           role="tabpanel"
-          aria-label={`${active.name} interior`}
+          aria-label={`${model.name} interior`}
           className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-4 lg:h-[540px] lg:grid-cols-3 lg:grid-rows-2"
         >
           <Picture
-            id={active.id}
+            id={active.model}
             shot={active.shots[0]}
             delay={0}
             sizes="(min-width: 1024px) 960px, 100vw"
             className="col-span-2 aspect-[16/10] lg:row-span-2 lg:aspect-auto"
           />
           <Picture
-            id={active.id}
+            id={active.model}
             shot={active.shots[1]}
             delay={0.08}
             sizes="(min-width: 1024px) 600px, 70vw"
             className="aspect-[4/3] lg:aspect-auto"
           />
           <Picture
-            id={active.id}
+            id={active.model}
             shot={active.shots[2]}
             delay={0.16}
             sizes="(min-width: 1024px) 600px, 70vw"
             className="aspect-[4/3] lg:aspect-auto"
           />
         </div>
-        </FadeIn>
+        </SlideIn>
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-white/80">{active.line}</p>
           <Link
-            href={`/models/${active.id}`}
-            className="inline-flex h-[34px] shrink-0 items-center self-start rounded-[3px] border border-white px-6 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#0e0e0c]"
+            href={model.href}
+            className="inline-flex h-[34px] shrink-0 items-center self-start rounded-[3px] border border-white px-6 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-mist"
           >
-            Explore the {active.name}
+            Explore the {model.name}
           </Link>
         </div>
       </div>

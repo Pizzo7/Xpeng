@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MediaFrame } from "@/components/model/MediaFrame";
 import { moveTabIndex } from "@/lib/keyboard";
 import { usePrefersReducedMotion } from "@/lib/motion";
-import type { FeatureItem } from "@/lib/pages";
+import type { FeatureItem } from "@/lib/types";
 
 const STEP_MS = 7000;
 
@@ -45,7 +45,7 @@ export function FeatureTabs({ id, title, items }: { id: string; title: string; i
 
   return (
     <div ref={rootRef} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[#f0efec] sm:aspect-[2/1] sm:max-h-[72vh] sm:w-full">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-panel sm:aspect-[2/1] sm:max-h-[72vh] sm:w-full">
         {items.map((item, index) => (
           <div
             key={item.title}
@@ -86,25 +86,25 @@ export function FeatureTabs({ id, title, items }: { id: string; title: string; i
                   ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
                   [next]?.focus();
               }}
-              className="group relative flex flex-col justify-start py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e0e0c]"
+              className="group relative flex flex-col justify-start py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
             >
               <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-black/10">
                 {selected ? (
                   <span
                     key={`${active}-${running}`}
-                    className="block h-full origin-left bg-[#9cc83c]"
+                    className="block h-full origin-left bg-accent-bright"
                     style={running ? { animation: `tab-fill ${STEP_MS}ms linear both` } : undefined}
                   />
                 ) : null}
               </span>
-              <span className={`block text-base font-semibold transition-colors ${selected ? "text-[#0e0e0c]" : "text-[#0e0e0c]/50 group-hover:text-[#0e0e0c]"}`}>
+              <span className={`block text-base font-semibold transition-colors ${selected ? "text-mist" : "text-mist/50 group-hover:text-mist"}`}>
                 {item.title}
               </span>
               <span
                 className={`grid transition-[grid-template-rows,opacity] duration-500 sm:grid-rows-[1fr] ${selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 sm:opacity-60"}`}
               >
                 <span className="overflow-hidden">
-                  <span className="block pt-1.5 text-[13px] leading-relaxed text-[#0e0e0c]/65 sm:text-sm">{item.body}</span>
+                  <span className="block pt-1.5 text-[13px] leading-relaxed text-mist/65 sm:text-sm">{item.body}</span>
                 </span>
               </span>
             </button>

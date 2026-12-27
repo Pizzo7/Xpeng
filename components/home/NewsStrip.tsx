@@ -1,69 +1,52 @@
 import Image from "next/image";
-import { FadeIn } from "@/components/model/Motion";
+import { SlideIn } from "@/components/motion/SlideIn";
+import { site } from "@/lib/data";
+import { imageUrl } from "@/lib/media";
+import { sideFor } from "@/lib/slide";
+import { externalProps } from "@/lib/nav";
+import type { HomeContent } from "@/lib/types";
 
-const NEWS_URL = "https://www.xpeng.com/news";
-
-/** Latest stories from XPENG global (checked 27 December 2026). */
-const stories = [
-  {
-    title: "XPENG Opens Its YOYO Robotaxi Service to the Public in Guangzhou",
-    image: "/home/news-robotaxi.webp",
-    href: `${NEWS_URL}/yoyo-robotaxi-service`,
-  },
-  {
-    title:
-      "XPENG Establishes Hong Kong R&D Centre for Physical AI Research, Poised to Be Its Largest International R&D Centre and to Accelerate Global Strategy",
-    image: "/home/news-hongkong.webp",
-    href: `${NEWS_URL}/01a263c18de3a234e0868a02aabd0a05`,
-  },
-  {
-    title:
-      "XPENG Accelerates Global Physical AI Expansion at the 2026 Guangzhou International Automobile Exhibition",
-    image: "/home/news-guangzhou.webp",
-    href: `${NEWS_URL}/01a22aa946a7a1e838d68a02a211027f`,
-  },
-];
-
-/** "XPENG News" picture cards, as on xpeng.com. */
-export function NewsStrip() {
+/** News stories as picture cards. */
+export function NewsStrip({ title, body, stories, joined = false }: HomeContent["news"] & { joined?: boolean }) {
   return (
-    <section className="section-gap section-gap-joined bg-white px-5 sm:px-8">
+    <section className={`section-gap ${joined ? "section-gap-joined" : ""} bg-white px-5 sm:px-8`}>
       <div className="mx-auto max-w-[1010px]">
-        <FadeIn className="text-center">
+        <SlideIn className="text-center">
           <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
-            XPENG News
+            {title}
           </h2>
           <p className="mt-3 text-xs text-mist">
-            We have been relentlessly exploring and present the latest
-            development
+            {body}
           </p>
-        </FadeIn>
+        </SlideIn>
         <div className="mt-6 grid gap-8 sm:mt-7 md:grid-cols-3 md:gap-6">
           {stories.map((story, i) => (
-            <FadeIn key={story.href} x={i - 1}>
+            <SlideIn from={sideFor(i, 3)} key={story.href}>
               <a
                 href={story.href}
+                {...externalProps(story.href)}
                 className="group block"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[#f0efec]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-panel">
                   <Image
-                    src={story.image}
+                    src={imageUrl(story.image)}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 430px, 130vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="mt-2.5 text-[15px] font-normal leading-[1.45] text-mist transition-colors group-hover:text-[#6d9427]">
+                <h3 className="mt-2.5 text-[15px] font-normal leading-[1.45] text-mist transition-colors group-hover:text-accent">
                   {story.title}
                 </h3>
               </a>
-            </FadeIn>
+            </SlideIn>
           ))}
         </div>
         <div className="mt-6 text-center sm:mt-7">
           <a
-            href={NEWS_URL}
+            href={site.links.news}
+            {...externalProps(site.links.news)}
             className="inline-flex h-[34px] items-center rounded-[3px] border border-mist px-6 text-xs font-semibold text-mist transition-colors hover:bg-mist hover:text-white"
           >
             Learn more

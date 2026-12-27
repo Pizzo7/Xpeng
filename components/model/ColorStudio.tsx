@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { Swatches } from "@/components/model/Swatches";
 import { SlideIn } from "@/components/motion/SlideIn";
-import { modelImage, type ModelPageData } from "@/lib/pages";
+import { imageUrl } from "@/lib/media";
+import type { ModelPageData } from "@/lib/types";
 
 /** The car in every colour, with its measurements on request. */
 export function ColorStudio({ page }: { page: ModelPageData }) {
@@ -17,7 +18,7 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <SlideIn className="text-center">
           <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">{title}</h2>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-[#0e0e0c]/65">{body}</p>
+          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-mist/65">{body}</p>
         </SlideIn>
 
         <SlideIn from="right" className="relative mx-auto mt-6 w-full max-w-[1080px] sm:mt-7">
@@ -31,11 +32,10 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
             {colors.map((color, index) => (
               <Image
                 key={color.name}
-                src={modelImage(page.id, `studio/${color.image}`)}
+                src={imageUrl(`studio/${color.image}`, page.id)}
                 alt={index === active ? `${page.fullName} in ${color.name}` : ""}
                 aria-hidden={index !== active}
                 fill
-                quality={85}
                 sizes="(min-width: 1140px) 1080px, 100vw"
                 className={`object-contain transition-opacity duration-500 ${index === active ? "opacity-100" : "opacity-0"}`}
               />
@@ -43,20 +43,20 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
             {size ? (
               <div
                 aria-hidden={!measured}
-                className={`pointer-events-none absolute inset-0 text-[11px] font-medium text-[#0e0e0c] transition-opacity duration-500 sm:text-[13px] ${measured ? "opacity-100" : "opacity-0"}`}
+                className={`pointer-events-none absolute inset-0 text-[11px] font-medium text-mist transition-opacity duration-500 sm:text-[13px] ${measured ? "opacity-100" : "opacity-0"}`}
               >
                 {/* Height, right of the car */}
-                <div className="absolute right-[4.5%] w-px bg-[#6d9427]" style={{ top: `${size.carTop}%`, bottom: "6.8%" }}>
-                  <span className="absolute -left-1 top-0 h-px w-2 bg-[#6d9427]" />
-                  <span className="absolute -left-1 bottom-0 h-px w-2 bg-[#6d9427]" />
+                <div className="absolute right-[4.5%] w-px bg-accent" style={{ top: `${size.carTop}%`, bottom: "6.8%" }}>
+                  <span className="absolute -left-1 top-0 h-px w-2 bg-accent" />
+                  <span className="absolute -left-1 bottom-0 h-px w-2 bg-accent" />
                   <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap bg-white px-2">
                     {size.height}
                   </span>
                 </div>
                 {/* Length, under the car */}
-                <div className="absolute left-[9.3%] right-[9.3%] top-full mt-1 h-px bg-[#6d9427]">
-                  <span className="absolute -top-1 left-0 h-2 w-px bg-[#6d9427]" />
-                  <span className="absolute -top-1 right-0 h-2 w-px bg-[#6d9427]" />
+                <div className="absolute left-[9.3%] right-[9.3%] top-full mt-1 h-px bg-accent">
+                  <span className="absolute -top-1 left-0 h-2 w-px bg-accent" />
+                  <span className="absolute -top-1 right-0 h-2 w-px bg-accent" />
                   <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-white px-3">
                     {size.length}
                   </span>
@@ -77,13 +77,13 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
               type="button"
               aria-pressed={measured}
               onClick={() => setMeasured((value) => !value)}
-              className="h-9 rounded-[3px] border border-black/20 px-5 text-xs font-semibold text-mist transition-colors hover:border-[#0e0e0c]"
+              className="h-9 rounded-[3px] border border-black/20 px-5 text-xs font-semibold text-mist transition-colors hover:border-mist"
             >
               {measured ? "Hide dimensions" : "Show dimensions"}
             </button>
           ) : null}
           {size && measured ? (
-            <p className="text-[13px] text-[#0e0e0c]/65">Wheelbase {size.wheelbase}</p>
+            <p className="text-[13px] text-mist/65">Wheelbase {size.wheelbase}</p>
           ) : null}
         </div>
       </div>

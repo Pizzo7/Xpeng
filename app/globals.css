@@ -2,28 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* White page, near-black type — same family of look as xpeng.com/ae */
-:root,
-[data-theme="light"],
-[data-theme="dark"] {
+/* Colours come from site/theme.json. app/layout.tsx writes them on <html>. */
+:root {
   color-scheme: light;
-  --ink: #ffffff;
-  --ink-soft: #f6f6f3;
-  --ink-muted: #eceae6;
-  --mist: #0e0e0c;
-  --mist-dim: #3d3d3d;
-  --mist-soft: #555555;
-  --silver: #6b6b6b;
-  --silver-bright: #3a3a3a;
-  --silver-dark: #5a5a5a;
-  --gold: #6d9427;
-  --gold-soft: #a8883f;
-  --gold-dim: #7a612c;
-  --on-gold: #0e0e0e;
-  --surface-hover: rgba(14, 14, 14, 0.05);
-  --header-bg: rgba(255, 255, 255, 0.96);
-  --header-bg-top: rgba(255, 255, 255, 0.92);
-  --overlay: rgba(14, 14, 14, 0.45);
+  --header-bg: color-mix(in srgb, var(--ink) 96%, transparent);
+  --surface-hover: color-mix(in srgb, var(--mist) 5%, transparent);
   --card-shadow: 0 18px 50px -22px rgba(14, 14, 14, 0.2),
     0 4px 14px rgba(14, 14, 14, 0.06);
 }
@@ -96,24 +79,12 @@ button {
     background-color: var(--header-bg);
   }
 
-  .bg-header-top {
-    background-color: var(--header-bg-top);
-  }
-
-  .bg-overlay {
-    background-color: var(--overlay);
-  }
-
   .bg-surface-hover {
     background-color: var(--surface-hover);
   }
 
   .hover\:bg-surface-hover:hover {
     background-color: var(--surface-hover);
-  }
-
-  .text-on-gold {
-    color: var(--on-gold);
   }
 
   .shadow-card {
@@ -197,6 +168,16 @@ button {
   }
 }
 
+/* Cookie notice: gone once accepted, and when scripts are off. */
+html[data-cookies="ok"] .cookie-notice {
+  display: none;
+}
+@media (scripting: none) {
+  .cookie-notice {
+    display: none;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -232,4 +213,92 @@ button {
   .hero-drift {
     animation: none;
   }
+}
+
+/* Short effects. One place for the feel of the whole site. */
+@keyframes rise {
+  from { transform: translateY(24px); }
+}
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(var(--from, 24px)); }
+}
+@keyframes fade-up-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes fade-from-side {
+  from { opacity: 0; transform: translateX(var(--from, 40px)); }
+}
+@keyframes fade-to-side {
+  to { opacity: 0; transform: translateX(var(--to, -40px)); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85); }
+}
+@keyframes shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes fill-width {
+  from { width: 0; }
+}
+
+@keyframes drawer {
+  from { transform: translateX(100%); }
+}
+@keyframes drawer-out {
+  to { transform: translateX(100%); }
+}
+@keyframes veil {
+  from { opacity: 0; }
+}
+@keyframes veil-out {
+  to { opacity: 0; }
+}
+.drawer-in { animation: drawer 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.drawer-out { animation: drawer-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.veil-in { animation: veil 0.35s ease-out both; }
+.veil-out { animation: veil-out 0.35s ease-out both; }
+
+.load-in { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-rise { animation: fade-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up-out { animation: fade-up-out 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-from-side { animation: fade-from-side 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-to-side { animation: fade-to-side 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pop { animation: pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.shake { animation: shake 0.45s ease-out; }
+.fill-width { animation: fill-width linear both; }
+
+/* Numbers that count up appear when they are seen. */
+.fade-when-seen { opacity: 0; transition: opacity 0.3s; }
+.fade-when-seen[data-shown="true"] { opacity: 1; }
+@media (scripting: none) {
+  .fade-when-seen { opacity: 1; }
+}
+
+/* Opens and closes to the height of its content. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fold > * { min-height: 0; overflow: hidden; }
+.fold[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+
+/* Buttons grow a little under the mouse and shrink when pressed. */
+.press { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .press:hover { transform: scale(1.04); }
+}
+.press:active { transform: scale(0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .load-in, .fade-rise, .fade-up-out, .fade-from-side, .fade-to-side, .pop, .shake,
+  .drawer-in, .drawer-out, .veil-in, .veil-out { animation: none; }
+  .fold, .press { transition: none; }
+  .press:hover, .press:active { transform: none; }
 }

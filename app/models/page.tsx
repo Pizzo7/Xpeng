@@ -2,14 +2,17 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ModelsExplorer } from "@/components/models/ModelsExplorer";
 import { ModelsHero } from "@/components/models/ModelsHero";
-import { SlideIn } from "@/components/motion";
+import { SlideIn } from "@/components/motion/SlideIn";
+import { models } from "@/lib/data";
+import { getModelPage } from "@/lib/pages";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Models",
-  description:
-    "Explore the XPENG lineup in Ghana. SUV, sedan, and MPV. Specs and availability are confirmed model by model.",
-  path: "/models",
+export const metadata = pageMetadata({ ...models.meta, path: "/models" });
+
+/** Cards show the headline and key figures of each model's own page. */
+const cards = models.models.map((model) => {
+  const page = getModelPage(model.id);
+  return { ...model, tagline: page?.tagline ?? model.tagline, stats: page?.stats ?? [] };
 });
 
 const wrap = "mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10";
@@ -19,19 +22,18 @@ export default function ModelsPage() {
     <>
       <ModelsHero />
 
-      <section className="section-gap overflow-hidden bg-[#f6f6f3]">
+      <section className="section-gap overflow-hidden bg-ink-soft">
         <div className={wrap}>
           <Suspense fallback={<div className="min-h-[60rem]" />}>
-            <ModelsExplorer />
+            <ModelsExplorer cards={cards} />
           </Suspense>
-          <p className="mt-6 text-xs leading-relaxed text-[#0e0e0c]/65">
-            Figures are published by the manufacturer and are not yet confirmed for Ghana. NEDC, CLTC and WLTP are
-            different range tests, so compare them with care. See each model page for details.
+          <p className="mt-6 text-xs leading-relaxed text-mist/65">
+            {models.explorer.note}
           </p>
         </div>
       </section>
 
-      <section className="section-gap overflow-hidden bg-[#0e0e0c] text-white">
+      <section className="section-gap overflow-hidden bg-mist text-white">
         <div className={`${wrap} flex flex-col gap-7 md:flex-row md:items-center md:justify-between`}>
           <SlideIn from="left">
             <h2 className="font-display text-3xl sm:text-[42px] sm:leading-tight">Not sure which one fits?</h2>
@@ -40,10 +42,10 @@ export default function ModelsPage() {
             </p>
           </SlideIn>
           <SlideIn from="right" className="flex flex-wrap gap-3">
-            <Link href="/contact" className="inline-flex h-11 items-center rounded-[3px] bg-white px-7 text-[13px] font-semibold text-[#0e0e0c] transition-colors hover:bg-[#b7dc68]">
+            <Link href="/contact" className="inline-flex h-11 items-center rounded-[3px] bg-white px-7 text-[13px] font-semibold text-mist transition-colors hover:bg-accent-light">
               Ask our team
             </Link>
-            <Link href="/test-drive" className="inline-flex h-11 items-center rounded-[3px] border border-white px-7 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-[#0e0e0c]">
+            <Link href="/test-drive" className="inline-flex h-11 items-center rounded-[3px] border border-white px-7 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-mist">
               Book a Test Drive
             </Link>
           </SlideIn>

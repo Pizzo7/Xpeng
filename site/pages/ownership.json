@@ -1,0 +1,69 @@
+{
+  "meta": { "title": "Ownership", "description": "Charging, warranty, service, manuals and answers for {brand} owners in {country}." },
+  "hero": {
+    "title": "Support that stays with you",
+    "body": "Clear help with charging, warranty and service, from the first day to the years ahead.",
+    "media": { "image": "/models/g7/camp" },
+    "actions": [
+      { "href": "/contact?intent=service", "label": "Get help" },
+      { "href": "#questions", "label": "Common questions" }
+    ]
+  },
+  "steps": {
+    "title": "Your first year",
+    "body": "What to expect, step by step.",
+    "items": [
+      { "title": "Before delivery", "body": "We help you plan charging at home and prepare the papers." },
+      { "title": "Delivery day", "body": "We walk you through the car, the screens and the app." },
+      { "title": "Every day", "body": "Charge overnight, drive, and let new features arrive over the air." },
+      { "title": "Regular checks", "body": "Bring the car in for its scheduled service." }
+    ]
+  },
+  "support": {
+    "title": "Everything you need",
+    "cards": [
+      { "title": "Charging", "body": "Charge at home with a wallbox, or use partner public chargers in Accra, Kumasi, and coastal cities. Our team can help you choose the right setup for your model.", "image": "/models/p7-plus/charging", "action": { "href": "/charging-points", "label": "Charging guide" } },
+      { "title": "Warranty", "body": "Every {brand} includes manufacturer-backed warranty coverage. Visit our Accra or Kumasi showroom for full terms and claim support.", "image": "/models/g7/battery", "action": { "href": "/services", "label": "See the cover" } },
+      { "title": "Service", "body": "Scheduled maintenance, software updates, and body repairs are handled through authorised {brand} service partners across {country}.", "image": "/models/g7/chassis", "action": { "href": "/services", "label": "Our services" } }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "tabs",
+      "title": "Get more from your car",
+      "items": [
+        { "title": "Updates over the air", "body": "Connect to Wi-Fi, park and let the car install new features.", "image": "/models/g6/ota" },
+        { "title": "Set up your seat", "body": "Save your position, heat and massage, so it is ready each time.", "image": "/models/g9/film-seats", "video": "/models/g9/film-seats.mp4" },
+        { "title": "Use your voice", "body": "Ask for air, music or directions and keep your hands on the wheel.", "image": "/models/g9/drive" }
+      ]
+    }
+  ],
+  "documents": {
+    "title": "Manuals and links",
+    "items": [
+      { "title": "User manual", "body": "How everything in your car works.", "action": { "href": "{links.userManual}", "label": "Open" } },
+      { "title": "Repair manual", "body": "Technical information for workshops.", "action": { "href": "{links.repairManual}", "label": "Open" } },
+      { "title": "{brand} App", "body": "Check and control your car from your phone.", "action": { "href": "/services#app", "label": "Get the app" } },
+      { "title": "Ask us", "body": "Send a question to the team in {country}.", "action": { "href": "/contact?intent=service", "label": "Write to us" } }
+    ]
+  },
+  "faq": {
+    "title": "Common questions",
+    "body": "Did we miss yours? Send us a message and we will answer.",
+    "items": [
+      { "q": "Where can I charge {aBrand} in {country}?", "a": "Home wallboxes and partner public chargers are available in Accra, with growing coverage in Kumasi and other major cities. Ask our team for a route plan that fits your model." },
+      { "q": "What warranty coverage is included?", "a": "Coverage includes the vehicle and high-voltage battery under standard manufacturer terms. Exact periods are confirmed at purchase." },
+      { "q": "How do I book a service appointment?", "a": "Call our Accra Experience Centre, message us on WhatsApp, or visit a showroom. We will confirm a slot at the nearest authorised service point." },
+      { "q": "Can I arrange a test drive?", "a": "Yes. Book online or contact the team to drive available models in Accra, Kumasi, or another supported city." }
+    ]
+  },
+  "cta": {
+    "title": "Thinking of your first {brand}?",
+    "body": "Drive one, ask about charging and see what owning it would be like.",
+    "image": "/models/g7/lake",
+    "actions": [
+      { "href": "/test-drive", "label": "Book a Test Drive" },
+      { "href": "/models", "label": "See the models" }
+    ]
+  }
+}

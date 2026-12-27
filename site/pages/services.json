@@ -1,0 +1,45 @@
+{
+  "meta": { "title": "Services", "description": "Maintenance, warranty, repairs and owner care from {siteName}." },
+  "hero": {
+    "title": "Service that keeps you moving",
+    "body": "Maintenance, warranty support, and owner care across {country}.",
+    "media": { "image": "/models/gx/conditions" },
+    "actions": [
+      { "href": "/contact?intent=service", "label": "Book a service" },
+      { "href": "{tel}", "label": "Call us" }
+    ]
+  },
+  "services": {
+    "title": "What we do",
+    "body": "Whether you drive a flagship SUV or a family MPV, our service team helps you keep your {brand} ready for Accra traffic and long-distance trips.",
+    "cards": [
+      { "title": "Scheduled maintenance", "body": "Routine checks, tyre care, and software updates at authorised {brand} service points.", "image": "/models/g7/suspension" },
+      { "title": "Warranty support", "body": "Clear guidance on covered repairs and claims handling through our Accra and Kumasi teams.", "image": "/models/g7/battery" },
+      { "title": "Body and paint", "body": "Accident repair and finish work through approved body partners who know {brand} materials.", "image": "/models/g7/mirror" },
+      { "title": "Roadside assistance", "body": "24/7 emergency support for battery, tyre, and recovery needs on {country}’s major routes.", "image": "/models/g9/trail" }
+    ]
+  },
+  "warranty": {
+    "title": "Covered for years",
+    "body": "Your {brand} comes with a vehicle warranty, and a longer one for the battery and motors. We explain what is covered before you sign."
+  },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      { "title": "Tell us what you need", "body": "Send a message or call. A picture or a short video helps." },
+      { "title": "We suggest a time", "body": "We confirm the place, the day and what to bring." },
+      { "title": "You approve the work", "body": "Ask for the price and agree the work before it starts." },
+      { "title": "Collect your car", "body": "We explain what was done and what comes next." }
+    ]
+  },
+  "cta": {
+    "title": "Need help now?",
+    "body": "Call {phone} or send us a message on WhatsApp.",
+    "image": "/models/gx/adventure",
+    "actions": [
+      { "href": "whatsapp:Hello, I need help with my {brand}.", "label": "Chat on WhatsApp" },
+      { "href": "/contact?intent=service", "label": "Book a service" }
+    ]
+  },
+  "notes": ["Warranty terms and conditions apply. Our team confirms the exact cover for your model."]
+}

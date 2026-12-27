@@ -1,34 +1,24 @@
 import { CtaBand, InfoHero, PhotoCards, Section, SectionIntro, Steps, button } from "@/components/info/Parts";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { MapPlaceholder } from "@/components/showrooms/MapPlaceholder";
-import { site } from "@/lib/data";
+import { showroomsContent as content } from "@/lib/content";
+import { site, whatsappLink } from "@/lib/data";
+import { requirePage } from "@/lib/features";
 import { telHref } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { sideFor } from "@/lib/slide";
 
-export const metadata = pageMetadata({
-  title: "Showrooms",
-  description: "Visit XPENG Ghana showrooms in Accra, Takoradi and Kumasi.",
-  path: "/showrooms",
-});
+export const metadata = pageMetadata({ ...content.meta, path: "/showrooms" });
 
 export default function ShowroomsPage() {
-  const whatsapp = site.whatsapp.replace(/\D/g, "");
+  requirePage("showrooms");
 
   return (
     <div className="bg-white">
-      <InfoHero
-        title="Our showrooms"
-        body="Sit inside, ask your questions and take one for a drive in Accra, Takoradi or Kumasi."
-        media={{ image: "/models/gx/side" }}
-        actions={[
-          { href: "/test-drive", label: "Book a Test Drive" },
-          { href: telHref(site.phone), label: "Call us" },
-        ]}
-      />
+      <InfoHero {...content.hero} />
 
       <Section tone="soft">
-        <SectionIntro title="Find one near you" body="Please call before you travel, so the car you want to see is ready." />
+        <SectionIntro title={content.finder.title} body={content.finder.body} />
         <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {site.showrooms.map((showroom, index) => (
             <SlideIn key={showroom.id} from={sideFor(index, 3)} className="h-full">
@@ -43,7 +33,7 @@ export default function ShowroomsPage() {
                       ["Hours", showroom.hours],
                     ].map(([label, value]) => (
                       <div key={label} className="grid grid-cols-[76px_1fr] gap-3 py-2.5">
-                        <dt className="text-[#0e0e0c]/65">{label}</dt>
+                        <dt className="text-mist/65">{label}</dt>
                         <dd className="font-medium text-mist">
                           {label === "Phone" ? <a href={telHref(showroom.phone)} className="underline-offset-4 hover:underline">{value}</a> : value}
                         </dd>
@@ -53,7 +43,7 @@ export default function ShowroomsPage() {
                   <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
                     <a href={showroom.mapUrl} target="_blank" rel="noopener noreferrer" className={button.dark}>Directions</a>
                     <a
-                      href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello, I would like to visit the ${showroom.name}.`)}`}
+                      href={whatsappLink(`Hello, I would like to visit the ${showroom.name}.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={button.line}
@@ -69,38 +59,18 @@ export default function ShowroomsPage() {
       </Section>
 
       <Section>
-        <SectionIntro title="What you can do there" body="No pressure. Take the time you need." />
+        <SectionIntro title={content.visit.title} body={content.visit.body} />
         <div className="mt-7">
-          <PhotoCards
-            items={[
-              { title: "Sit in every row", body: "Try the seats, open the boot and play with the screens.", image: "/models/gx/rear-cabin" },
-              { title: "Take it on the road", body: "Feel the quiet and the instant response for yourself.", image: "/models/g9/hero" },
-              { title: "Talk about charging", body: "Tell us how you drive and we will suggest a setup.", image: "/models/gx/kunpeng-1" },
-            ]}
-          />
+          <PhotoCards items={content.visit.cards} />
         </div>
       </Section>
 
       <Section tone="soft">
-        <SectionIntro title="Three easy steps" className="mb-7" />
-        <Steps
-          items={[
-            { title: "Choose a time", body: "Book online, call or send a WhatsApp message." },
-            { title: "Bring your licence", body: "You will need a valid driving licence for a test drive." },
-            { title: "Drive and compare", body: "Try the car, ask about price and leave with a clear answer." },
-          ]}
-        />
+        <SectionIntro title={content.steps.title} body={content.steps.body} className="mb-7" />
+        <Steps items={content.steps.items} />
       </Section>
 
-      <CtaBand
-        title="Ready to drive one?"
-        body="Pick a model, a city and a time. It takes about a minute."
-        image="/models/g7/mountain-road"
-        actions={[
-          { href: "/test-drive", label: "Book a Test Drive" },
-          { href: "/models", label: "See all models" },
-        ]}
-      />
+      <CtaBand {...content.cta} />
     </div>
   );
 }

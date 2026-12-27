@@ -1,22 +1,18 @@
-import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { site } from "@/lib/data";
+import { legalContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Privacy Policy",
-  description: "Privacy policy for XPENG Ghana customers and website visitors.",
-  path: "/privacy",
-});
+const content = legalContent.privacy;
+
+export const metadata = pageMetadata({ ...content.meta, path: "/privacy" });
 
 export default function PrivacyPage() {
   return (
     <div className="pt-6 pb-10 sm:pt-8 sm:pb-11">
       <Container narrow>
-        <SectionHeading title={site.privacy.headline} />
-        <p className="mt-6 text-mist-dim leading-relaxed whitespace-pre-line">
-          {site.privacy.body}
-        </p>
+        <SectionHeading title={content.headline} />
+        <p className="mt-6 text-mist-dim leading-relaxed whitespace-pre-line">{content.body}</p>
       </Container>
     </div>
   );

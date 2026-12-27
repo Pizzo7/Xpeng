@@ -1,0 +1,17 @@
+{
+  "meta": { "title": "Contact", "description": "Call, WhatsApp, email or visit {siteName} in {citiesAnd}." },
+  "image": "/models/gx/drive",
+  "intro": {
+    "title": "Contact us",
+    "body": "Questions about a model, a visit or your car? Our team in {country} is ready to help."
+  },
+  "quoteIntro": {
+    "title": "Request a quote",
+    "body": "Tell us which {brand} you like and we will reply with a written offer."
+  },
+  "showrooms": { "title": "Find us in three cities" },
+  "closing": {
+    "title": "Ready to drive one?",
+    "body": "Pick a model, a city and a time. It takes about a minute."
+  }
+}

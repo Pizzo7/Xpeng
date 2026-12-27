@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "@/lib/motion";
-import { modelImage, type Media } from "@/lib/pages";
+import { useFilmsAllowed, usePrefersReducedMotion } from "@/lib/motion";
+import { imageUrl, videoUrl } from "@/lib/media";
+import type { Media } from "@/lib/types";
 
 interface MediaFrameProps {
   id: string;
@@ -19,7 +20,7 @@ interface MediaFrameProps {
 
 /**
  * Fills its parent with a picture. If the item has a film, the film loads only
- * when it is near the screen, fades in over the picture, and pauses when it
+ * after the page has loaded and it is near the screen, fades in over the picture, and pauses when it
  * leaves. Visitors can pause it, and "reduce motion" keeps the picture.
  */
 export function MediaFrame({
@@ -32,11 +33,13 @@ export function MediaFrame({
   controlClassName = "bottom-4 right-4",
 }: MediaFrameProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(priority);
+  const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
+  const allowed = useFilmsAllowed();
   const reduced = usePrefersReducedMotion();
+  const load = near && allowed && !reduced;
   const stopped = paused || reduced;
 
   useEffect(() => {
@@ -60,20 +63,19 @@ export function MediaFrame({
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !near) return;
+    if (!video || !load) return;
     // Browsers may refuse to autoplay (e.g. low power mode): the picture stays.
     if (visible && !stopped) video.play().catch(() => undefined);
     else video.pause();
-  }, [near, visible, stopped]);
+  }, [load, visible, stopped]);
 
   return (
     <>
       <Image
-        src={modelImage(id, media.image)}
+        src={imageUrl(media.image, id)}
         alt={alt}
         fill
         priority={priority}
-        quality={85}
         sizes={sizes}
         className={`object-cover ${className}`}
       />
@@ -81,7 +83,7 @@ export function MediaFrame({
         <>
           <video
             ref={videoRef}
-            src={near && !reduced ? (media.video.startsWith("/") ? media.video : `/models/${id}/${media.video}`) : undefined}
+            src={load ? videoUrl(media.video, id) : undefined}
             muted
             loop
             playsInline

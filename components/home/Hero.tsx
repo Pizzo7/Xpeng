@@ -2,60 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { getModel, site } from "@/lib/data";
+import { imageUrl } from "@/lib/media";
+import { useDelayed, useFilmsAllowed, usePrefersReducedMotion } from "@/lib/motion";
+import type { HomeContent } from "@/lib/types";
 
-interface Slide {
-  id: string;
-  name: string;
-  tagline: string;
-  image: string;
-  video?: string;
-}
-
-const slides: Slide[] = [
-  {
-    id: "gx",
-    name: "XPENG GX",
-    tagline: "The new tech flagship, now coming to Ghana.",
-    image: "/models/gx/front.webp",
-    video: "/models/gx/hero-film.mp4",
-  },
-  {
-    id: "g9",
-    name: "XPENG G9",
-    tagline: "Premium as always. 10 to 80% charge in 12 minutes.",
-    image: "/models/g9/design-5.webp",
-    video: "/models/g9/hero-film.mp4",
-  },
-  {
-    id: "g7",
-    name: "XPENG G7",
-    tagline: "AI-powered electric SUV with 800V fast charging.",
-    image: "/models/g7/side.webp",
-  },
-  {
-    id: "g6",
-    name: "XPENG G6",
-    tagline: "The ultimate coupe SUV.",
-    image: "/models/g6/hero.webp",
-  },
-  {
-    id: "x9",
-    name: "XPENG X9",
-    tagline: "The ultra intelligent seven seater.",
-    image: "/models/x9/hero.webp",
-  },
-  {
-    id: "p7-plus",
-    name: "XPENG P7+",
-    tagline: "Luxury fastback sedan.",
-    image: "/models/p7-plus/charging.webp",
-    video: "/models/p7-plus/hero-film.mp4",
-  },
-];
+type Slide = HomeContent["hero"]["slides"][number];
 
 const AUTOPLAY_MS = 7000;
+/** How long the old slide and the old text take to leave */
+const LEAVE_MS = 600;
+/** How far a slide travels sideways, in pixels */
+const TRAVEL = 80;
 const SWIPE_PX = 45;
 
 const outline =
@@ -63,22 +22,66 @@ const outline =
 const solid =
   "inline-flex h-10 items-center rounded-[3px] border border-white bg-white px-6 text-xs font-semibold tracking-[0.04em] text-mist transition-colors hover:bg-transparent hover:text-white";
 
+/** Picture of one slide. Its film starts once the page has loaded, and fades in over it. */
+function SlideMedia({ slide, first }: { slide: Slide; first: boolean }) {
+  const allowed = useFilmsAllowed();
+  const reduced = usePrefersReducedMotion();
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <>
+      <Image
+        src={imageUrl(slide.image)}
+        alt={getModel(slide.model).fullName}
+        fill
+        priority={first}
+        sizes="100vw"
+        draggable={false}
+        className="pointer-events-none select-none object-cover"
+      />
+      {slide.video && allowed && !reduced ? (
+        <video
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
+          src={slide.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          onPlaying={() => setPlaying(true)}
+        />
+      ) : null}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30"
+      />
+    </>
+  );
+}
+
 /**
  * Full-screen carousel of the lineup. Swipe or drag, use the arrows or dots,
- * or let it advance by itself. GX comes first and plays its film.
+ * or let it advance by itself. A slide with a film plays it.
  */
-export function Hero() {
+export function Hero({ slides }: HomeContent["hero"]) {
+  const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [direction, setDirection] = useState(1);
+  /** 1: moving forward, -1: back, 0: nothing has moved yet */
+  const [direction, setDirection] = useState(0);
+  /** The slide and text that are still leaving */
+  const leaving = useDelayed(index, LEAVE_MS);
   /** Where a swipe or mouse drag began */
   const start = useRef<{ x: number; y: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const go = useCallback((next: number, dir: number) => {
+    const target = (next + count) % count;
+    if (target === index) return;
     setDirection(dir);
-    setIndex((next + slides.length) % slides.length);
-  }, []);
+    setIndex(target);
+  }, [count, index]);
 
   useEffect(() => {
     if (paused) return;
@@ -89,13 +92,17 @@ export function Hero() {
   }, [index, paused, go]);
 
   const slide = slides[index];
+  if (!slide) return null;
+  // The text changes after the old one has faded out.
+  const text = slides[leaving] ?? slide;
+  const model = getModel(text.model);
 
   return (
     <>
     <section
-      className="relative min-h-[100svh] cursor-grab touch-pan-y select-none overflow-hidden bg-[#0e0e0c] active:cursor-grabbing"
+      className="relative min-h-[100svh] cursor-grab touch-pan-y select-none overflow-hidden bg-mist active:cursor-grabbing"
       aria-roledescription="carousel"
-      aria-label="XPENG models"
+      aria-label={`${site.brand} models`}
       onPointerDown={(event) => {
         start.current = { x: event.clientX, y: event.clientY };
       }}
@@ -118,74 +125,43 @@ export function Hero() {
         if (event.key === "ArrowLeft") go(index - 1, -1);
       }}
     >
-      <AnimatePresence initial={false} custom={direction} mode="popLayout">
-        <m.div
-          key={slide.id}
-          custom={direction}
-          className="absolute inset-0"
-          initial={{ opacity: 0, x: direction * 80 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction * -80 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          aria-roledescription="slide"
-          aria-label={`${index + 1} of ${slides.length}: ${slide.name}`}
-        >
-          <Image
-            src={slide.image}
-            quality={85}
-            alt={slide.name}
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            draggable={false}
-            className="pointer-events-none select-none object-cover"
-          />
-          {slide.video ? (
-            <video
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-              src={slide.video}
-              poster={slide.image}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-hidden
-            />
-          ) : null}
+      {slides.map((item, i) => {
+        const current = i === index;
+        if (!current && i !== leaving) return null;
+        return (
           <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30"
-          />
-        </m.div>
-      </AnimatePresence>
+            key={item.model}
+            className={`absolute inset-0 ${direction === 0 ? "" : current ? "fade-from-side" : "fade-to-side"}`}
+            style={{ "--from": `${direction * TRAVEL}px`, "--to": `${direction * -TRAVEL}px` } as CSSProperties}
+            aria-hidden={!current}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${count}: ${getModel(item.model).fullName}`}
+          >
+            <SlideMedia slide={item} first={i === 0} />
+          </div>
+        );
+      })}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10">
-        <AnimatePresence mode="wait">
-          <m.div
-            key={slide.id}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto"
-          >
-            <h1 className="font-display text-[clamp(2rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] text-white">
-              {slide.name}
-            </h1>
-            <p className="mt-4 max-w-md text-base text-white sm:text-lg">
-              {slide.tagline}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/models/${slide.id}`} className={outline}>
-                Explore the {slide.name.replace("XPENG ", "")}
-              </Link>
-              <Link href={`/test-drive?model=${slide.id}`} className={solid}>
-                Book a Test Drive
-              </Link>
-            </div>
-          </m.div>
-        </AnimatePresence>
+        <div
+          key={text.model}
+          className={`pointer-events-auto ${direction === 0 ? "" : leaving === index ? "fade-rise" : "fade-up-out"}`}
+        >
+          <h1 className="font-display text-[clamp(2rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] text-white">
+            {model.fullName}
+          </h1>
+          <p className="mt-4 max-w-md text-base text-white sm:text-lg">
+            {text.tagline}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={model.href} className={outline}>
+              Explore the {model.name}
+            </Link>
+            <Link href={`/test-drive?model=${text.model}`} className={solid}>
+              Book a Test Drive
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Arrows, desktop */}
@@ -215,21 +191,19 @@ export function Hero() {
       <div className="flex justify-center gap-2 bg-white px-5 py-2">
         {slides.map((item, i) => (
           <button
-            key={item.id}
+            key={item.model}
             type="button"
-            aria-label={`Show ${item.name}`}
+            aria-label={`Show ${getModel(item.model).fullName}`}
             aria-current={i === index}
             onClick={() => go(i, i > index ? 1 : -1)}
             className="group relative h-6 w-10 sm:w-14"
           >
             <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded bg-black/15">
               {i === index ? (
-                <m.span
+                <span
                   key={`${index}-${paused}`}
-                  className="absolute inset-y-0 left-0 bg-mist"
-                  initial={{ width: paused ? "100%" : "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: paused ? 0 : AUTOPLAY_MS / 1000, ease: "linear" }}
+                  className={`absolute inset-y-0 left-0 w-full bg-mist ${paused ? "" : "fill-width"}`}
+                  style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
                 />
               ) : null}
             </span>

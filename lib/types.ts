@@ -1,9 +1,98 @@
-export interface Socials {
-  instagram: string;
-  facebook: string;
-  youtube: string;
-  x: string;
+/* ------------------------------------------------------------------ */
+/* Shared pieces                                                      */
+/* ------------------------------------------------------------------ */
+
+/** A link. Links to pages that are switched off are left out. */
+export interface Action {
+  /** A page ("/about"), an outside address, "tel:…", or "whatsapp:Your message" */
+  href: string;
+  label: string;
 }
+
+/** A picture, or a film with that picture as its still. */
+export interface Media {
+  /** A name in public/models/<id>/, or a full path that starts with "/" */
+  image: string;
+  video?: string;
+}
+
+export interface TextBlock {
+  title: string;
+  body: string;
+}
+
+export interface PageStat {
+  value: string;
+  label: string;
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+export interface FeatureItem extends Media, TextBlock {}
+
+export interface Swatch {
+  name: string;
+  image: string;
+  /** Dot colour. Two values draw a two-tone dot. */
+  hex: string[];
+}
+
+export type PageBlock =
+  | ({
+      type: "film";
+      title: string;
+      body: string;
+      /** Text colour over the picture. Use "dark" on pale pictures. */
+      tone?: "light" | "dark";
+      stats?: PageStat[];
+    } & Media)
+  | { type: "slider"; title: string; body?: string; items: FeatureItem[] }
+  | { type: "rail"; title: string; body: string; items: FeatureItem[] }
+  | { type: "accordion"; title: string; body?: string; items: (FeatureItem & { label: string })[] }
+  | { type: "tabs"; title: string; body?: string; items: FeatureItem[] }
+  | { type: "interior"; title: string; body?: string; options: Swatch[] }
+  | { type: "facts"; title: string; items: TextBlock[] };
+
+export interface PhotoItem extends TextBlock {
+  image: string;
+  action?: Action;
+}
+
+export interface HeroContent extends TextBlock {
+  media: Media;
+  stats?: PageStat[];
+  actions?: Action[];
+  imageClassName?: string;
+}
+
+export interface CtaContent extends TextBlock {
+  image: string;
+  actions: Action[];
+}
+
+export interface StepsContent {
+  title: string;
+  body?: string;
+  items: TextBlock[];
+}
+
+/* ------------------------------------------------------------------ */
+/* site/config.json                                                   */
+/* ------------------------------------------------------------------ */
+
+/** Pages and sections that can be switched off. */
+export type PageKey =
+  | "about"
+  | "app"
+  | "charging"
+  | "news"
+  | "ownership"
+  | "services"
+  | "showrooms"
+  | "technology";
 
 export interface Showroom {
   id: string;
@@ -18,173 +107,196 @@ export interface Showroom {
   lng?: number;
 }
 
-export interface ContactLocation {
-  name: string;
-  address: string;
-  city: string;
-  hours: string;
-  lat: number;
-  lng: number;
-  mapEmbedUrl: string;
-  mapUrl: string;
+export interface MenuGroup {
+  id: string;
+  label: string;
+  /** "models" lists the whole lineup */
+  links: "models" | Action[];
+}
+
+export interface FooterColumn {
+  title: string;
+  /** "models" lists the lineup, "menu:<id>" repeats a menu group */
+  links: string | Action[];
 }
 
 export interface SiteData {
-  companyName: string;
-  distributorWording: string;
-  tagline: string;
+  /** Short id used for browser storage */
+  id: string;
+  brand: string;
+  brandWithArticle: string;
+  siteName: string;
+  company: string;
+  distributor: string;
+  country: string;
+  locale: string;
+  siteUrl: string;
+  description: string;
+  /** Text on the picture shown when a link is shared */
+  share: { title: string; body: string; description: string };
+  logo: {
+    src: string;
+    /** True for a one-colour logo: it is drawn black on white and white on dark */
+    recolor: boolean;
+    /** Second file for dark backgrounds, when recolor is false */
+    srcOnDark?: string;
+  };
   phone: string;
-  phoneAlt: string;
-  warranty?: { vehicle: string; batteryMotors: string; note: string };
+  phoneAlt?: string;
   whatsapp: string;
   email: string;
-  siteUrl: string;
-  socials: Socials;
+  socials: Record<string, string>;
   cities: string[];
-  contactLocation: ContactLocation;
+  headOffice: {
+    name: string;
+    shortAddress: string;
+    details: { label: string; value: string }[];
+    mapEmbedUrl: string;
+    mapUrl: string;
+  };
   showrooms: Showroom[];
-  ghanaNotes: {
-    roads: string;
-    charging: string;
-  };
-  about: {
-    headline: string;
-    body: string;
-  };
-  privacy: {
-    headline: string;
-    body: string;
-  };
-  terms: {
-    headline: string;
-    body: string;
-  };
+  warranty: { note: string; items: PageStat[] };
+  pages: Record<PageKey, boolean>;
+  links: Record<string, string>;
+  /** The brand's own sites. Links to them open in the same tab. */
+  brandDomains: string[];
+  app: { title: string; body: string; image: string; imageAlt: string };
+  menu: MenuGroup[];
+  footer: FooterColumn[];
 }
 
-export interface SpecRows {
-  label: string;
-  value: string;
-}
-
-export interface Feature {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface ColorOption {
-  id: string;
-  name: string;
-  hex: string;
-  image: string;
-}
-
-export interface GalleryItem {
-  src: string;
-  alt: string;
-}
-
-export interface LifestyleItem {
-  id: string;
-  title: string;
-  description: string;
-  poster: string;
-  video: string;
-}
-
-export interface AssemblyStep {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface DetailGroup {
-  title: string;
-  rows: SpecRows[];
-}
-
-export interface FaqItem {
-  q: string;
-  a: string;
-}
-
-/** Full detail page content for any XPENG model in Ghana */
-export interface ModelDetail {
-  id: string;
-  name: string;
-  headline: string;
-  subheadline: string;
-  /** Short intro for the features and details page */
-  overview?: string;
-  priceGhs: number;
-  priceNote: string;
-  availableInGhana: boolean;
-  specs: {
-    range: string;
-    acceleration: string;
-    battery: string;
-    charging: string;
-    dimensions: string;
-  };
-  specRows: SpecRows[];
-  /** Grouped detail tables for the features and details page */
-  detailGroups?: DetailGroup[];
-  /** Footnote shown under the detail tables */
-  detailNote?: string;
-  features: Feature[];
-  colors: ColorOption[];
-  gallery: GalleryItem[];
-  lifestyle: LifestyleItem[];
-  assemblyStory: AssemblyStep[];
-  ownership: {
-    charging: string;
-    warranty: string;
-    service: string;
-    faq: FaqItem[];
-  };
-}
-
-export interface TestDrivePayload {
-  name: string;
-  phone: string;
-  email: string;
-  model: string;
-  city: string;
-  showroomId?: string;
-  preferredDate: string;
-  preferredTime: string;
-  preferWhatsApp?: boolean;
-  message?: string;
-}
-
-export interface ModelHighlight {
-  label: string;
-  value: string;
-}
+/* ------------------------------------------------------------------ */
+/* site/models                                                        */
+/* ------------------------------------------------------------------ */
 
 export interface ModelItem {
   id: string;
-  /** Trim planned for Ghana, e.g. "1585 4WD Ultra Flagship REEV" */
-  variant?: string;
   name: string;
   fullName: string;
   category: string;
   tagline: string;
-  description: string;
-  status: "available" | "coming" | "inquiry";
-  statusLabel: string;
-  href: string;
+  /** Trim planned for this market */
+  variant?: string;
   image: string;
-  poster: string;
-  highlights: ModelHighlight[];
-  featured: boolean;
+  featured?: boolean;
+  /** Added by the site: /models/<id> */
+  href: string;
 }
 
 export interface ModelsData {
+  meta: PageMeta;
   headline: string;
   subheadline: string;
+  explorer: TextBlock & { note: string };
   categories: { id: string; label: string }[];
   models: ModelItem[];
+}
+
+export interface PageChapter {
+  id: string;
+  /** Short name for the page menu */
+  nav: string;
+  title: string;
+  body: string;
+  blocks: PageBlock[];
+}
+
+export interface ModelPageData {
+  id: string;
+  name: string;
+  fullName: string;
+  trim: string;
+  tagline: string;
+  hero: Media;
+  stats: PageStat[];
+  studio: {
+    title: string;
+    body: string;
+    colors: Swatch[];
+    /** Published measurements, drawn around the car. carTop is a % of the picture height. */
+    size?: { length: string; height: string; wheelbase: string; carTop: number };
+  };
+  chapters: PageChapter[];
+  specs: { title: string; rows: { label: string; value: string }[] }[];
+  warranty?: boolean;
+  cta: { image: string };
+  footnotes: string[];
+}
+
+/* ------------------------------------------------------------------ */
+/* site/home.json                                                     */
+/* ------------------------------------------------------------------ */
+
+export type HomeSectionKey =
+  | "hero"
+  | "finder"
+  | "films"
+  | "why"
+  | "interiors"
+  | "experience"
+  | "values"
+  | "news"
+  | "app";
+
+export interface HeroSlide {
+  model: string;
+  tagline: string;
+  image: string;
+  video?: string;
+}
+
+export interface Film extends TextBlock {
+  model: string;
+  /** Name of the .mp4 and .webp in public/models/<model>/ */
+  file: string;
+}
+
+export interface Shot {
+  image: string;
+  label: string;
+}
+
+export interface Interior {
+  model: string;
+  line: string;
+  shots: [Shot, Shot, Shot];
+}
+
+export interface PictureTile {
+  image: string;
+  text: string;
+}
+
+export interface HomeContent {
+  meta: PageMeta;
+  sections: HomeSectionKey[];
+  hero: { slides: HeroSlide[] };
+  finder: TextBlock;
+  films: TextBlock & { items: Film[] };
+  why: TextBlock & { action: Action; cards: PhotoItem[] };
+  interiors: TextBlock & { items: Interior[] };
+  experience: TextBlock & { image: string; cards: (PhotoItem & { action: Action })[] };
+  values: TextBlock & { lead: PictureTile; tiles: PictureTile[] };
+  news: TextBlock & { stories: { title: string; image: string; href: string }[] };
+}
+
+/* ------------------------------------------------------------------ */
+/* site/pages                                                         */
+/* ------------------------------------------------------------------ */
+
+interface Page {
+  meta: PageMeta;
+}
+
+export interface AboutContent extends Page {
+  hero: HeroContent;
+  story: { title: string; image: string; paragraphs: string[] }[];
+  /** Facts about the maker. Leave it out to hide the dark band. */
+  company?: TextBlock & { stats: PageStat[]; milestones: { year: string; text: string }[] };
+  lineup: TextBlock;
+  support: TextBlock & { cards: PhotoItem[] };
+  cta: CtaContent;
+  notes?: string[];
 }
 
 export interface ChargingPoint {
@@ -198,36 +310,73 @@ export interface ChargingPoint {
   note: string;
 }
 
-export interface NewsArticle {
-  id: string;
-  title: string;
-  date: string;
-  excerpt: string;
-  category: string;
+export interface ChargingContent extends Page {
+  hero: HeroContent;
+  home: { title: string; image: string; paragraphs: string[]; list: string[] };
+  road: { title: string; image: string; paragraphs: string[] };
+  times: TextBlock & { rows: { model: string; time: string; system: string }[]; note?: string };
+  points: TextBlock & { items: ChargingPoint[] };
+  blocks: PageBlock[];
+  steps: StepsContent;
+  cta: CtaContent;
+  notes: string[];
 }
 
-export interface ServiceItem {
-  id: string;
-  title: string;
+export interface ContactContent extends Page {
+  image: string;
+  intro: TextBlock;
+  /** Shown when the page is opened with ?intent=quote */
+  quoteIntro: TextBlock;
+  showrooms: { title: string };
+  closing: TextBlock;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface OwnershipContent extends Page {
+  hero: HeroContent;
+  steps: StepsContent;
+  support: { title: string; cards: PhotoItem[] };
+  blocks: PageBlock[];
+  documents: { title: string; items: (TextBlock & { action: Action })[] };
+  faq: TextBlock & { items: FaqItem[] };
+  cta: CtaContent;
+}
+
+export interface ServicesContent extends Page {
+  hero: HeroContent;
+  services: TextBlock & { cards: PhotoItem[] };
+  warranty: TextBlock;
+  steps: StepsContent;
+  cta: CtaContent;
+  notes: string[];
+}
+
+export interface ShowroomsContent extends Page {
+  hero: HeroContent;
+  finder: TextBlock;
+  visit: TextBlock & { cards: PhotoItem[] };
+  steps: StepsContent;
+  cta: CtaContent;
+}
+
+export interface TestDriveContent extends Page, TextBlock {}
+
+export interface TechnologyPage {
+  slug: string;
+  name: string;
   description: string;
+  hero: HeroContent;
+  intro: TextBlock;
+  blocks: PageBlock[];
+  cta: CtaContent;
+  notes: string[];
 }
 
-export interface DiscoverData {
-  chargingPoints: {
-    headline: string;
-    subheadline: string;
-    intro: string;
-    points: ChargingPoint[];
-  };
-  news: {
-    headline: string;
-    subheadline: string;
-    articles: NewsArticle[];
-  };
-  services: {
-    headline: string;
-    subheadline: string;
-    intro: string;
-    items: ServiceItem[];
-  };
+export interface LegalPage extends Page {
+  headline: string;
+  body: string;
 }

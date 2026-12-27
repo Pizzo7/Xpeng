@@ -35,7 +35,7 @@ export default async function TechnologyPage({ params }: PageProps) {
               key={slug}
               href={`/technology/${slug}`}
               aria-current={slug === page.slug ? "page" : undefined}
-              className={`shrink-0 border-b-2 py-3.5 text-sm transition-colors ${slug === page.slug ? "border-[#9cc83c] font-semibold text-[#0e0e0c]" : "border-transparent text-[#0e0e0c]/65 hover:text-[#0e0e0c]"}`}
+              className={`shrink-0 border-b-2 py-3.5 text-sm transition-colors ${slug === page.slug ? "border-accent-bright font-semibold text-mist" : "border-transparent text-mist/65 hover:text-mist"}`}
             >
               {name}
             </Link>

@@ -1,0 +1,18 @@
+{
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy for {siteName} customers and website visitors."
+    },
+    "headline": "Privacy Policy",
+    "body": "{siteName} respects your privacy. When you book a test drive, request a quote, or contact our team, we collect only the details needed to respond, such as your name, phone number, email, preferred city, and message.\n\nWe use this information to confirm appointments, share model information, and improve our customer experience. We do not sell your personal data. Access is limited to authorised staff and service partners who help fulfil your request.\n\nYou may ask us to update or delete your contact details by emailing {email}. This policy may be updated as our services grow; the latest version will always appear on this page."
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Use",
+      "description": "Terms of use for the {siteName} website."
+    },
+    "headline": "Terms of Use",
+    "body": "By using the {siteName} website, you agree to browse model information, showroom details, and forms for personal enquiry purposes only.\n\nVehicle specifications, pricing, colours, and availability shown on this site are illustrative and may change. Final offers are confirmed by {siteName} in writing at the point of sale.\n\nContent on this site, including text, imagery, and branding, belongs to {siteName} or its licensors and may not be copied for commercial use without permission.\n\nFor sales, service, or ownership questions, contact our Accra Experience Centre or email {email}."
+  }
+}

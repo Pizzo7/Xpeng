@@ -4,14 +4,14 @@ export function JsonLdOrganization() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: site.companyName,
-    description: site.distributorWording,
+    name: site.siteName,
+    description: site.distributor,
     url: site.siteUrl,
     email: site.email,
     telephone: site.phone,
     areaServed: {
       "@type": "Country",
-      name: "Ghana",
+      name: site.country,
     },
     sameAs: Object.values(site.socials).filter((u) => u && u !== "#"),
   };

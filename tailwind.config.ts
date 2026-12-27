@@ -21,24 +21,29 @@ const config: Config = {
         mist: {
           DEFAULT: withAlpha("--mist"),
           dim: withAlpha("--mist-dim"),
-          soft: withAlpha("--mist-soft"),
         },
-        silver: {
-          DEFAULT: withAlpha("--silver"),
-          bright: withAlpha("--silver-bright"),
-          dark: withAlpha("--silver-dark"),
+        accent: {
+          DEFAULT: withAlpha("--accent"),
+          bright: withAlpha("--accent-bright"),
+          soft: withAlpha("--accent-soft"),
+          light: withAlpha("--accent-light"),
         },
-        gold: {
-          DEFAULT: withAlpha("--gold"),
-          soft: withAlpha("--gold-soft"),
-          dim: withAlpha("--gold-dim"),
+        panel: {
+          DEFAULT: withAlpha("--panel"),
+          warm: withAlpha("--panel-warm"),
+          cool: withAlpha("--panel-cool"),
+          light: withAlpha("--panel-light"),
         },
-        "on-gold": withAlpha("--on-gold"),
+        line: {
+          DEFAULT: withAlpha("--line"),
+          strong: withAlpha("--line-strong"),
+        },
+        placeholder: withAlpha("--placeholder"),
         "surface-hover": withAlpha("--surface-hover"),
       },
       fontFamily: {
-        display: ["var(--font-figtree)", "system-ui", "sans-serif"],
-        sans: ["var(--font-figtree)", "system-ui", "sans-serif"],
+        display: ["var(--font-site)", "system-ui", "sans-serif"],
+        sans: ["var(--font-site)", "system-ui", "sans-serif"],
       },
       spacing: {
         section: "2.25rem",
@@ -53,20 +58,6 @@ const config: Config = {
       },
       transitionTimingFunction: {
         premium: "cubic-bezier(0.22, 1, 0.36, 1)",
-      },
-      keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "200% 0" },
-          "100%": { backgroundPosition: "-200% 0" },
-        },
-      },
-      animation: {
-        "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards",
-        shimmer: "shimmer 1.4s ease-in-out infinite",
       },
     },
   },

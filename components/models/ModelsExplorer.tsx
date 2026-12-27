@@ -2,17 +2,16 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ModelCard } from "@/components/models/ModelCard";
-import { SlideIn } from "@/components/motion";
+import { ModelCard, type CardModel } from "@/components/models/ModelCard";
+import { SlideIn } from "@/components/motion/SlideIn";
 import { models } from "@/lib/data";
 import { moveTabIndex } from "@/lib/keyboard";
 import { sideFor } from "@/lib/slide";
 
-const inCategory = (id: string) =>
-  id === "all" ? models.models : models.models.filter((model) => model.category === id);
-
 /** Title, body type filter and the model cards. */
-export function ModelsExplorer() {
+export function ModelsExplorer({ cards }: { cards: CardModel[] }) {
+  const inCategory = (id: string) =>
+    id === "all" ? cards : cards.filter((model) => model.category === id);
   const wanted = useSearchParams().get("category");
   const [active, setActive] = useState(
     models.categories.some((category) => category.id === wanted) && wanted ? wanted : "all",
@@ -24,8 +23,8 @@ export function ModelsExplorer() {
     <div>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SlideIn from="left">
-          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">Find the one for you</h2>
-          <p className="mt-2 text-[15px] text-[#0e0e0c]/65">Six electric models, from a compact coupe SUV to a seven-seat family car.</p>
+          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">{models.explorer.title}</h2>
+          <p className="mt-2 text-[15px] text-mist/65">{models.explorer.body}</p>
         </SlideIn>
         <SlideIn from="right">
           <div role="tablist" aria-label="Body type" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
@@ -52,12 +51,12 @@ export function ModelsExplorer() {
                   className={[
                     "h-10 shrink-0 rounded-[2px] border px-5 text-[13px] font-semibold transition-colors",
                     selected
-                      ? "border-[#0e0e0c] bg-[#0e0e0c] text-white"
-                      : "border-black/15 bg-white text-mist hover:border-[#0e0e0c]",
+                      ? "border-mist bg-mist text-white"
+                      : "border-black/15 bg-white text-mist hover:border-mist",
                   ].join(" ")}
                 >
                   {category.label}
-                  <span className={`ml-1.5 font-normal ${selected ? "text-white/70" : "text-[#0e0e0c]/50"}`}>{inCategory(category.id).length}</span>
+                  <span className={`ml-1.5 font-normal ${selected ? "text-white/70" : "text-mist/50"}`}>{inCategory(category.id).length}</span>
                 </button>
               );
             })}

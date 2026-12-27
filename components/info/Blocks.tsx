@@ -3,11 +3,11 @@ import { FeatureSlider } from "@/components/model/FeatureSlider";
 import { FeatureTabs } from "@/components/model/FeatureTabs";
 import { InteriorPicker } from "@/components/model/InteriorPicker";
 import { MediaFrame } from "@/components/model/MediaFrame";
-import { CountUp } from "@/components/model/Motion";
+import { CountUp } from "@/components/motion/CountUp";
 import { PinnedRail, RailCard } from "@/components/motion/PinnedRail";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { sideFor } from "@/lib/slide";
-import type { PageBlock, PageStat } from "@/lib/pages";
+import type { PageBlock, PageStat } from "@/lib/types";
 
 /** Height of the bar fixed at the top: the header, or the page menu on model pages. */
 const BARS = 64;
@@ -21,7 +21,7 @@ export function BlockHeading({ title, body }: { title: string; body?: string }) 
         {title}
       </h3>
       {body ? (
-        <p className="mt-3 text-[15px] leading-relaxed text-[#0e0e0c]/65">{body}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-mist/65">{body}</p>
       ) : null}
     </SlideIn>
   );
@@ -46,7 +46,7 @@ function Film({ id, block }: { id: string; block: Extract<PageBlock, { type: "fi
   const dark = block.tone === "dark";
   return (
     // Phones: text above the picture. Larger screens: text over the picture.
-    <div className={`relative overflow-hidden ${dark ? "bg-[#f0efec] text-[#0e0e0c]" : "bg-[#0e0e0c] text-white"}`}>
+    <div className={`relative overflow-hidden ${dark ? "bg-panel text-mist" : "bg-mist text-white"}`}>
       <div className="relative z-10 px-5 pb-7 pt-9 text-center md:absolute md:inset-x-0 md:top-0 md:pb-24 md:pt-16">
         <SlideIn from="left">
           <h3 className="mx-auto max-w-3xl text-balance font-display text-[28px] leading-tight sm:text-[42px]">
@@ -61,7 +61,7 @@ function Film({ id, block }: { id: string; block: Extract<PageBlock, { type: "fi
         <MediaFrame id={id} media={block} alt={block.title} sizes="(min-width: 768px) 110vw, 140vw" />
         <div
           aria-hidden
-          className={`absolute inset-0 ${dark ? "bg-gradient-to-b from-[#f0efec] via-transparent to-transparent to-50% md:from-white/80" : "bg-gradient-to-b from-[#0e0e0c] via-transparent to-black/60 md:from-black/75"}`}
+          className={`absolute inset-0 ${dark ? "bg-gradient-to-b from-panel via-transparent to-transparent to-50% md:from-white/80" : "bg-gradient-to-b from-mist via-transparent to-black/60 md:from-black/75"}`}
         />
       </div>
       {block.stats ? (
@@ -97,7 +97,7 @@ function Block({ id, name, block }: { id: string; name: string; block: PageBlock
               <h3 className="text-balance font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
                 {block.title}
               </h3>
-              <p className="mt-3 max-w-[390px] text-[15px] leading-relaxed text-[#0e0e0c]/65">{block.body}</p>
+              <p className="mt-3 max-w-[390px] text-[15px] leading-relaxed text-mist/65">{block.body}</p>
             </>
           }
         >
@@ -145,7 +145,7 @@ function Block({ id, name, block }: { id: string; name: string; block: PageBlock
 
     case "facts":
       return (
-        <div className="section-gap bg-[#f6f6f3]">
+        <div className="section-gap bg-ink-soft">
           <div className={wrap}>
             <SlideIn from="left">
               <h3 className="font-display text-2xl text-mist sm:text-[34px] sm:leading-tight">{block.title}</h3>
@@ -155,7 +155,7 @@ function Block({ id, name, block }: { id: string; name: string; block: PageBlock
                 <SlideIn key={item.title} from={sideFor(index, 4)} delay={(index % 2) * 0.08}>
                   <div className="border-t border-black/20 pt-4">
                     <dt className="text-base font-semibold text-mist">{item.title}</dt>
-                    <dd className="mt-1.5 text-sm leading-relaxed text-[#0e0e0c]/65">{item.body}</dd>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-mist/65">{item.body}</dd>
                   </div>
                 </SlideIn>
               ))}

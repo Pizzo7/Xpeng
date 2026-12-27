@@ -1,12 +1,7 @@
 import Image from "next/image";
-import { FadeIn } from "@/components/model/Motion";
-
-const tiles = [
-  { image: "/models/p7-plus/sensors.webp", text: "INTELLIGENCE - Technology that keeps learning" },
-  { image: "/models/gx/frame.webp", text: "QUALITY - Held to a higher standard" },
-  { image: "/models/g7/lake.webp", text: "EXPERIENCE - More than just A to B" },
-  { image: "/models/gx/suspension.webp", text: "EXPLORATION - Off the beaten track" },
-];
+import { SlideIn } from "@/components/motion/SlideIn";
+import { imageUrl } from "@/lib/media";
+import type { HomeContent } from "@/lib/types";
 
 function Tile({
   image,
@@ -22,8 +17,7 @@ function Tile({
   return (
     <div className={`group relative overflow-hidden rounded-[2px] ${className}`}>
       <Image
-        src={image}
-        quality={85}
+        src={imageUrl(image)}
         alt=""
         fill
         sizes={sizes}
@@ -38,38 +32,36 @@ function Tile({
   );
 }
 
-/** "Intelligently Moving Your World" picture grid, as on xpeng.com. */
-export function MovingWorld() {
+/** Picture grid of what the brand stands for: one tall picture and four small ones. */
+export function ValuesGrid({ title, body, lead, tiles, joined = false }: HomeContent["values"] & { joined?: boolean }) {
   return (
-    <section className="section-gap section-gap-joined bg-white px-5 sm:px-8">
+    <section className={`section-gap ${joined ? "section-gap-joined" : ""} bg-white px-5 sm:px-8`}>
       <div className="mx-auto max-w-[1024px]">
-        <FadeIn className="text-center">
+        <SlideIn className="text-center">
           <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
-            Intelligently Moving Your World
+            {title}
           </h2>
           <p className="mt-3 text-sm tracking-[0.04em] text-mist sm:text-[15px]">
-            Mobility is changing. It is no longer just about movement. It’s
-            about human experience.
+            {body}
           </p>
-        </FadeIn>
+        </SlideIn>
         <div className="mt-6 grid gap-4 sm:mt-7 sm:gap-6 md:h-[570px] md:grid-cols-2 md:gap-8">
-          <FadeIn x={-1} className="md:h-full">
+          <SlideIn from="left" className="md:h-full">
             <Tile
-              image="/home/sustainability.webp"
-              text="SUSTAINABILITY - Our commitment to a cleaner future"
+              {...lead}
               sizes="(min-width: 768px) 1000px, 160vw"
               className="h-[380px] md:h-full"
             />
-          </FadeIn>
+          </SlideIn>
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
             {tiles.map((tile, i) => (
-              <FadeIn key={tile.image} x={1} delay={(i % 2) * 0.1} className="h-full">
+              <SlideIn from="right" key={tile.image} delay={(i % 2) * 0.1} className="h-full">
                 <Tile
                   {...tile}
                   sizes="(min-width: 768px) 580px, 110vw"
                   className="h-[230px] md:h-full"
                 />
-              </FadeIn>
+              </SlideIn>
             ))}
           </div>
         </div>

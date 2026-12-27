@@ -1,0 +1,172 @@
+{
+  "id": "xpeng-ghana",
+  "brand": "XPENG",
+  "brandWithArticle": "an XPENG",
+  "siteName": "XPENG Ghana",
+  "company": "Stallion Motors Ghana Limited",
+  "distributor": "{company}, {brand} distributor in {country}",
+  "country": "Ghana",
+  "locale": "en-GH",
+  "siteUrl": "https://www.xpengghana.com",
+  "description": "Discover {brand} electric vehicles in {country}. Explore models and book a test drive with the authorized distributor.",
+  "share": {
+    "title": "Electric cars in {country}",
+    "body": "Quiet power. Long range.",
+    "description": "Explore the {brand} lineup and book a test drive."
+  },
+  "logo": {
+    "src": "/brand/xpeng-logo-white.png",
+    "recolor": true
+  },
+  "phone": "+233 53 655 5355",
+  "phoneAlt": "+233 53 655 5515",
+  "whatsapp": "+233 53 655 5355",
+  "email": "nextsocialgh@gmail.com",
+  "socials": {
+    "instagram": "https://instagram.com/xpengghana",
+    "facebook": "https://facebook.com/xpengghana",
+    "youtube": "https://youtube.com/@xpengghana",
+    "x": "https://x.com/xpengghana"
+  },
+  "cities": ["Accra", "Takoradi", "Kumasi"],
+  "headOffice": {
+    "name": "XPENG Ghana, Accra Showroom",
+    "shortAddress": "Plot A1 & A2, Obetsebi Lamptey, Accra",
+    "details": [
+      { "label": "Company", "value": "{company}" },
+      { "label": "Address", "value": "Plot A1 & A2, Obetsebi Lamptey, Accra, Ghana" },
+      { "label": "Post", "value": "P.O. Box KN3449, Kaneshie, Accra" },
+      { "label": "Hours", "value": "Contact the showroom to confirm opening hours" }
+    ],
+    "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=-0.2341%2C5.5580%2C-0.2229%2C5.5650&layer=mapnik&marker=5.5614643%2C-0.2285217",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=Stallion%20Motors%20Ghana%20Limited%2C%20Accra&destination_place_id=ChIJM8ca9FWX3w8Rl5BihQ3z4JI"
+  },
+  "showrooms": [
+    {
+      "id": "accra-main",
+      "name": "Accra Showroom",
+      "city": "Accra",
+      "address": "Plot A1 & A2, Obetsebi Lamptey, Accra",
+      "phone": "+233 53 655 5355",
+      "hours": "Contact the showroom to confirm opening hours",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=Stallion%20Motors%20Ghana%20Limited%2C%20Accra&destination_place_id=ChIJM8ca9FWX3w8Rl5BihQ3z4JI",
+      "lat": 5.5614643,
+      "lng": -0.2285217
+    },
+    {
+      "id": "takoradi-main",
+      "name": "Takoradi Showroom",
+      "city": "Takoradi",
+      "address": "Western Region, Ghana",
+      "phone": "+233 53 655 5355",
+      "hours": "Contact the showroom to confirm opening hours",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=4.8962%2C-1.7554",
+      "lat": 4.8962,
+      "lng": -1.7554
+    },
+    {
+      "id": "kumasi-main",
+      "name": "Kumasi Showroom",
+      "city": "Kumasi",
+      "address": "Ashanti Region, Ghana",
+      "phone": "+233 53 655 5355",
+      "hours": "Contact the showroom to confirm opening hours",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=6.6885%2C-1.6244",
+      "lat": 6.6885,
+      "lng": -1.6244
+    }
+  ],
+  "warranty": {
+    "note": "Terms and conditions apply",
+    "items": [
+      { "value": "5 years", "label": "Vehicle" },
+      { "value": "8 years", "label": "Battery and motors" }
+    ]
+  },
+  "pages": {
+    "about": true,
+    "app": true,
+    "charging": true,
+    "news": true,
+    "ownership": true,
+    "services": true,
+    "showrooms": true,
+    "technology": true
+  },
+  "links": {
+    "news": "https://www.xpeng.com/news",
+    "userManual": "https://www.xpeng.com/user-manual",
+    "repairManual": "https://tis.xpeng.com/#/home",
+    "investors": "https://ir.xiaopeng.com",
+    "esg": "https://www.xpeng.com/esg",
+    "appStore": "https://apps.apple.com/app/xpeng/id1538089870",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.xiaopeng.globalcarinfo"
+  },
+  "brandDomains": ["xpeng.com", "xiaopeng.com"],
+  "app": {
+    "title": "{brand} App",
+    "body": "The {brand} App allows you to schedule maintenance and other services at times and dealerships that suit you.",
+    "image": "/app/xpeng-app-screens",
+    "imageAlt": "The {brand} App on three phones"
+  },
+  "menu": [
+    { "id": "models", "label": "Models", "links": "models" },
+    {
+      "id": "technology",
+      "label": "Technology",
+      "links": [
+        { "href": "/technology/ai-car", "label": "AI Car" },
+        { "href": "/technology/ai-robot", "label": "AI Robot" },
+        { "href": "/technology/turing-ai-chip", "label": "Turing AI Chip" },
+        { "href": "/technology/ai-engineering", "label": "AI Engineering" }
+      ]
+    },
+    {
+      "id": "discover",
+      "label": "Discover",
+      "links": [
+        { "href": "/about", "label": "About" },
+        { "href": "{links.news}", "label": "News" },
+        { "href": "/showrooms", "label": "Showrooms" }
+      ]
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "links": [
+        { "href": "/charging-points", "label": "Charging" },
+        { "href": "/services", "label": "Services" },
+        { "href": "/ownership", "label": "Ownership" },
+        { "href": "/contact", "label": "Contact" }
+      ]
+    }
+  ],
+  "footer": [
+    { "title": "Models", "links": "models" },
+    { "title": "Technology", "links": "menu:technology" },
+    {
+      "title": "Discover",
+      "links": [
+        { "href": "/about", "label": "About {brand}" },
+        { "href": "{links.news}", "label": "News" },
+        { "href": "/showrooms", "label": "Showrooms" },
+        { "href": "/ownership", "label": "Ownership" },
+        { "href": "{links.investors}", "label": "Investor Relations" },
+        { "href": "{links.esg}", "label": "ESG Report" }
+      ]
+    },
+    {
+      "title": "Services",
+      "links": [
+        { "href": "/services", "label": "Service" },
+        { "href": "/charging-points", "label": "Charging" },
+        { "href": "/#app", "label": "{brand} App" },
+        { "href": "{links.userManual}", "label": "User Manual" },
+        { "href": "{links.repairManual}", "label": "Repair Manual" },
+        { "href": "/test-drive", "label": "Book a Test Drive" },
+        { "href": "/contact", "label": "Contact Us" }
+      ]
+    }
+  ],
+  "redirects": [{ "from": "/g9l", "to": "/models" }]
+}

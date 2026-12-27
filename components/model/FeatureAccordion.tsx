@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MediaFrame } from "@/components/model/MediaFrame";
-import type { FeatureItem } from "@/lib/pages";
+import type { FeatureItem } from "@/lib/types";
 
 /** Side-by-side panels: the open one is wide, the others are narrow strips. */
 export function FeatureAccordion({ id, items }: { id: string; items: (FeatureItem & { label: string })[] }) {
@@ -19,8 +19,8 @@ export function FeatureAccordion({ id, items }: { id: string; items: (FeatureIte
             aria-expanded={open}
             onClick={() => setActive(index)}
             className={[
-              "group relative overflow-hidden rounded-[2px] bg-[#0e0e0c] text-left transition-[flex-grow,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-full sm:min-w-[72px] sm:basis-0",
-              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e0e0c]",
+              "group relative overflow-hidden rounded-[2px] bg-mist text-left transition-[flex-grow,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-full sm:min-w-[72px] sm:basis-0",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",
               open ? "h-[300px] sm:grow-[7]" : "h-14 sm:grow",
             ].join(" ")}
           >
@@ -43,7 +43,7 @@ export function FeatureAccordion({ id, items }: { id: string; items: (FeatureIte
               aria-hidden={!open}
               className={`absolute bottom-0 left-0 w-full max-w-[560px] p-5 text-white transition-opacity duration-500 sm:w-[min(560px,60vw)] sm:p-7 ${open ? "opacity-100 delay-300" : "opacity-0"}`}
             >
-              <span className="block text-xs font-semibold tracking-[0.08em] text-[#b7dc68]">{item.label}</span>
+              <span className="block text-xs font-semibold tracking-[0.08em] text-accent-light">{item.label}</span>
               <span className="mt-1.5 block text-lg font-semibold sm:text-xl">{item.title}</span>
               <span className="mt-1 block text-[13px] leading-relaxed text-white/85 sm:text-sm">{item.body}</span>
             </span>

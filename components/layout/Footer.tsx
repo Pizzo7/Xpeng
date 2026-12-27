@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { CurrentYear } from "@/components/layout/CurrentYear";
-import { models, site } from "@/lib/data";
-import { externalProps, technologyLinks } from "@/lib/nav";
+import { site, whatsappLink } from "@/lib/data";
+import { externalProps, footerColumns } from "@/lib/nav";
 
 const legalLinks = [
   { href: "/privacy", label: "Privacy Policy" },
@@ -97,62 +97,28 @@ function FooterLink({
 export function Footer() {
   const buildYear = new Date().getFullYear();
   const socials: [string, string][] = [
-    ...Object.entries(site.socials),
-    ["whatsapp", `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`],
+    ...Object.entries(site.socials).filter(([, url]) => url),
+    ["whatsapp", whatsappLink()],
   ];
-  const columns: { title: string; links: { href: string; label: string }[] }[] =
-    [
-      {
-        title: "Models",
-        links: models.models.map((model) => ({
-          href: model.href,
-          label: model.name,
-        })),
-      },
-      { title: "Technology", links: technologyLinks },
-      {
-        title: "Discover",
-        links: [
-          { href: "/about", label: "About XPENG" },
-          { href: "https://www.xpeng.com/news", label: "News" },
-          { href: "/showrooms", label: "Showrooms" },
-          { href: "/ownership", label: "Ownership" },
-          { href: "https://ir.xiaopeng.com", label: "Investor Relations" },
-          { href: "https://www.xpeng.com/esg", label: "ESG Report" },
-        ],
-      },
-      {
-        title: "Services",
-        links: [
-          { href: "/services", label: "Service" },
-          { href: "/charging-points", label: "Charging" },
-          { href: "/#xpeng-app", label: "XPENG App" },
-          { href: "https://www.xpeng.com/user-manual", label: "User Manual" },
-          { href: "https://tis.xpeng.com/#/home", label: "Repair Manual" },
-          { href: "/test-drive", label: "Book a Test Drive" },
-          { href: "/contact", label: "Contact Us" },
-        ],
-      },
-    ];
 
   return (
-    <footer className="bg-[#0e0e0c] text-white">
+    <footer className="bg-mist text-white">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-10 py-10 lg:grid-cols-[300px_1fr] lg:gap-20 lg:py-12">
           <div>
             <Link
               href="/"
-              aria-label={`${site.companyName} home`}
+              aria-label={`${site.siteName} home`}
               className={`inline-block rounded-sm ${focusRing}`}
             >
               <BrandLogo tone="light" className="relative -ml-1 h-[52px] w-[156px]" />
             </Link>
             <p className="mt-4 max-w-[280px] text-sm leading-6 text-white/65">
-              {site.distributorWording}.
+              {site.distributor}.
             </p>
             <Link
               href="/test-drive"
-              className={`mt-5 inline-flex h-10 items-center rounded-[3px] bg-white px-6 text-xs font-semibold text-[#0e0e0c] transition-colors hover:bg-[#a9cc63] ${focusRing}`}
+              className={`mt-5 inline-flex h-10 items-center rounded-[3px] bg-white px-6 text-xs font-semibold text-mist transition-colors hover:bg-accent-soft ${focusRing}`}
             >
               Book a Test Drive
             </Link>
@@ -177,7 +143,7 @@ export function Footer() {
             aria-label="Footer"
             className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4"
           >
-            {columns.map((column) => (
+            {footerColumns.map((column) => (
               <div key={column.title}>
                 <h2 className="text-sm font-semibold text-white">
                   {column.title}
@@ -196,7 +162,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-white/10 pb-24 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:gap-8 sm:pb-8 sm:pr-20">
           <p>
-            © <CurrentYear buildYear={buildYear} /> {site.companyName}. All rights reserved.
+            © <CurrentYear buildYear={buildYear} /> {site.siteName}. All rights reserved.
           </p>
           <ul className="flex gap-6">
             {legalLinks.map((link) => (

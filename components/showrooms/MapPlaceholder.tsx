@@ -1,7 +1,3 @@
-"use client";
-
-import { Pressable } from "@/components/motion";
-
 interface MapPlaceholderProps {
   mapUrl: string;
   label: string;
@@ -52,7 +48,7 @@ export function MapPlaceholder({ mapUrl, label, lat, lng }: MapPlaceholderProps)
       <div className="relative z-10 px-4 text-center">
         <p className="text-xs uppercase tracking-brand text-mist">Location</p>
         {hasLink ? (
-          <Pressable as="span" variant="icon" className="mt-3 inline-block">
+          <span className="mt-3 inline-block">
             <a
               href={mapUrl}
               target="_blank"
@@ -62,9 +58,9 @@ export function MapPlaceholder({ mapUrl, label, lat, lng }: MapPlaceholderProps)
             >
               Open map →
             </a>
-          </Pressable>
+          </span>
         ) : (
-          <p className="mt-3 text-xs text-silver-dark">Map link coming soon</p>
+          <p className="mt-3 text-xs text-placeholder">Map link coming soon</p>
         )}
       </div>
     </div>

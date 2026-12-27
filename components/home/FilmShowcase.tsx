@@ -4,49 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SlideIn } from "@/components/motion/SlideIn";
+import { getModel } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/lib/motion";
-
-/** Films live in public/models/<id>/, each with a still of the same name. */
-const films = [
-  {
-    model: "gx",
-    name: "GX",
-    file: "film-lights",
-    title: "Lights that read the road",
-    body: "Projection headlamps for night driving.",
-  },
-  {
-    model: "gx",
-    name: "GX",
-    file: "film-space",
-    title: "Six, five or four seats",
-    body: "The third row folds at a button press.",
-  },
-  {
-    model: "g9",
-    name: "G9",
-    file: "film-roof",
-    title: "A roof that dims",
-    body: "The glass darkens to soften the sun.",
-  },
-  {
-    model: "p7-plus",
-    name: "P7+",
-    file: "film-seats",
-    title: "Massage, air and heat",
-    body: "Seats that ease, cool or warm you.",
-  },
-  {
-    model: "g6",
-    name: "G6",
-    file: "film-recline",
-    title: "Lean back in the rear",
-    body: "The backrest reclines 11 degrees more.",
-  },
-] as const;
+import type { HomeContent } from "@/lib/types";
 
 /** A player with its list of films. When one ends, the next one starts. */
-export function FilmShowcase() {
+export function FilmShowcase({ title, body, items: films }: HomeContent["films"]) {
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -87,6 +50,9 @@ export function FilmShowcase() {
     else video.pause();
   }, [run, near, active]);
 
+  if (!film) return null;
+  const model = getModel(film.model);
+
   const show = (index: number) => {
     setPlaying(false);
     setActive(index);
@@ -95,14 +61,14 @@ export function FilmShowcase() {
   return (
     <section
       aria-labelledby="films-title"
-      className="section-gap overflow-hidden bg-[#0e0e0c] text-white"
+      className="section-gap overflow-hidden bg-mist text-white"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
         <SlideIn from="left">
           <h2 id="films-title" className="font-display text-3xl sm:text-[42px] sm:leading-tight">
-            XPENG in motion
+            {title}
           </h2>
-          <p className="mt-2 text-[15px] text-white/65">Short films from across the range. Pick one to play.</p>
+          <p className="mt-2 text-[15px] text-white/65">{body}</p>
         </SlideIn>
 
         <div className="mt-6 grid gap-4 sm:mt-7 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6">
@@ -111,9 +77,8 @@ export function FilmShowcase() {
               <Image
                 key={`${film.model}-${film.file}`}
                 src={`/models/${film.model}/${film.file}.webp`}
-                alt={`XPENG ${film.name}: ${film.title}`}
+                alt={`${model.fullName}: ${film.title}`}
                 fill
-                quality={85}
                 sizes="(min-width: 1024px) 65vw, 100vw"
                 className="object-cover"
               />
@@ -173,7 +138,7 @@ export function FilmShowcase() {
                         />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[11px] font-semibold tracking-[0.08em] text-[#a9cc63]">{item.name}</span>
+                        <span className="block text-[11px] font-semibold tracking-[0.08em] text-accent-soft">{getModel(item.model).name}</span>
                         <span className={`mt-0.5 block text-[15px] font-semibold leading-snug ${selected ? "text-white" : "text-white/75 group-hover:text-white"}`}>
                           {item.title}
                         </span>
@@ -184,7 +149,7 @@ export function FilmShowcase() {
                           key={active}
                           ref={barRef}
                           aria-hidden
-                          className="absolute inset-x-0 -bottom-px h-[2px] origin-left bg-[#9cc83c] transition-transform duration-300 ease-linear"
+                          className="absolute inset-x-0 -bottom-px h-[2px] origin-left bg-accent-bright transition-transform duration-300 ease-linear"
                           style={{ transform: "scaleX(0)" }}
                         />
                       ) : null}
@@ -194,10 +159,10 @@ export function FilmShowcase() {
               })}
             </ul>
             <Link
-              href={`/models/${film.model}`}
-              className="mt-4 inline-flex h-10 shrink-0 items-center justify-center rounded-[3px] border border-white px-6 text-xs font-semibold transition-colors hover:bg-white hover:text-[#0e0e0c]"
+              href={model.href}
+              className="mt-4 inline-flex h-10 shrink-0 items-center justify-center rounded-[3px] border border-white px-6 text-xs font-semibold transition-colors hover:bg-white hover:text-mist"
             >
-              Explore the {film.name}
+              Explore the {model.name}
             </Link>
           </SlideIn>
         </div>

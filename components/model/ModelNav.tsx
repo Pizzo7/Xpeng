@@ -20,7 +20,7 @@ export function ModelNav({
   testDriveHref,
 }: {
   name: string;
-  /** Shown beside the logo, e.g. "GX" */
+  /** Shown beside the logo, e.g. "S1" */
   shortName: string;
   items: Item[];
   testDriveHref: string;
@@ -72,7 +72,7 @@ export function ModelNav({
       <div className="mx-auto flex h-[63px] items-center gap-4 px-4 sm:gap-6 sm:px-8 lg:px-10">
         <Link
           href="/"
-          aria-label={`${site.companyName} home`}
+          aria-label={`${site.siteName} home`}
           className="hidden shrink-0 lg:block"
         >
           <BrandLogo tone="dark" className="relative h-7 w-[132px]" />
@@ -96,15 +96,15 @@ export function ModelNav({
               className={[
                 "relative flex h-full shrink-0 items-center text-[13px] transition-colors sm:text-sm",
                 active === item.id
-                  ? "text-[#0e0e0c]"
-                  : "text-[#0e0e0c]/60 hover:text-[#0e0e0c]",
+                  ? "text-mist"
+                  : "text-mist/60 hover:text-mist",
               ].join(" ")}
             >
               {item.label}
               <span
                 aria-hidden
                 className={[
-                  "absolute inset-x-0 bottom-0 h-[2px] bg-[#9cc83c] transition-transform duration-300",
+                  "absolute inset-x-0 bottom-0 h-[2px] bg-accent-bright transition-transform duration-300",
                   active === item.id ? "scale-x-100" : "scale-x-0",
                 ].join(" ")}
               />
@@ -113,7 +113,7 @@ export function ModelNav({
         </div>
         <Link
           href={testDriveHref}
-          className="hidden h-[34px] shrink-0 items-center rounded-[3px] bg-[#0e0e0c] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#6d9427] sm:inline-flex"
+          className="hidden h-[34px] shrink-0 items-center rounded-[3px] bg-mist px-5 text-xs font-semibold text-white transition-colors hover:bg-accent sm:inline-flex"
         >
           Book a Test Drive
         </Link>

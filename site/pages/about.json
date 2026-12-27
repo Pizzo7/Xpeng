@@ -1,0 +1,71 @@
+{
+  "meta": { "title": "About", "description": "{siteName}. {distributor}" },
+  "hero": {
+    "title": "Electric driving, backed by an established Ghanaian dealer",
+    "body": "{distributor}.",
+    "media": { "image": "/models/gx/range" },
+    "actions": [
+      { "href": "/models", "label": "Explore models" },
+      { "href": "/showrooms", "label": "Visit a showroom" }
+    ]
+  },
+  "story": [
+    {
+      "title": "A local team you can rely on",
+      "image": "/models/g9/arrival",
+      "paragraphs": [
+        "XPENG Ghana draws on the experience of Hyundai Motors and Investment Ghana Ltd, an authorised Hyundai dealer. That business sells SUVs, sedans, hatchbacks and minibuses, and looks after them with spare parts and servicing, including repairs, brakes, fluids, batteries and oil changes."
+      ]
+    },
+    {
+      "title": "Close to home, across {country}",
+      "image": "/models/gx/adventure",
+      "paragraphs": [
+        "Its branches in Accra, Tema, Kumasi, Takoradi and Tamale give customers support close to home, and it has set up an assembly plant in Tema as a step towards local manufacturing and jobs. It has also been recognised in Ghana's motor industry awards, including Automobile Brand of the Year in 2022, and it supports education, the environment and community development.",
+        "We bring that same focus on quality, reliability and community to every {brand} we deliver, led by the XPENG GX."
+      ]
+    }
+  ],
+  "company": {
+    "title": "Part of a global company",
+    "body": "XPENG designs its own cars, chips and software, and wants to be a technology company people trust.",
+    "stats": [
+      { "value": "79", "label": "Countries and regions" },
+      { "value": "1,200+", "label": "Stores" },
+      { "value": "8", "label": "Research centres" },
+      { "value": "6", "label": "Factories" }
+    ],
+    "milestones": [
+      { "year": "2014", "text": "XPENG is founded on the belief that technology can change how we move." },
+      { "year": "2018", "text": "The first production car, the G3, reaches customers." },
+      { "year": "2020", "text": "XPENG lists in New York and sends its first cars to Europe." },
+      { "year": "2023", "text": "A long-term partnership with Volkswagen Group begins." },
+      { "year": "2025", "text": "The one-millionth XPENG leaves the production line." },
+      { "year": "2026", "text": "Global sales pass 1.2 million cars." }
+    ]
+  },
+  "lineup": {
+    "title": "Find the right {brand}",
+    "body": "SUVs, a sedan and a seven-seat family car. Our team confirms equipment and availability for {country}."
+  },
+  "support": {
+    "title": "How we look after you",
+    "body": "{brand} vehicles are prepared for mixed city traffic, coastal humidity, and longer intercity routes across {country}. Home wallboxes and partner public chargers are available in Accra, with growing coverage in Kumasi and coastal cities.",
+    "cards": [
+      { "title": "Test drives", "body": "Drive {aBrand} on {country}'s roads before you decide.", "image": "/models/g9/drive", "action": { "href": "/test-drive", "label": "Book" } },
+      { "title": "Showrooms", "body": "See the cars and ask your questions in person.", "image": "/models/g9/design-5", "action": { "href": "/showrooms", "label": "Find one" } },
+      { "title": "Charging", "body": "Help to choose the right setup for your home.", "image": "/models/gx/kunpeng-1", "action": { "href": "/charging-points", "label": "Learn more" } },
+      { "title": "Ownership", "body": "Warranty, service and advice after delivery.", "image": "/models/g7/family", "action": { "href": "/ownership", "label": "Learn more" } }
+    ]
+  },
+  "cta": {
+    "title": "Come and meet us",
+    "body": "Visit the team in {citiesOr}.",
+    "image": "/models/gx/rear",
+    "actions": [
+      { "href": "/test-drive", "label": "Book a Test Drive" },
+      { "href": "/contact", "label": "Contact us" }
+    ]
+  },
+  "notes": ["Company figures: xpeng.com, December 2026."]
+}

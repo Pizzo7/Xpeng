@@ -1,9 +1,9 @@
 "use client";
 
 import { moveTabIndex } from "@/lib/keyboard";
-import type { Swatch } from "@/lib/pages";
+import type { Swatch } from "@/lib/types";
 
-/** Colour dots. The chosen one opens into a pill with its name, as on xpeng.com. */
+/** Colour dots. The chosen one opens into a pill with its name. */
 export function Swatches({
   label,
   options,
@@ -40,8 +40,8 @@ export function Swatches({
                 [next]?.focus();
             }}
             className={[
-              "flex h-9 min-w-9 items-center justify-center rounded-full transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e0e0c]",
-              selected ? "bg-[#f0efec] pl-2 pr-3.5" : "hover:bg-[#f0efec]",
+              "flex h-9 min-w-9 items-center justify-center rounded-full transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",
+              selected ? "bg-panel pl-2 pr-3.5" : "hover:bg-panel",
             ].join(" ")}
           >
             <span
@@ -50,7 +50,7 @@ export function Swatches({
               style={{ background: `linear-gradient(to bottom, ${first} 50%, ${second} 50%)` }}
             />
             {selected ? (
-              <span className="ml-2 whitespace-nowrap text-[13px] font-medium text-[#0e0e0c]">
+              <span className="ml-2 whitespace-nowrap text-[13px] font-medium text-mist">
                 {option.name}
               </span>
             ) : null}

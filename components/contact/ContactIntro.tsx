@@ -1,24 +1,19 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import type { TextBlock } from "@/lib/types";
 
-/** Page title. Switches to "Request a quote" when opened with ?intent=quote. */
-export function ContactIntro() {
+/** Page title. Switches to the quote text when opened with ?intent=quote. */
+export function ContactIntro({ intro, quoteIntro }: { intro: TextBlock; quoteIntro: TextBlock }) {
   const wantsQuote = useSearchParams().get("intent") === "quote";
-  return <ContactTitle quote={wantsQuote} />;
+  return <ContactTitle {...(wantsQuote ? quoteIntro : intro)} />;
 }
 
-export function ContactTitle({ quote = false }: { quote?: boolean }) {
+export function ContactTitle({ title, body }: TextBlock) {
   return (
     <>
-      <h1 className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02]">
-        {quote ? "Request a quote" : "Contact us"}
-      </h1>
-      <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/85 sm:text-lg">
-        {quote
-          ? "Tell us which XPENG you like and we will reply with a written offer."
-          : "Questions about a model, a visit or your car? Our team in Ghana is ready to help."}
-      </p>
+      <h1 className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02]">{title}</h1>
+      <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/85 sm:text-lg">{body}</p>
     </>
   );
 }

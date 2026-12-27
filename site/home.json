@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Electric cars in {country}",
+    "description": "Quiet power. Long range. Explore {brand} electric cars and book a test drive in {country}."
+  },
+  "sections": ["hero", "finder", "films", "why", "interiors", "experience", "values", "news", "app"],
+  "hero": {
+    "slides": [
+      { "model": "gx", "tagline": "The new tech flagship, now coming to {country}.", "image": "/models/gx/front", "video": "/models/gx/hero-film.mp4" },
+      { "model": "g9", "tagline": "Premium as always. 10 to 80% charge in 12 minutes.", "image": "/models/g9/design-5", "video": "/models/g9/hero-film.mp4" },
+      { "model": "g7", "tagline": "AI-powered electric SUV with 800V fast charging.", "image": "/models/g7/side" },
+      { "model": "g6", "tagline": "The ultimate coupe SUV.", "image": "/models/g6/hero" },
+      { "model": "x9", "tagline": "The ultra intelligent seven seater.", "image": "/models/x9/hero" },
+      { "model": "p7-plus", "tagline": "Luxury fastback sedan.", "image": "/models/p7-plus/charging", "video": "/models/p7-plus/hero-film.mp4" }
+    ]
+  },
+  "finder": {
+    "title": "Find Your Ideal {brand}",
+    "body": "Pick your shape."
+  },
+  "films": {
+    "title": "{brand} in motion",
+    "body": "Short films from across the range. Pick one to play.",
+    "items": [
+      { "model": "gx", "file": "film-lights", "title": "Lights that read the road", "body": "Projection headlamps for night driving." },
+      { "model": "gx", "file": "film-space", "title": "Six, five or four seats", "body": "The third row folds at a button press." },
+      { "model": "g9", "file": "film-roof", "title": "A roof that dims", "body": "The glass darkens to soften the sun." },
+      { "model": "p7-plus", "file": "film-seats", "title": "Massage, air and heat", "body": "Seats that ease, cool or warm you." },
+      { "model": "g6", "file": "film-recline", "title": "Lean back in the rear", "body": "The backrest reclines 11 degrees more." }
+    ]
+  },
+  "why": {
+    "title": "Why Choose {brand}",
+    "body": "Drive smarter. Ride safer. NGP, Xmart OS and OTA keep evolving – backed by Euro NCAP five-star safety.",
+    "action": { "href": "/about", "label": "Discover {brand}" },
+    "cards": [
+      { "title": "NGP", "body": "Intelligent driving assistance – easy to drive, easy to park. (Subject to pending regulatory approval)", "image": "/models/gx/drive" },
+      { "title": "Xmart OS", "body": "From driving cockpit to intelligent space.", "image": "/home/xmart-os" },
+      { "title": "OTA", "body": "New experience brought to you with each upgrade.", "image": "/home/ota" },
+      { "title": "Safety", "body": "Euro NCAP five-star safety – tested rigorously, trusted always.", "image": "/models/g7/battery" }
+    ]
+  },
+  "interiors": {
+    "title": "Step Inside",
+    "body": "Explore the interior of every {brand}.",
+    "items": [
+      {
+        "model": "gx",
+        "line": "A first-class cabin with six seats and a starry skyline theme.",
+        "shots": [
+          { "image": "cabin", "label": "Panoramic front cabin" },
+          { "image": "starry", "label": "Starry skyline lighting" },
+          { "image": "rear-cabin", "label": "Second-row comfort" }
+        ]
+      },
+      {
+        "model": "g9",
+        "line": "Nappa leather, dual displays and full-recline rear seats.",
+        "shots": [
+          { "image": "dash", "label": "Dual-display cockpit" },
+          { "image": "cabin-white", "label": "Light grey rear cabin" },
+          { "image": "rear-lounge", "label": "Rear lounge" }
+        ]
+      },
+      {
+        "model": "g7",
+        "line": "A bright, quiet cabin with generous space for five.",
+        "shots": [
+          { "image": "dash", "label": "Clean, open cockpit" },
+          { "image": "sunroof", "label": "Panoramic roof" },
+          { "image": "rear-console", "label": "Rear phone charging" }
+        ]
+      },
+      {
+        "model": "g6",
+        "line": "A light, airy lounge with a floating centre console.",
+        "shots": [
+          { "image": "cabin-front", "label": "Front cabin" },
+          { "image": "cabin-2", "label": "Panoramic glass roof" },
+          { "image": "cabin-top", "label": "Room for five" }
+        ]
+      },
+      {
+        "model": "x9",
+        "line": "Seven seats, a flat floor and space to stretch out.",
+        "shots": [
+          { "image": "lounge", "label": "Family lounge" },
+          { "image": "recline", "label": "Reclining rear seats" },
+          { "image": "rear-seats", "label": "Easy second-row access" }
+        ]
+      },
+      {
+        "model": "p7-plus",
+        "line": "Soft materials and calm light in a spacious fastback.",
+        "shots": [
+          { "image": "screen", "label": "Driver's cockpit" },
+          { "image": "recline", "label": "Comfort front seats" },
+          { "image": "cabin-3", "label": "Relaxed front cabin" }
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "title": "{brand} in {country}",
+    "body": "Electric, smart and ready for {country}'s roads.",
+    "image": "/models/gx/starry",
+    "cards": [
+      { "title": "Book a Test Drive", "body": "Feel the {brand} range for yourself at a showroom near you.", "image": "/models/g9/arrival", "action": { "href": "/test-drive", "label": "Book now" } },
+      { "title": "Find a Showroom", "body": "Visit us in {citiesOr}.", "image": "/models/gx/adventure", "action": { "href": "/showrooms", "label": "See locations" } },
+      { "title": "Ownership and Charging", "body": "Warranty, charging and service, explained simply.", "image": "/models/p7-plus/charging", "action": { "href": "/ownership", "label": "Learn more" } }
+    ]
+  },
+  "values": {
+    "title": "Intelligently Moving Your World",
+    "body": "Mobility is changing. It is no longer just about movement. It’s about human experience.",
+    "lead": { "image": "/home/sustainability", "text": "SUSTAINABILITY - Our commitment to a cleaner future" },
+    "tiles": [
+      { "image": "/models/p7-plus/sensors", "text": "INTELLIGENCE - Technology that keeps learning" },
+      { "image": "/models/gx/frame", "text": "QUALITY - Held to a higher standard" },
+      { "image": "/models/g7/lake", "text": "EXPERIENCE - More than just A to B" },
+      { "image": "/models/gx/suspension", "text": "EXPLORATION - Off the beaten track" }
+    ]
+  },
+  "news": {
+    "title": "{brand} News",
+    "body": "We have been relentlessly exploring and present the latest development",
+    "stories": [
+      { "title": "XPENG Opens Its YOYO Robotaxi Service to the Public in Guangzhou", "image": "/home/news-robotaxi", "href": "{links.news}/yoyo-robotaxi-service" },
+      { "title": "XPENG Establishes Hong Kong R&D Centre for Physical AI Research, Poised to Be Its Largest International R&D Centre and to Accelerate Global Strategy", "image": "/home/news-hongkong", "href": "{links.news}/01a263c18de3a234e0868a02aabd0a05" },
+      { "title": "XPENG Accelerates Global Physical AI Expansion at the 2026 Guangzhou International Automobile Exhibition", "image": "/home/news-guangzhou", "href": "{links.news}/01a22aa946a7a1e838d68a02a211027f" }
+    ]
+  }
+}

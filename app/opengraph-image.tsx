@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
+import { site } from "@/lib/data";
+import { shareImage } from "@/lib/seo";
+import { theme } from "@/lib/theme";
 
-export const alt = "XPENG Ghana, electric cars in Ghana";
+export const alt = shareImage.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,8 +17,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "#ffffff",
-          color: "#0e0e0e",
+          background: theme.background,
+          color: theme.text,
           padding: "72px",
         }}
       >
@@ -23,10 +26,10 @@ export default function OpenGraphImage() {
           style={{
             fontSize: 22,
             letterSpacing: "0.16em",
-            color: "#8f7132",
+            color: theme.accent,
           }}
         >
-          XPENG GHANA
+          {site.siteName.toUpperCase()}
         </div>
         <div
           style={{
@@ -37,10 +40,10 @@ export default function OpenGraphImage() {
             maxWidth: 860,
           }}
         >
-          Electric cars in Ghana
+          {site.share.title}
         </div>
-        <div style={{ fontSize: 28, marginTop: 18, color: "#3d3d3d" }}>
-          Quiet power. Long range.
+        <div style={{ fontSize: 28, marginTop: 18, color: theme.textDim }}>
+          {site.share.body}
         </div>
       </div>
     ),

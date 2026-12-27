@@ -41,3 +41,6 @@ next-env.d.ts
 
 # raw downloads, not used by the site
 /media-source/
+
+# picture sizes, made by npm run build
+/public/_img/

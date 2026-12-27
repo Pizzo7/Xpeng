@@ -1,74 +1,30 @@
-import siteJson from "@/data/site.json";
-import modelsJson from "@/data/models.json";
-import discoverJson from "@/data/discover.json";
-import g7Detail from "@/data/models/g7.json";
-import gxDetail from "@/data/models/gx.json";
-import x9Detail from "@/data/models/x9.json";
-import p7PlusDetail from "@/data/models/p7-plus.json";
-import g9Detail from "@/data/models/g9.json";
-import g6Detail from "@/data/models/g6.json";
-import { catalogSpecRows, modelCatalog } from "@/data/models";
-import type {
-  DiscoverData,
-  ModelDetail,
-  ModelsData,
-  SiteData,
-} from "@/lib/types";
+import configJson from "@/site/config.json";
+import lineupJson from "@/site/models/lineup.json";
+import { fill } from "@/lib/fill";
+import type { ModelItem, ModelsData, SiteData } from "@/lib/types";
 
-export const site: SiteData = siteJson as SiteData;
-export const discover: DiscoverData = discoverJson as DiscoverData;
+/*
+ * Settings and the model list. Menus and forms run in the browser and use this
+ * file, so keep it small: page text belongs in lib/content.ts.
+ */
 
-const modelsSource = modelsJson as ModelsData;
+export const site = fill(configJson) as unknown as SiteData;
+
+const lineup = fill(lineupJson) as unknown as ModelsData;
 export const models: ModelsData = {
-  ...modelsSource,
-  models: modelsSource.models.map((model) => ({
-    ...model,
-    highlights: catalogSpecRows(modelCatalog[model.id]),
-  })),
+  ...lineup,
+  models: lineup.models.map((model) => ({ ...model, href: `/models/${model.id}` })),
 };
 
-const modelDetails: Record<string, ModelDetail> = {
-  g7: g7Detail as ModelDetail,
-  gx: gxDetail as ModelDetail,
-  x9: x9Detail as ModelDetail,
-  "p7-plus": p7PlusDetail as ModelDetail,
-  g9: g9Detail as ModelDetail,
-  g6: g6Detail as ModelDetail,
-};
-
-export function getModelSlugs(): string[] {
-  return Object.keys(modelDetails);
+/** A model by id. Stops the build when content names a model that isn't in the lineup. */
+export function getModel(id: string): ModelItem {
+  const model = models.models.find((item) => item.id === id);
+  if (!model) throw new Error(`Unknown model "${id}" in site content. Check site/models/lineup.json.`);
+  return model;
 }
 
-export function getModelDetail(slug: string): ModelDetail | null {
-  const detail = modelDetails[slug];
-  if (!detail) return null;
-  const specRows = catalogSpecRows(modelCatalog[detail.id]);
-  const range = specRows.find((row) => row.label === "Range")?.value ?? "";
-  const charging =
-    specRows.find((row) => row.label === "Charging")?.value ?? "";
-  return {
-    ...detail,
-    specRows,
-    specs: {
-      ...detail.specs,
-      range,
-      charging,
-    },
-  };
-}
-
-export function getFeaturedModel(): ModelDetail {
-  const featured = models.models.find((m) => m.featured);
-  const slug = featured?.id ?? "gx";
-  const detail = modelDetails[slug] ?? modelDetails.gx;
-  if (!detail) {
-    throw new Error("Missing featured model detail data");
-  }
-  return detail;
-}
-
-/** Brand-level ownership copy (from featured / primary model until site-level copy exists) */
-export function getOwnershipContent() {
-  return getFeaturedModel().ownership;
+/** WhatsApp chat with the site's number, with an optional first message. */
+export function whatsappLink(message?: string): string {
+  const url = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
+  return message ? `${url}?text=${encodeURIComponent(message)}` : url;
 }

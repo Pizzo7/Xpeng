@@ -1,69 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FadeIn, ParallaxImage } from "@/components/model/Motion";
+import { SlideIn } from "@/components/motion/SlideIn";
+import { ParallaxImage } from "@/components/motion/ParallaxImage";
+import { isEnabled } from "@/lib/features";
+import { imageUrl } from "@/lib/media";
+import { sideFor } from "@/lib/slide";
+import type { HomeContent } from "@/lib/types";
 
-const cards = [
-  {
-    title: "Book a Test Drive",
-    body: "Feel the XPENG range for yourself at a showroom near you.",
-    image: "/models/g9/arrival.webp",
-    href: "/test-drive",
-    cta: "Book now",
-  },
-  {
-    title: "Find a Showroom",
-    body: "Visit us in Accra, Takoradi or Kumasi.",
-    image: "/models/gx/adventure.webp",
-    href: "/showrooms",
-    cta: "See locations",
-  },
-  {
-    title: "Ownership and Charging",
-    body: "Warranty, charging and service, explained simply.",
-    image: "/models/p7-plus/charging.webp",
-    href: "/ownership",
-    cta: "Learn more",
-  },
-];
-
-/** Big image band with a heading, then three image cards, like the "Physical AI" band on xpeng.com. */
-export function ExperienceBand() {
+/** Big image band with a heading, then three image cards. */
+export function ExperienceBand({ title, body, image, cards: all }: HomeContent["experience"]) {
+  const cards = all.filter((card) => isEnabled(card.action.href));
   return (
-    <section className="bg-gradient-to-b from-[#e9e9e7] to-white">
-      <div className="relative flex h-[60svh] min-h-[380px] items-center justify-center overflow-hidden bg-[#0e0e0c]">
-        <ParallaxImage src="/models/gx/starry.webp" />
+    <section className="bg-gradient-to-b from-panel-cool to-white">
+      <div className="relative flex h-[60svh] min-h-[380px] items-center justify-center overflow-hidden bg-mist">
+        <ParallaxImage src={imageUrl(image)} />
         <div aria-hidden className="absolute inset-0 bg-black/25" />
-        <FadeIn className="relative z-10 text-center">
+        <SlideIn className="relative z-10 text-center">
           <h2 className="font-display text-[clamp(2.5rem,8vw,6rem)] font-semibold text-white">
-            XPENG in Ghana
+            {title}
           </h2>
           <p className="mt-2 text-sm text-white/90 sm:text-base">
-            Electric, smart and ready for Ghana&apos;s roads.
+            {body}
           </p>
-        </FadeIn>
+        </SlideIn>
       </div>
 
-      <div className="mx-auto grid max-w-[1400px] section-gap gap-6 px-5 sm:px-8 md:grid-cols-3 lg:px-10">
+      <div className={`mx-auto grid max-w-[1400px] section-gap gap-6 px-5 sm:px-8 lg:px-10 ${cards.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
         {cards.map((card, i) => (
-          <FadeIn key={card.title} x={i - 1}>
-            <Link href={card.href} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#f0efec]">
+          <SlideIn from={sideFor(i, 3)} key={card.title}>
+            <Link href={card.action.href} className="group block">
+              <div className="relative aspect-[4/3] overflow-hidden bg-panel">
                 <Image
-                  src={card.image}
+                  src={imageUrl(card.image)}
                   alt=""
                   fill
-                  quality={85}
                   sizes="(min-width: 768px) 60vw, 130vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <h3 className="mt-4 text-lg font-semibold text-mist">{card.title}</h3>
               <p className="mt-1 text-sm text-mist/70">{card.body}</p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d9427]">
-                {card.cta} &rarr;
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+                {card.action.label} &rarr;
               </p>
             </Link>
-          </FadeIn>
+          </SlideIn>
         ))}
       </div>
     </section>

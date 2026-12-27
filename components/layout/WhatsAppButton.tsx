@@ -1,18 +1,12 @@
-"use client";
+import { site, whatsappLink } from "@/lib/data";
 
-import { site } from "@/lib/data";
-
-/** Floating WhatsApp CTA — number from site.json */
+/** Floating WhatsApp button. The number comes from site/config.json. */
 export function WhatsAppButton() {
-  const number = site.whatsapp.replace(/[^\d]/g, "");
-  const href =
-    number.length > 0
-      ? `https://wa.me/${number}`
-      : `https://wa.me/?text=${encodeURIComponent("Hello XPENG Ghana. I am interested in the XPENG lineup.")}`;
+  if (!site.whatsapp) return null;
 
   return (
     <a
-      href={href}
+      href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"

@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
-import { Reveal, FieldShake, PopIn } from "@/components/motion";
-import { models, site } from "@/lib/data";
+import { LoadIn } from "@/components/motion/LoadIn";
+import { FieldShake } from "@/components/motion/FieldShake";
+import { models, site, whatsappLink } from "@/lib/data";
 
 const showroomCities = new Set(site.showrooms.map((room) => room.city));
 
@@ -40,11 +41,6 @@ const schema = z
   });
 
 type FormValues = z.infer<typeof schema>;
-
-const whatsappNumber = site.whatsapp.replace(/[^\d]/g, "");
-const whatsappHref = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}`
-  : "https://wa.me/233558123400";
 
 export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) {
   const knownModel = models.models.some((model) => model.id === initialModel)
@@ -118,7 +114,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
 
   if (status === "success") {
     return (
-      <PopIn>
+      <div className="pop">
         <div
           className="rounded-sm border border-mist/30 bg-ink-soft p-8 shadow-card"
           role="status"
@@ -130,7 +126,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
           </p>
           {offerWhatsApp ? (
             <a
-              href={whatsappHref}
+              href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-block text-sm font-medium text-mist underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
@@ -147,12 +143,12 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
             Submit another request
           </Button>
         </div>
-      </PopIn>
+      </div>
     );
   }
 
   return (
-    <Reveal>
+    <LoadIn>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-4 rounded-md bg-ink-soft p-5 shadow-card sm:p-8"
@@ -282,7 +278,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
 
         <Button
           type="submit"
-          variant="gold"
+          variant="solid"
           size="lg"
           className="w-full sm:w-auto"
           disabled={status === "loading"}
@@ -290,6 +286,6 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
           {status === "loading" ? "Sending…" : "Book a Test Drive"}
         </Button>
       </form>
-    </Reveal>
+    </LoadIn>
   );
 }

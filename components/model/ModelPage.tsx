@@ -5,26 +5,29 @@ import { Blocks, Stats, wrap } from "@/components/info/Blocks";
 import { ColorStudio } from "@/components/model/ColorStudio";
 import { MediaFrame } from "@/components/model/MediaFrame";
 import { ModelNav } from "@/components/model/ModelNav";
-import { LoadIn } from "@/components/model/Motion";
+import { LoadIn } from "@/components/motion/LoadIn";
 import { SlideIn } from "@/components/motion/SlideIn";
-import { models, site } from "@/lib/data";
+import { models, site, whatsappLink } from "@/lib/data";
+import { isEnabled } from "@/lib/features";
+import { fill } from "@/lib/fill";
 import { telHref } from "@/lib/format";
+import { bandSizes } from "@/lib/media";
 import { sideFor } from "@/lib/slide";
-import type { ModelPageData } from "@/lib/pages";
+import type { ModelPageData } from "@/lib/types";
 
 const solid =
-  "inline-flex h-11 items-center justify-center rounded-[3px] border border-white bg-white px-7 text-[13px] font-semibold text-[#0e0e0c] transition-colors hover:bg-transparent hover:text-white";
+  "inline-flex h-11 items-center justify-center rounded-[3px] border border-white bg-white px-7 text-[13px] font-semibold text-mist transition-colors hover:bg-transparent hover:text-white";
 const outline =
-  "inline-flex h-11 items-center justify-center rounded-[3px] border border-white px-7 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-[#0e0e0c]";
+  "inline-flex h-11 items-center justify-center rounded-[3px] border border-white px-7 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-mist";
 
 export function ModelPage({ page }: { page: ModelPageData }) {
   const others = models.models.filter((model) => model.id !== page.id);
   const testDriveHref = `/test-drive?model=${page.id}`;
-  const whatsapp = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello, I would like to know more about the ${page.fullName}.`)}`;
+  const whatsapp = whatsappLink(`Hello, I would like to know more about the ${page.fullName}.`);
 
   return (
     <div className="bg-white">
-      <section className="relative flex h-[100svh] min-h-[600px] flex-col justify-between overflow-hidden bg-[#0e0e0c] text-white">
+      <section className="relative flex h-[100svh] min-h-[600px] flex-col justify-between overflow-hidden bg-mist text-white">
         <MediaFrame
           id={page.id}
           media={page.hero}
@@ -69,7 +72,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
                 <h2 className="text-balance font-display text-3xl text-mist sm:text-5xl sm:leading-[1.08]">{chapter.title}</h2>
               </SlideIn>
               <SlideIn from="right">
-                <p className="text-[15px] leading-relaxed text-[#0e0e0c]/65 sm:text-base">{chapter.body}</p>
+                <p className="text-[15px] leading-relaxed text-mist/65 sm:text-base">{chapter.body}</p>
               </SlideIn>
             </div>
           </div>
@@ -81,7 +84,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
         <div className={wrap}>
           <SlideIn from="left">
             <h2 className="font-display text-3xl text-mist sm:text-5xl">Specifications</h2>
-            <p className="mt-3 text-[15px] text-[#0e0e0c]/65">Planned for Ghana: {page.trim}</p>
+            <p className="mt-3 text-[15px] text-mist/65">Planned for {site.country}: {page.trim}</p>
           </SlideIn>
           <div className="mt-6">
             {page.specs.map((group, index) => (
@@ -91,7 +94,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
                   <dl>
                     {group.rows.map((row) => (
                       <div key={row.label} className="flex justify-between gap-6 border-b border-black/[0.07] py-2.5 text-sm last:border-0">
-                        <dt className="text-[#0e0e0c]/65">{row.label}</dt>
+                        <dt className="text-mist/65">{row.label}</dt>
                         <dd className="text-right font-medium text-mist">{row.value}</dd>
                       </div>
                     ))}
@@ -100,17 +103,14 @@ export function ModelPage({ page }: { page: ModelPageData }) {
               </SlideIn>
             ))}
           </div>
-          {page.warranty ? (
+          {page.warranty && site.warranty.items.length > 0 ? (
             <div className="mt-4 grid gap-px overflow-hidden rounded-[2px] bg-white/15 text-white sm:grid-cols-2">
-              {[
-                ["5 years", "Vehicle warranty"],
-                ["8 years", "Battery and motors warranty"],
-              ].map(([value, label], index) => (
-                <div key={label} className="bg-[#0e0e0c] px-6 py-7 text-center">
+              {site.warranty.items.map(({ value, label }, index) => (
+                <div key={label} className="bg-mist px-6 py-7 text-center">
                   <SlideIn from={index === 0 ? "left" : "right"}>
                     <p className="font-display text-4xl font-semibold">{value}</p>
-                    <p className="mt-1.5 text-sm text-white/75">{label}</p>
-                    <p className="mt-1 text-xs text-white/50">Terms and conditions apply</p>
+                    <p className="mt-1.5 text-sm text-white/75">{label} warranty</p>
+                    <p className="mt-1 text-xs text-white/50">{site.warranty.note}</p>
                   </SlideIn>
                 </div>
               ))}
@@ -119,18 +119,18 @@ export function ModelPage({ page }: { page: ModelPageData }) {
         </div>
       </section>
 
-      <section className="relative flex min-h-[440px] items-center overflow-hidden bg-[#0e0e0c] text-white md:min-h-[60vh]">
-        <MediaFrame id={page.id} media={page.cta} sizes="(min-width: 768px) 110vw, 220vw" />
+      <section className="relative flex min-h-[440px] items-center overflow-hidden bg-mist text-white md:min-h-[60vh]">
+        <MediaFrame id={page.id} media={page.cta} sizes={bandSizes} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
         <div className={`${wrap} relative z-10 w-full py-16`}>
           <SlideIn from="left" className="max-w-lg">
             <h2 className="text-balance font-display text-3xl sm:text-5xl sm:leading-[1.08]">See the {page.name} in person</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/85">
-              Sit inside, ask your questions and take it for a drive in Accra, Takoradi or Kumasi.
+              {fill("Sit inside, ask your questions and take it for a drive in {citiesOr}.")}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href={testDriveHref} className={solid}>Book a Test Drive</Link>
-              <Link href="/showrooms" className={outline}>Find a Showroom</Link>
+              {isEnabled("/showrooms") ? <Link href="/showrooms" className={outline}>Find a Showroom</Link> : null}
             </div>
             <p className="mt-6 text-sm text-white/85">
               Call{" "}
@@ -160,7 +160,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
                     className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="mt-3 block text-base font-semibold text-mist">{model.name}</span>
-                  <span className="mt-0.5 block text-[13px] text-[#0e0e0c]/65">{model.tagline}</span>
+                  <span className="mt-0.5 block text-[13px] text-mist/65">{model.tagline}</span>
                 </Link>
               </SlideIn>
             ))}
@@ -171,7 +171,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
       <AppSection />
 
       <div className="bg-white py-8">
-        <details className={`${wrap} group text-xs leading-relaxed text-[#0e0e0c]/65`}>
+        <details className={`${wrap} group text-xs leading-relaxed text-mist/65`}>
           <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-mist [&::-webkit-details-marker]:hidden">
             Notes and disclaimers
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>

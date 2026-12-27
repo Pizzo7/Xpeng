@@ -15,7 +15,7 @@ export default function Error({
       <p className="mt-3 max-w-md text-mist-dim">
         An unexpected error occurred while loading this page.
       </p>
-      <Button type="button" variant="gold" className="mt-8" onClick={reset}>
+      <Button type="button" variant="solid" className="mt-8" onClick={reset}>
         Retry
       </Button>
     </div>

@@ -3,21 +3,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { externalProps, type NavLink } from "@/lib/nav";
+import { externalProps } from "@/lib/nav";
 import { models } from "@/lib/data";
+import type { Action } from "@/lib/types";
 
-/** How long the picture menu takes to slide, same as xpeng.com. */
+/** How long the picture menu takes to slide, in milliseconds. */
 const SLIDE_MS = 500;
 /** Small grace period so a slightly off mouse move doesn't close the menu. */
 const CLOSE_DELAY_MS = 120;
 
 interface NavDropdownProps {
   label: string;
-  items: NavLink[];
+  items: Action[];
   active: boolean;
   pathname: string;
   light?: boolean;
-  /** Full-width picture menu, like the global site (used for Models) */
+  /** Full-width picture menu (used for Models) */
   mega?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
@@ -108,7 +109,7 @@ export function NavDropdown({
         <span
           aria-hidden
           className={[
-            "pointer-events-none absolute -inset-x-1.5 bottom-0 h-[2px] origin-center bg-[#9cc83c] transition-transform duration-300 ease-out",
+            "pointer-events-none absolute -inset-x-1.5 bottom-0 h-[2px] origin-center bg-accent-bright transition-transform duration-300 ease-out",
             active || open
               ? "scale-x-100"
               : "scale-x-0 group-hover:scale-x-100",

@@ -1,0 +1,42 @@
+{
+  "meta": { "title": "Showrooms", "description": "Visit {siteName} showrooms in {citiesAnd}." },
+  "hero": {
+    "title": "Our showrooms",
+    "body": "Sit inside, ask your questions and take one for a drive in {citiesOr}.",
+    "media": { "image": "/models/gx/side" },
+    "actions": [
+      { "href": "/test-drive", "label": "Book a Test Drive" },
+      { "href": "{tel}", "label": "Call us" }
+    ]
+  },
+  "finder": {
+    "title": "Find one near you",
+    "body": "Please call before you travel, so the car you want to see is ready."
+  },
+  "visit": {
+    "title": "What you can do there",
+    "body": "No pressure. Take the time you need.",
+    "cards": [
+      { "title": "Sit in every row", "body": "Try the seats, open the boot and play with the screens.", "image": "/models/gx/rear-cabin" },
+      { "title": "Take it on the road", "body": "Feel the quiet and the instant response for yourself.", "image": "/models/g9/hero" },
+      { "title": "Talk about charging", "body": "Tell us how you drive and we will suggest a setup.", "image": "/models/gx/kunpeng-1" }
+    ]
+  },
+  "steps": {
+    "title": "Three easy steps",
+    "items": [
+      { "title": "Choose a time", "body": "Book online, call or send a WhatsApp message." },
+      { "title": "Bring your licence", "body": "You will need a valid driving licence for a test drive." },
+      { "title": "Drive and compare", "body": "Try the car, ask about price and leave with a clear answer." }
+    ]
+  },
+  "cta": {
+    "title": "Ready to drive one?",
+    "body": "Pick a model, a city and a time. It takes about a minute.",
+    "image": "/models/g7/mountain-road",
+    "actions": [
+      { "href": "/test-drive", "label": "Book a Test Drive" },
+      { "href": "/models", "label": "See all models" }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "meta": { "title": "Charging", "description": "How to charge {aBrand} at home and on the road in {country}." },
+  "hero": {
+    "title": "Charging made simple",
+    "body": "Charge while you sleep, and top up when you are out.",
+    "media": { "image": "/models/p7-plus/hero-film", "video": "/models/p7-plus/hero-film.mp4" },
+    "actions": [
+      { "href": "/contact?intent=charging", "label": "Ask about charging" },
+      { "href": "#points", "label": "Charging points" }
+    ]
+  },
+  "home": {
+    "title": "At home, overnight",
+    "image": "/models/g7/villa",
+    "paragraphs": ["Plug in when you arrive and wake up to a charged car. For most people this covers daily driving."],
+    "list": [
+      "Set a time, so the car charges when it suits you.",
+      "Lock the charger, so only your family can use it.",
+      "Follow the charge from the {brand} app."
+    ]
+  },
+  "road": {
+    "title": "On the road, in minutes",
+    "image": "/models/g6/charging",
+    "paragraphs": [
+      "Charge at home with a wallbox, or use partner sites in Accra and beyond. Our team can help you plan routes and recommend suitable connectors for your model.",
+      "{brand} batteries are built for very fast charging. On a strong enough DC charger, 10 to 80% takes about 12 minutes. On a slower charger it takes longer."
+    ]
+  },
+  "times": {
+    "title": "How fast is each model?",
+    "body": "From 10 to 80% on a DC charger that is powerful enough.",
+    "rows": [
+      { "model": "gx", "time": "11.4 min", "system": "800V, 5C" },
+      { "model": "g9", "time": "12 min", "system": "800V silicon carbide" },
+      { "model": "g6", "time": "12 min", "system": "Up to 451 kW" },
+      { "model": "x9", "time": "12 min", "system": "800V, 5C" },
+      { "model": "p7-plus", "time": "12 min", "system": "Up to 446 kW" }
+    ],
+    "note": "The G7 also uses an 800V, 5C system. Ask us for its charging time."
+  },
+  "points": {
+    "title": "Charging points in {country}",
+    "body": "Public and partner charging locations for {brand} owners across major cities.",
+    "items": [
+      { "id": "accra-airport-city", "name": "Airport City Accra Hub", "city": "Accra", "address": "Liberation Road, Airport City, Accra", "type": "DC fast + AC", "access": "Public / partner", "hours": "24 hours", "note": "CCS connector · Ideal for showroom visits and city top-ups." },
+      { "id": "accra-east-legon", "name": "East Legon Charge Point", "city": "Accra", "address": "American House area, East Legon, Accra", "type": "AC", "access": "Public", "hours": "Daily 07:00 to 22:00", "note": "Convenient for residential and office charging." },
+      { "id": "kumasi-central", "name": "Kumasi Central Partner Site", "city": "Kumasi", "address": "Harper Road, Adum, Kumasi", "type": "AC", "access": "Partner site", "hours": "Daily 08:00 to 20:00", "note": "Near the Kumasi showroom for easy service visits." }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "film",
+      "title": "No charger nearby? The GX carries on",
+      "body": "Its range extender makes electricity as you drive, so a long trip does not depend on a charger.",
+      "image": "/models/gx/hero-film",
+      "video": "/models/gx/hero-film.mp4"
+    }
+  ],
+  "steps": {
+    "title": "Getting a home charger",
+    "items": [
+      { "title": "Tell us how you drive", "body": "Your daily distance, your model and where you park." },
+      { "title": "Check your power supply", "body": "A qualified electrician checks what your home can handle." },
+      { "title": "Install safely", "body": "The charger is fitted, earthed and tested." },
+      { "title": "Plug in", "body": "Set your charging time and you are ready." }
+    ]
+  },
+  "cta": {
+    "title": "Not sure what you need?",
+    "body": "Tell us where you live and how far you drive. We will suggest a setup.",
+    "image": "/models/x9/home",
+    "actions": [
+      { "href": "/contact?intent=charging", "label": "Ask our team" },
+      { "href": "/ownership", "label": "Ownership guide" }
+    ]
+  },
+  "notes": [
+    "Charging times are the manufacturer's figures. For the G6 and P7+ they are for the electric version. Real times depend on the charger, the battery and the temperature.",
+    "Always confirm a charging point before you travel. Hours, connectors and access can change."
+  ]
+}

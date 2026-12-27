@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MediaFrame } from "@/components/model/MediaFrame";
-import type { FeatureItem } from "@/lib/pages";
+import type { FeatureItem } from "@/lib/types";
 
 /** Wide pictures you swipe or step through, with the next one peeking in. */
 export function FeatureSlider({ id, title, items }: { id: string; title: string; items: FeatureItem[] }) {
@@ -52,14 +52,14 @@ export function FeatureSlider({ id, title, items }: { id: string; title: string;
             aria-label={`${index + 1} of ${items.length}`}
             className={`flex w-[90vw] shrink-0 snap-center flex-col transition-opacity duration-500 sm:w-[84vw] ${index === active ? "opacity-100" : "opacity-50"}`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[#f0efec] sm:aspect-[2/1] sm:max-h-[74vh]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-panel sm:aspect-[2/1] sm:max-h-[74vh]">
               <MediaFrame id={id} media={item} alt={item.title} sizes="(min-width: 640px) 90vw, 130vw" />
             </div>
-            <div className="flex-1 bg-[#f6f6f3] px-5 py-5 sm:px-8 sm:py-6">
-              <h4 className="border-l-2 border-[#9cc83c] pl-3 text-base font-semibold text-mist sm:text-lg">
+            <div className="flex-1 bg-ink-soft px-5 py-5 sm:px-8 sm:py-6">
+              <h4 className="border-l-2 border-accent-bright pl-3 text-base font-semibold text-mist sm:text-lg">
                 {item.title}
               </h4>
-              <p className="mt-1.5 max-w-3xl pl-3.5 text-[13px] leading-relaxed text-[#0e0e0c]/65 sm:text-sm">
+              <p className="mt-1.5 max-w-3xl pl-3.5 text-[13px] leading-relaxed text-mist/65 sm:text-sm">
                 {item.body}
               </p>
             </div>
@@ -80,7 +80,7 @@ export function FeatureSlider({ id, title, items }: { id: string; title: string;
                 onClick={() => go(index)}
                 className="flex h-8 items-center px-1"
               >
-                <span className={`block h-[3px] rounded-full transition-all duration-300 ${index === active ? "w-8 bg-[#0e0e0c]" : "w-4 bg-black/15"}`} />
+                <span className={`block h-[3px] rounded-full transition-all duration-300 ${index === active ? "w-8 bg-mist" : "w-4 bg-black/15"}`} />
               </button>
             ))}
           </div>
@@ -98,7 +98,7 @@ function Arrow({ label, disabled, onClick, path }: { label: string; disabled: bo
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex h-11 w-11 items-center justify-center rounded-full border border-black/20 text-mist transition-colors hover:border-[#0e0e0c] hover:bg-[#0e0e0c] hover:text-white disabled:pointer-events-none disabled:opacity-30"
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-black/20 text-mist transition-colors hover:border-mist hover:bg-mist hover:text-white disabled:pointer-events-none disabled:opacity-30"
     >
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
         <path d={path} />
