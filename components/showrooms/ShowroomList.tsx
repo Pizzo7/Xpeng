@@ -11,11 +11,11 @@ interface ShowroomListProps {
 /** Staggered showroom cards — keeps the showrooms page as a server component */
 export function ShowroomList({ showrooms }: ShowroomListProps) {
   return (
-    <Stagger className="grid gap-6 md:grid-cols-2">
+    <Stagger className="grid gap-6 md:grid-cols-3">
       {showrooms.map((showroom, index) => (
         <StaggerItem
           key={showroom.id}
-          direction={index % 2 === 0 ? "left" : "right"}
+          direction={index % 3 === 0 ? "left" : index % 3 === 1 ? "up" : "right"}
         >
           <ShowroomCard showroom={showroom} />
         </StaggerItem>

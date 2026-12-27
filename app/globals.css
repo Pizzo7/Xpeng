@@ -7,16 +7,16 @@
 [data-theme="light"],
 [data-theme="dark"] {
   color-scheme: light;
-  --ink: #f5f5f3;
-  --ink-soft: #ffffff;
+  --ink: #ffffff;
+  --ink-soft: #f6f6f3;
   --ink-muted: #eceae6;
-  --mist: #0e0e0e;
+  --mist: #0e0e0c;
   --mist-dim: #3d3d3d;
   --mist-soft: #555555;
   --silver: #6b6b6b;
   --silver-bright: #3a3a3a;
   --silver-dark: #5a5a5a;
-  --gold: #8f7132;
+  --gold: #6d9427;
   --gold-soft: #a8883f;
   --gold-dim: #7a612c;
   --on-gold: #0e0e0e;
@@ -121,9 +121,115 @@ button {
   }
 
   .font-display {
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
 }
 
+/* One gap for every home page section. Change it here to change it everywhere. */
+@layer components {
+  .section-gap {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 
+  @media (min-width: 640px) {
+    .section-gap {
+      padding-top: 2.75rem;
+      padding-bottom: 2.75rem;
+    }
+  }
+
+  /* Follows a section with the same background, so the two gaps don't add up. */
+  .section-gap.section-gap-joined {
+    padding-top: 0;
+  }
+}
+
+/* Scroll effect: cards and blocks glide in from the left or right. */
+.slide-in {
+  --slide-x: 0px;
+  --slide-y: 0px;
+  --slide-distance: 40px;
+  opacity: 0;
+  transform: translate3d(var(--slide-x), var(--slide-y), 0);
+  transition:
+    opacity 0.7s ease-out,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .slide-in {
+    --slide-distance: 90px;
+  }
+}
+
+.slide-in[data-from="left"] {
+  --slide-x: calc(var(--slide-distance) * -1);
+}
+.slide-in[data-from="right"] {
+  --slide-x: var(--slide-distance);
+}
+.slide-in[data-from="up"] {
+  --slide-y: 40px;
+}
+.slide-in[data-from="down"] {
+  --slide-y: -40px;
+}
+
+.slide-in[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (scripting: none) {
+  .slide-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Model pages */
+.join-gap .section-gap {
+  padding-top: 0;
+}
+
+@keyframes tab-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Slow camera move for hero photos on models without a film */
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.hero-drift {
+  animation: hero-drift 16s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift {
+    animation: none;
+  }
+}

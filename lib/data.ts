@@ -2,13 +2,11 @@ import siteJson from "@/data/site.json";
 import modelsJson from "@/data/models.json";
 import discoverJson from "@/data/discover.json";
 import g7Detail from "@/data/models/g7.json";
-import g9lDetail from "@/data/models/g9l.json";
-import l03Detail from "@/data/models/l03.json";
+import gxDetail from "@/data/models/gx.json";
 import x9Detail from "@/data/models/x9.json";
 import p7PlusDetail from "@/data/models/p7-plus.json";
 import g9Detail from "@/data/models/g9.json";
 import g6Detail from "@/data/models/g6.json";
-import p7Detail from "@/data/models/p7.json";
 import { catalogSpecRows, modelCatalog } from "@/data/models";
 import type {
   DiscoverData,
@@ -31,13 +29,11 @@ export const models: ModelsData = {
 
 const modelDetails: Record<string, ModelDetail> = {
   g7: g7Detail as ModelDetail,
-  g9l: g9lDetail as ModelDetail,
-  l03: l03Detail as ModelDetail,
+  gx: gxDetail as ModelDetail,
   x9: x9Detail as ModelDetail,
   "p7-plus": p7PlusDetail as ModelDetail,
   g9: g9Detail as ModelDetail,
   g6: g6Detail as ModelDetail,
-  p7: p7Detail as ModelDetail,
 };
 
 export function getModelSlugs(): string[] {
@@ -64,8 +60,8 @@ export function getModelDetail(slug: string): ModelDetail | null {
 
 export function getFeaturedModel(): ModelDetail {
   const featured = models.models.find((m) => m.featured);
-  const slug = featured?.id ?? "g7";
-  const detail = modelDetails[slug] ?? modelDetails.g7;
+  const slug = featured?.id ?? "gx";
+  const detail = modelDetails[slug] ?? modelDetails.gx;
   if (!detail) {
     throw new Error("Missing featured model detail data");
   }

@@ -10,6 +10,12 @@ export interface CatalogSpecs {
  * Values come from the existing per-model highlights. A missing field is hidden.
  */
 export const modelCatalog: Record<string, CatalogSpecs> = {
+  gx: {
+    range: "Up to 1,585 km (CLTC, REEV)",
+    charging: "800 V, 5C fast charging",
+    drive: "AWD",
+    seats: "6 seats",
+  },
   g7: {
     range: "Up to 702 km (CLTC)",
     charging: "800 V, 5C fast charging",

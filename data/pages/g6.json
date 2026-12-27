@@ -1,0 +1,391 @@
+{
+ "id": "g6",
+ "name": "G6",
+ "fullName": "XPENG G6",
+ "trim": "1704 Max Flagship REEV",
+ "tagline": "The ultimate coupe SUV",
+ "hero": {
+  "image": "hero"
+ },
+ "stats": [
+  {
+   "value": "535 km",
+   "label": "Range, electric version (WLTP)"
+  },
+  {
+   "value": "6.7 s",
+   "label": "0 to 100 km/h, electric RWD"
+  },
+  {
+   "value": "12 min",
+   "label": "10 to 80% charge"
+  }
+ ],
+ "studio": {
+  "title": "Find your colour",
+  "body": "Six finishes that follow every curve of the coupe body.",
+  "colors": [
+   {
+    "name": "Stellar Purple",
+    "image": "stellar-purple",
+    "hex": [
+     "#b3a5b6"
+    ]
+   },
+   {
+    "name": "Arctic White",
+    "image": "arctic-white",
+    "hex": [
+     "#f3f4f5"
+    ]
+   },
+   {
+    "name": "Silver Frost",
+    "image": "silver-frost",
+    "hex": [
+     "#c3c7cd"
+    ]
+   },
+   {
+    "name": "Graphite Gray",
+    "image": "graphite-gray",
+    "hex": [
+     "#596066"
+    ]
+   },
+   {
+    "name": "Midnight Black",
+    "image": "midnight-black",
+    "hex": [
+     "#1a1f27"
+    ]
+   },
+   {
+    "name": "Black Edition",
+    "image": "black-edition",
+    "hex": [
+     "#050607"
+    ]
+   }
+  ],
+  "size": {
+   "length": "4,758 mm",
+   "height": "1,650 mm",
+   "wheelbase": "2,890 mm",
+   "carTop": 6.8
+  }
+ },
+ "chapters": [
+  {
+   "id": "design",
+   "nav": "Design",
+   "title": "Coupe on top. SUV underneath.",
+   "body": "A fastback roof, a full-width light strip and curves shaped by the wind.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Designed to move",
+     "items": [
+      {
+       "title": "A futuristic face",
+       "body": "A full-width LED strip frames the smooth nose.",
+       "image": "design-3"
+      },
+      {
+       "title": "Fastback tail",
+       "body": "Clean side lines and a rear spoiler that guides the air.",
+       "image": "design-2"
+      },
+      {
+       "title": "Effortless presence",
+       "body": "A compact, balanced shape that stands out.",
+       "image": "design-1"
+      },
+      {
+       "title": "Light across the back",
+       "body": "One slim line finishes the rear.",
+       "image": "street-2"
+      }
+     ]
+    },
+    {
+     "type": "film",
+     "title": "Black Edition",
+     "body": "Matte black mirrors and window surrounds, black wheels and black calipers.",
+     "image": "sunset"
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "nav": "Interior",
+   "title": "Space to unwind",
+   "body": "Soft Nappa leather, generous legroom and a glass roof above.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Your own quiet corner",
+     "body": "Room for heads, legs and time together.",
+     "image": "cabin-1"
+    },
+    {
+     "type": "tabs",
+     "title": "Seats that look after you",
+     "items": [
+      {
+       "title": "Heat, air and massage",
+       "body": "The front seats massage, cool and warm. Watch how it works.",
+       "image": "film-seats",
+       "video": "film-seats.mp4"
+      },
+      {
+       "title": "Reclining rear seats",
+       "body": "The rear backrest leans back a further 11 degrees.",
+       "image": "film-recline",
+       "video": "film-recline.mp4"
+      },
+      {
+       "title": "2.12 m² panoramic roof",
+       "body": "Silver-tinted glass blocks 99.99% of UV light.",
+       "image": "cabin-2"
+      }
+     ]
+    },
+    {
+     "type": "accordion",
+     "title": "Every seat, every journey",
+     "items": [
+      {
+       "title": "Driver’s view",
+       "body": "A clean dashboard and a floating console.",
+       "image": "cabin-front",
+       "label": "FRONT"
+      },
+      {
+       "title": "Room for five",
+       "body": "A wide cabin on a 2,890 mm wheelbase.",
+       "image": "cabin-top",
+       "label": "SPACE"
+      },
+      {
+       "title": "Family time",
+       "body": "Stretch out and play.",
+       "image": "family",
+       "label": "FAMILY"
+      },
+      {
+       "title": "571 litres of boot space",
+       "body": "Or 1,374 litres with the seats folded.",
+       "image": "trunk",
+       "label": "BOOT"
+      },
+      {
+       "title": "Places for little things",
+       "body": "Storage within easy reach.",
+       "image": "storage",
+       "label": "STORAGE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "nav": "Technology",
+   "title": "A cockpit that keeps learning",
+   "body": "XOS connects the screens, your voice and the car, and improves with updates.",
+   "blocks": [
+    {
+     "type": "rail",
+     "title": "Smart, simple, connected",
+     "items": [
+      {
+       "title": "Floating 2.4K touchscreen",
+       "body": "A sharp 15.6-inch display with quick, simple menus.",
+       "image": "screen"
+      },
+      {
+       "title": "XOS cockpit",
+       "body": "A digital driver display, a video mirror and multi-zone voice control.",
+       "image": "dash"
+      },
+      {
+       "title": "XPILOT ASSIST",
+       "body": "Visual range is up 125%, with 49 kinds of obstacle recognised.",
+       "image": "sensors"
+      },
+      {
+       "title": "Updates over the air",
+       "body": "New features arrive while you sleep.",
+       "image": "ota"
+      }
+     ],
+     "body": "The tools you need, close at hand."
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "nav": "Performance",
+   "title": "More road. Less waiting.",
+   "body": "A silicon carbide 800V platform makes charging stops short.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Twelve minutes to go again",
+     "body": "Charge from 10 to 80% while you have a coffee.",
+     "image": "charging",
+     "stats": [
+      {
+       "value": "535 km",
+       "label": "Range, electric (WLTP)"
+      },
+      {
+       "value": "6.7 s",
+       "label": "0 to 100 km/h, electric"
+      },
+      {
+       "value": "12 min",
+       "label": "10 to 80% charge"
+      },
+      {
+       "value": "451 kW",
+       "label": "Maximum DC charging"
+      }
+     ]
+    },
+    {
+     "type": "rail",
+     "title": "Efficient by design",
+     "items": [
+      {
+       "title": "Smart heat control",
+       "body": "XHP 3.0 keeps the battery at the right temperature in any weather.",
+       "image": "battery"
+      },
+      {
+       "title": "Low, flat chassis",
+       "body": "The battery sits in the floor, for steady handling.",
+       "image": "chassis"
+      },
+      {
+       "title": "Quick when you need it",
+       "body": "The electric rear-wheel-drive version goes from 0 to 100 km/h in 6.7 seconds.",
+       "image": "hero"
+      },
+      {
+       "title": "Ready for the weekend",
+       "body": "Up to 535 km on a charge in the electric version (WLTP).",
+       "image": "weekend"
+      }
+     ],
+     "body": "Less energy wasted, more road covered."
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "nav": "Safety",
+   "title": "Secure inside and out",
+   "body": "A protected battery, quick fault detection and airbags all around.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Airbags for every seat",
+     "body": "Protection surrounds the cabin.",
+     "image": "airbags",
+     "tone": "dark"
+    },
+    {
+     "type": "facts",
+     "title": "Protection in layers",
+     "items": [
+      {
+       "title": "Shielded battery",
+       "body": "Three layers resist impact, fire and heat."
+      },
+      {
+       "title": "Fault detection",
+       "body": "The system checks in real time."
+      },
+      {
+       "title": "Circuit isolation",
+       "body": "Power is cut automatically if needed."
+      },
+      {
+       "title": "XPILOT ASSIST",
+       "body": "Extra eyes on the road."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "title": "Size",
+   "rows": [
+    {
+     "label": "Length x width x height",
+     "value": "4,758 x 1,920 x 1,650 mm"
+    },
+    {
+     "label": "Wheelbase",
+     "value": "2,890 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5"
+    },
+    {
+     "label": "Boot space",
+     "value": "571 L (1,374 L seats folded)"
+    }
+   ]
+  },
+  {
+   "title": "Electric version, RWD",
+   "rows": [
+    {
+     "label": "Range (WLTP)",
+     "value": "535 km"
+    },
+    {
+     "label": "0 to 100 km/h",
+     "value": "6.7 s"
+    },
+    {
+     "label": "DC charging",
+     "value": "451 kW (10 to 80% in 12 min)"
+    }
+   ]
+  },
+  {
+   "title": "Cabin",
+   "rows": [
+    {
+     "label": "Driver display",
+     "value": "10.25 inch"
+    },
+    {
+     "label": "Centre screen",
+     "value": "15.6 inch"
+    },
+    {
+     "label": "Panoramic roof",
+     "value": "2.12 m²"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "image": "street"
+ },
+ "footnotes": [
+  "Figures are published manufacturer data and are not yet confirmed for Ghana. Equipment, trims and availability are confirmed by our team.",
+  "The figures are for the published global rear-wheel-drive electric G6. The range-extended trim planned for Ghana will differ.",
+  "Range, charging time and performance come from the manufacturer's own testing. Real results change with driving style, load, temperature, road and charger.",
+  "XPILOT ASSIST and parking functions are driver assistance. The driver must stay alert and in control at all times. Availability depends on local approval.",
+  "Pictures and films show international versions. Colours, wheels and equipment may differ for Ghana."
+ ]
+}

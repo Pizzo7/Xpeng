@@ -34,6 +34,8 @@ export interface SiteData {
   distributorWording: string;
   tagline: string;
   phone: string;
+  phoneAlt: string;
+  warranty?: { vehicle: string; batteryMotors: string; note: string };
   whatsapp: string;
   email: string;
   siteUrl: string;
@@ -162,6 +164,8 @@ export interface ModelHighlight {
 
 export interface ModelItem {
   id: string;
+  /** Trim planned for Ghana, e.g. "1585 4WD Ultra Flagship REEV" */
+  variant?: string;
   name: string;
   fullName: string;
   category: string;

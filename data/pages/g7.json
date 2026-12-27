@@ -1,0 +1,404 @@
+{
+ "id": "g7",
+ "name": "G7",
+ "fullName": "XPENG G7",
+ "trim": "1704 Max Flagship REEV",
+ "tagline": "AI-powered electric SUV",
+ "hero": {
+  "image": "hero"
+ },
+ "stats": [
+  {
+   "value": "702 km",
+   "label": "Range, electric version (CLTC)"
+  },
+  {
+   "value": "800V",
+   "label": "5C fast charging"
+  },
+  {
+   "value": "5",
+   "label": "Seats"
+  }
+ ],
+ "studio": {
+  "title": "The shape of the G7",
+  "body": "Smooth, balanced and unmistakably modern.",
+  "colors": [
+   {
+    "name": "Starry Night Purple",
+    "image": "starry-night-purple",
+    "hex": [
+     "#8d7c98"
+    ]
+   }
+  ],
+  "size": {
+   "length": "4,892 mm",
+   "height": "1,655 mm",
+   "wheelbase": "2,890 mm",
+   "carTop": 8.8
+  }
+ },
+ "chapters": [
+  {
+   "id": "design",
+   "nav": "Design",
+   "title": "Simple lines. Strong character.",
+   "body": "An aerodynamic body with a full-width light signature, made for the city and everything beyond it.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Beautiful from any angle",
+     "items": [
+      {
+       "title": "A clean profile",
+       "body": "One smooth line runs from the bonnet to the tail.",
+       "image": "side"
+      },
+      {
+       "title": "Calm in the city",
+       "body": "Balanced proportions and flush details.",
+       "image": "street"
+      },
+      {
+       "title": "Soft, sculpted surfaces",
+       "body": "Light moves gently across the body.",
+       "image": "garden"
+      },
+      {
+       "title": "Quiet confidence",
+       "body": "A look that suits every setting.",
+       "image": "villa"
+      },
+      {
+       "title": "Smooth in motion",
+       "body": "A low roof and clean sides help the air slip past.",
+       "image": "motion"
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "Small details, big difference",
+     "items": [
+      {
+       "title": "Slim door mirrors",
+       "body": "Shaped to cut wind noise.",
+       "image": "mirror"
+      },
+      {
+       "title": "Wide-opening doors",
+       "body": "Easy to get in, in front and behind.",
+       "image": "doors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "nav": "Interior",
+   "title": "Room to breathe",
+   "body": "A bright, quiet cabin with generous space for five.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Bring the outside in",
+     "body": "Large windows and soft seats make every drive feel open.",
+     "image": "cabin-1"
+    },
+    {
+     "type": "slider",
+     "title": "Comfort for everyone",
+     "items": [
+      {
+       "title": "Supportive seats",
+       "body": "Perforated, softly padded and shaped for long trips.",
+       "image": "seat"
+      },
+      {
+       "title": "A back seat you will want",
+       "body": "Plenty of legroom and a flat floor.",
+       "image": "rear-cabin"
+      },
+      {
+       "title": "Stretch out",
+       "body": "Fold the seats and enjoy the evening sky.",
+       "image": "lounge"
+      },
+      {
+       "title": "Good company",
+       "body": "A back seat where everyone joins in.",
+       "image": "together"
+      }
+     ]
+    },
+    {
+     "type": "accordion",
+     "title": "Thoughtful touches",
+     "items": [
+      {
+       "title": "Panoramic roof",
+       "body": "Daylight for every seat.",
+       "image": "sunroof",
+       "label": "ROOF"
+      },
+      {
+       "title": "Rear armrest charging",
+       "body": "A wireless pad and cup holders for the back row.",
+       "image": "rear-console",
+       "label": "CHARGE"
+      },
+      {
+       "title": "Hidden storage",
+       "body": "Space under the console for bags and shoes.",
+       "image": "cabin-2",
+       "label": "STORAGE"
+      },
+      {
+       "title": "A generous boot",
+       "body": "Load up for the whole family.",
+       "image": "trunk",
+       "label": "BOOT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "nav": "Technology",
+   "title": "Powered by Turing AI",
+   "body": "XPENG’s own AI chips run both the driving assistance and the smart cabin.",
+   "blocks": [
+    {
+     "type": "tabs",
+     "title": "Clear, connected and quick",
+     "items": [
+      {
+       "title": "Three smart screens",
+       "body": "A 15.6-inch centre screen, an 8-inch rear screen and an AR head-up display.",
+       "image": "screen"
+      },
+      {
+       "title": "9-inch digital mirror",
+       "body": "A clear view behind, whatever you carry.",
+       "image": "digital-mirror"
+      },
+      {
+       "title": "Turing AI inside",
+       "body": "Real-time computing for assisted driving and the cabin.",
+       "image": "sensors"
+      }
+     ]
+    },
+    {
+     "type": "rail",
+     "title": "Made for time together",
+     "items": [
+      {
+       "title": "Camp under the stars",
+       "body": "A quiet base for a night outdoors.",
+       "image": "cabin-3"
+      },
+      {
+       "title": "Picnic ready",
+       "body": "Pack more, and leave nothing behind.",
+       "image": "picnic"
+      },
+      {
+       "title": "Easy family days",
+       "body": "Room for children and all their things.",
+       "image": "family"
+      },
+      {
+       "title": "Room for every toy",
+       "body": "Fold the seats and bring all of it.",
+       "image": "toys"
+      },
+      {
+       "title": "Follow the water",
+       "body": "Range for the longer way home.",
+       "image": "lake"
+      },
+      {
+       "title": "Your seat by the shore",
+       "body": "Open the tailgate and stay a while.",
+       "image": "waterside"
+      }
+     ],
+     "body": "The G7 fits around your life, from the school run to the lake."
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "nav": "Performance",
+   "title": "Quick to charge, smooth to drive",
+   "body": "An 800V platform, adaptive damping and quiet electric drive.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "An intelligent platform",
+     "body": "Fast 5C charging and efficient electric drive in one flat structure.",
+     "image": "platform",
+     "stats": [
+      {
+       "value": "702 km",
+       "label": "Range, electric (CLTC)"
+      },
+      {
+       "value": "218 kW",
+       "label": "Power, electric version"
+      },
+      {
+       "value": "450 Nm",
+       "label": "Torque, electric version"
+      },
+      {
+       "value": "202 km/h",
+       "label": "Top speed, electric"
+      }
+     ]
+    },
+    {
+     "type": "rail",
+     "title": "What lies underneath",
+     "items": [
+      {
+       "title": "Range-extended power",
+       "body": "The trim planned for Ghana adds a compact generator to the electric drive.",
+       "image": "powertrain"
+      },
+      {
+       "title": "A solid chassis",
+       "body": "A stiff, light base for steady handling.",
+       "image": "chassis"
+      },
+      {
+       "title": "Adaptive damping",
+       "body": "The suspension adjusts to the road as you drive.",
+       "image": "suspension"
+      },
+      {
+       "title": "Calm on every bend",
+       "body": "Steady and composed on a winding road.",
+       "image": "mountain-road"
+      },
+      {
+       "title": "Beyond the tarmac",
+       "body": "Take the forest track and keep your comfort.",
+       "image": "forest"
+      }
+     ],
+     "body": "The parts you never see, doing the work you feel."
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "nav": "Safety",
+   "title": "Strength you can trust",
+   "body": "A high-strength body, airbags all around and a well-protected battery.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Protected inside and out",
+     "items": [
+      {
+       "title": "High-strength body",
+       "body": "Different steels work together to protect the cabin.",
+       "image": "frame"
+      },
+      {
+       "title": "Airbags front and rear",
+       "body": "Cushioning for every passenger.",
+       "image": "airbags"
+      },
+      {
+       "title": "Protected battery",
+       "body": "A strong case around every cell.",
+       "image": "battery"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "title": "Size",
+   "rows": [
+    {
+     "label": "Length x width x height",
+     "value": "4,892 x 1,925 x 1,655 mm"
+    },
+    {
+     "label": "Wheelbase",
+     "value": "2,890 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "title": "Electric version",
+   "rows": [
+    {
+     "label": "Range (CLTC)",
+     "value": "602 km or 702 km"
+    },
+    {
+     "label": "Battery",
+     "value": "68.5 kWh or 80.8 kWh, LFP"
+    },
+    {
+     "label": "Power",
+     "value": "218 kW (296 hp)"
+    },
+    {
+     "label": "Torque",
+     "value": "450 Nm"
+    },
+    {
+     "label": "Top speed",
+     "value": "202 km/h"
+    },
+    {
+     "label": "Charging",
+     "value": "800V platform, 5C"
+    }
+   ]
+  },
+  {
+   "title": "Cabin",
+   "rows": [
+    {
+     "label": "Centre screen",
+     "value": "15.6 inch"
+    },
+    {
+     "label": "Rear screen",
+     "value": "8 inch"
+    },
+    {
+     "label": "Digital mirror",
+     "value": "9 inch"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "image": "camp"
+ },
+ "footnotes": [
+  "Figures are published manufacturer data and are not yet confirmed for Ghana. Equipment, trims and availability are confirmed by our team.",
+  "The figures are the published China specification for the fully electric G7. The range-extended trim planned for Ghana will differ.",
+  "Range, charging time and performance come from the manufacturer's own testing. Real results change with driving style, load, temperature, road and charger.",
+  "XPILOT ASSIST and parking functions are driver assistance. The driver must stay alert and in control at all times. Availability depends on local approval.",
+  "Pictures and films show international versions. Colours, wheels and equipment may differ for Ghana."
+ ]
+}

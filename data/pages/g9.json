@@ -1,0 +1,387 @@
+{
+ "id": "g9",
+ "name": "G9",
+ "fullName": "XPENG G9",
+ "trim": "680KM AWD Max",
+ "tagline": "Premium as always",
+ "hero": {
+  "image": "hero-film",
+  "video": "hero-film.mp4"
+ },
+ "stats": [
+  {
+   "value": "423 kW",
+   "label": "Maximum power"
+  },
+  {
+   "value": "12 min",
+   "label": "10 to 80% charge"
+  },
+  {
+   "value": "33.9 m",
+   "label": "100 to 0 km/h braking"
+  }
+ ],
+ "studio": {
+  "title": "Make every shade your signature",
+  "body": "Six finishes, from Arctic White to the all-dark Black Edition.",
+  "colors": [
+   {
+    "name": "Midnight Black",
+    "image": "midnight-black",
+    "hex": [
+     "#12151b"
+    ]
+   },
+   {
+    "name": "Arctic White",
+    "image": "arctic-white",
+    "hex": [
+     "#f3f4f5"
+    ]
+   },
+   {
+    "name": "Graphite Gray",
+    "image": "graphite-gray",
+    "hex": [
+     "#474d57"
+    ]
+   },
+   {
+    "name": "Silver Frost",
+    "image": "silver-frost",
+    "hex": [
+     "#c3c7cd"
+    ]
+   },
+   {
+    "name": "Kaitoke Green Matte",
+    "image": "kaitoke-green",
+    "hex": [
+     "#3c4d52"
+    ]
+   },
+   {
+    "name": "Black Edition",
+    "image": "black-edition",
+    "hex": [
+     "#050607"
+    ]
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "design",
+   "nav": "Design",
+   "title": "A flagship with a fastback soul",
+   "body": "A sleek roofline, a full-width light bar and a calm, confident stance.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Seen from every side",
+     "items": [
+      {
+       "title": "Full-width light bar",
+       "body": "A single line of light runs across the nose.",
+       "image": "dusk"
+      },
+      {
+       "title": "Fastback silhouette",
+       "body": "The roof flows into the tail for a sportier profile.",
+       "image": "design-1"
+      },
+      {
+       "title": "At home in the city",
+       "body": "Clean surfaces and a low, wide stance.",
+       "image": "design-3"
+      }
+     ]
+    },
+    {
+     "type": "film",
+     "title": "Black Edition",
+     "body": "Darkened details from the grille to the wheels.",
+     "image": "sunset"
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "nav": "Interior",
+   "title": "A lounge that travels with you",
+   "body": "Nappa leather, wide screens and rear seats that lean all the way back.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Two screens, one clear view",
+     "body": "Dual 14.96-inch 2.4K displays float above a warm, wraparound dashboard.",
+     "image": "dash"
+    },
+    {
+     "type": "interior",
+     "title": "Four interiors to choose from",
+     "options": [
+      {
+       "name": "Saddle",
+       "image": "interior-saddle",
+       "hex": [
+        "#a8622f"
+       ]
+      },
+      {
+       "name": "Coffee",
+       "image": "interior-coffee",
+       "hex": [
+        "#76675d"
+       ]
+      },
+      {
+       "name": "Dark",
+       "image": "interior-dark",
+       "hex": [
+        "#1d1f22"
+       ]
+      },
+      {
+       "name": "Light Grey",
+       "image": "interior-light-grey",
+       "hex": [
+        "#c4c6c8"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "Comfort that responds",
+     "items": [
+      {
+       "title": "Heat, air and massage",
+       "body": "Front and rear seats warm, cool and massage. Watch how it works.",
+       "image": "film-seats",
+       "video": "film-seats.mp4"
+      },
+      {
+       "title": "A roof that dims",
+       "body": "The panoramic glass darkens to soften the sun.",
+       "image": "film-roof",
+       "video": "film-roof.mp4"
+      },
+      {
+       "title": "Lounge-like rear seats",
+       "body": "The rear backrests recline electrically from 27 to 37 degrees.",
+       "image": "rear-lounge"
+      }
+     ]
+    },
+    {
+     "type": "accordion",
+     "title": "Made for real days",
+     "items": [
+      {
+       "title": "Space for the weekend",
+       "body": "A wide, flat load area ready for gear.",
+       "image": "trunk",
+       "label": "BOOT"
+      },
+      {
+       "title": "Hands-free tailgate",
+       "body": "Move your foot under the bumper and it opens.",
+       "image": "arrival",
+       "label": "TAILGATE"
+      },
+      {
+       "title": "A brighter back seat",
+       "body": "Light Grey leather under a full glass roof.",
+       "image": "cabin-white",
+       "label": "LIGHT"
+      },
+      {
+       "title": "Together up front",
+       "body": "A calm, open cabin for every trip.",
+       "image": "family",
+       "label": "VIEW"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "nav": "Technology",
+   "title": "Aware of what is around you",
+   "body": "Cameras and sensors read the road by day and by night, and the cabin answers when you speak.",
+   "blocks": [
+    {
+     "type": "rail",
+     "title": "Smart from the first drive",
+     "items": [
+      {
+       "title": "XPILOT ASSIST",
+       "body": "Front and rear cameras see 125% further than the last generation and recognise 49 kinds of obstacle.",
+       "image": "sensors"
+      },
+      {
+       "title": "Voice control for everyone",
+       "body": "Fast wake-up and commands from the front or the back.",
+       "image": "drive"
+      },
+      {
+       "title": "Always up to date",
+       "body": "New features arrive through over-the-air updates.",
+       "image": "cabin-2"
+      }
+     ],
+     "body": "Driver assistance, voice control and updates over the air."
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "nav": "Performance",
+   "title": "Power with manners",
+   "body": "All-wheel drive and adaptive air suspension keep the G9 quick, level and quiet.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Refined power",
+     "body": "Balanced all-wheel drive for open roads and rough ones.",
+     "image": "hero",
+     "stats": [
+      {
+       "value": "423 kW",
+       "label": "Maximum power"
+      },
+      {
+       "value": "695 Nm",
+       "label": "Maximum torque"
+      },
+      {
+       "value": "33.9 m",
+       "label": "100 to 0 km/h braking"
+      },
+      {
+       "value": "12 min",
+       "label": "10 to 80% charge"
+      }
+     ]
+    },
+    {
+     "type": "rail",
+     "title": "Engineered to stay calm",
+     "items": [
+      {
+       "title": "5C charging battery",
+       "body": "An 800V silicon carbide platform charges from 10 to 80% in 12 minutes.",
+       "image": "battery"
+      },
+      {
+       "title": "Dual-chamber air springs",
+       "body": "Ride height adapts to the road and to your speed.",
+       "image": "suspension"
+      },
+      {
+       "title": "Comfortable off the tarmac",
+       "body": "Extra ground clearance when the road runs out.",
+       "image": "trail"
+      }
+     ],
+     "body": "Fast charging and a chassis that adapts to the road."
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "nav": "Safety",
+   "title": "Confidence on every journey",
+   "body": "Built to a five-star standard, with help from 14 active safety functions.",
+   "blocks": [
+    {
+     "type": "facts",
+     "title": "Protection in layers",
+     "items": [
+      {
+       "title": "Five-star Euro NCAP standard",
+       "body": "Designed to one of the toughest safety tests."
+      },
+      {
+       "title": "14 active safety functions",
+       "body": "Support for city streets and long distances."
+      },
+      {
+       "title": "Steel and aluminium body",
+       "body": "A stiff structure rated at 32,000 Nm per degree."
+      },
+      {
+       "title": "Shielded battery",
+       "body": "Three layers guard against impact, fire and heat."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "title": "Performance",
+   "rows": [
+    {
+     "label": "Maximum power",
+     "value": "423 kW"
+    },
+    {
+     "label": "Maximum torque",
+     "value": "695 Nm"
+    },
+    {
+     "label": "Braking, 100 to 0 km/h",
+     "value": "33.9 m"
+    }
+   ]
+  },
+  {
+   "title": "Charging",
+   "rows": [
+    {
+     "label": "Platform",
+     "value": "800V silicon carbide"
+    },
+    {
+     "label": "10 to 80%",
+     "value": "12 minutes"
+    }
+   ]
+  },
+  {
+   "title": "Cabin and safety",
+   "rows": [
+    {
+     "label": "Displays",
+     "value": "Dual 14.96-inch 2.4K"
+    },
+    {
+     "label": "Rear seat recline",
+     "value": "27 to 37 degrees, electric"
+    },
+    {
+     "label": "Active safety functions",
+     "value": "14"
+    },
+    {
+     "label": "Safety standard",
+     "value": "Five-star Euro NCAP"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "image": "design-5"
+ },
+ "footnotes": [
+  "Figures are published manufacturer data and are not yet confirmed for Ghana. Equipment, trims and availability are confirmed by our team.",
+  "Range, charging time and performance come from the manufacturer's own testing. Real results change with driving style, load, temperature, road and charger.",
+  "XPILOT ASSIST and parking functions are driver assistance. The driver must stay alert and in control at all times. Availability depends on local approval.",
+  "Pictures and films show international versions. Colours, wheels and equipment may differ for Ghana."
+ ]
+}

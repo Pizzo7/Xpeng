@@ -1,29 +1,60 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
-import type { NavLink } from "@/lib/nav";
-import { durations, easeOut } from "@/lib/motion";
+import { externalProps, type NavLink } from "@/lib/nav";
+import { models } from "@/lib/data";
+
+/** How long the picture menu takes to slide, same as xpeng.com. */
+const SLIDE_MS = 500;
+/** Small grace period so a slightly off mouse move doesn't close the menu. */
+const CLOSE_DELAY_MS = 120;
 
 interface NavDropdownProps {
   label: string;
   items: NavLink[];
   active: boolean;
   pathname: string;
+  light?: boolean;
+  /** Full-width picture menu, like the global site (used for Models) */
+  mega?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 /**
- * Text-style nav dropdown (not a CTA button).
- * Used for Models and Discover in the center header nav.
+ * Header nav menu. The panels stay in the page and move with CSS transitions,
+ * so opening, closing or changing your mind halfway is always smooth.
  */
 export function NavDropdown({
   label,
   items,
   active,
   pathname,
+  light = false,
+  mega = false,
+  onOpenChange,
 }: NavDropdownProps) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!onOpenChange) return;
+    if (open) {
+      onOpenChange(true);
+      return;
+    }
+    // Keep the header solid until the panel has slid back up behind it.
+    const timer = setTimeout(() => onOpenChange(false), mega ? SLIDE_MS : 0);
+    return () => clearTimeout(timer);
+  }, [open, mega, onOpenChange]);
+
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  useEffect(() => cancelClose, []);
+
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,15 +81,25 @@ export function NavDropdown({
   return (
     <div
       ref={rootRef}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      className="relative flex h-full items-center"
+      onMouseEnter={() => {
+        cancelClose();
+        setOpen(true);
+      }}
+      onMouseLeave={() => {
+        cancelClose();
+        closeTimer.current = setTimeout(() => setOpen(false), CLOSE_DELAY_MS);
+      }}
     >
       <button
         type="button"
         className={[
-          "group relative inline-flex cursor-pointer items-center gap-1 rounded-sm py-1 text-sm tracking-wide transition-colors duration-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist",
-          active || open ? "text-mist" : "text-mist-dim hover:text-mist",
+          "group relative inline-flex cursor-pointer h-full items-center text-sm transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist",
+          light
+            ? "text-white"
+            : active || open
+              ? "text-mist"
+              : "text-mist hover:text-mist",
         ].join(" ")}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
@@ -67,16 +108,7 @@ export function NavDropdown({
         <span
           aria-hidden
           className={[
-            "text-[10px] leading-none transition-transform duration-200",
-            open ? "rotate-180" : "",
-          ].join(" ")}
-        >
-          ▾
-        </span>
-        <span
-          aria-hidden
-          className={[
-            "pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-mist transition-transform duration-200 ease-out",
+            "pointer-events-none absolute -inset-x-1.5 bottom-0 h-[2px] origin-center bg-[#9cc83c] transition-transform duration-300 ease-out",
             active || open
               ? "scale-x-100"
               : "scale-x-0 group-hover:scale-x-100",
@@ -84,17 +116,67 @@ export function NavDropdown({
         />
       </button>
 
-      <AnimatePresence>
-        {open ? (
-          <m.div
-            key={`${label}-menu`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: durations.fast, ease: easeOut }}
-            className="absolute left-1/2 top-full z-50 w-52 -translate-x-1/2 pt-3"
+      {mega && open ? (
+        <div aria-hidden className="absolute left-0 top-full h-3 w-full" />
+      ) : null}
+
+      {mega ? (
+        // Window under the header: the panel slides down into it from behind.
+        <div
+          inert={!open}
+          className={[
+            "pointer-events-none fixed inset-x-0 top-16 z-40 overflow-hidden pb-12 transition-[visibility] duration-500 motion-reduce:transition-none",
+            open ? "visible" : "invisible",
+          ].join(" ")}
+        >
+          <div
+            className={[
+              "bg-white text-mist shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-in-out will-change-transform motion-reduce:transition-none",
+              open
+                ? "pointer-events-auto translate-y-0"
+                : "translate-y-[calc(-100%-3rem)]",
+            ].join(" ")}
           >
-            <div className="overflow-hidden rounded border border-transparent bg-ink-soft shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]">
+            <div className="mx-auto grid max-w-[1112px] grid-cols-4 gap-y-3 pb-5 pt-4">
+              {models.models.map((model) => (
+                <Link
+                  key={model.id}
+                  href={model.href}
+                  onClick={() => setOpen(false)}
+                  className={[
+                    "group flex flex-col items-center transition-[opacity,transform] duration-[400ms] ease-in-out motion-reduce:transition-none",
+                    open
+                      ? "translate-y-0 opacity-100 delay-100"
+                      : "translate-y-4 opacity-0",
+                  ].join(" ")}
+                >
+                  <Image
+                    src={`/models/menu/${model.id}.webp`}
+                    alt=""
+                    width={190}
+                    height={72}
+                    unoptimized
+                    className="h-auto w-[190px] max-w-full transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="mt-1 text-base leading-6 font-semibold">
+                    {model.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div
+          inert={!open}
+          className={[
+            "absolute left-1/2 top-full z-50 w-max min-w-[9rem] -translate-x-1/2 pt-3 transition-[clip-path,opacity,visibility] duration-[400ms] ease-in-out motion-reduce:transition-none",
+            open
+              ? "visible opacity-100 [clip-path:inset(0_-3rem_-4rem_-3rem)]"
+              : "invisible opacity-0 [clip-path:inset(0_-3rem_100%_-3rem)]",
+          ].join(" ")}
+        >
+            <div className="overflow-hidden rounded-[3px] border border-black/10 bg-white py-1.5 text-mist shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)]">
               {items.map((item) => {
                 const itemActive =
                   pathname === item.href ||
@@ -104,8 +186,9 @@ export function NavDropdown({
                   <Link
                     key={`${item.href}-${item.label}`}
                     href={item.href}
+                    {...externalProps(item.href)}
                     className={[
-                      "block cursor-pointer px-3 py-2.5 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-mist",
+                      "block cursor-pointer whitespace-nowrap px-4 py-2 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-mist",
                       itemActive
                         ? "bg-mist/10 text-mist"
                         : "text-mist-dim hover:bg-surface-hover hover:text-mist",
@@ -117,9 +200,8 @@ export function NavDropdown({
                 );
               })}
             </div>
-          </m.div>
-        ) : null}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }

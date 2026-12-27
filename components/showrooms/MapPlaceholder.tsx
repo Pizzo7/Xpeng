@@ -22,7 +22,7 @@ export function MapPlaceholder({ mapUrl, label, lat, lng }: MapPlaceholderProps)
 
   if (hasPin) {
     return (
-      <div className="relative h-36 overflow-hidden bg-ink-muted sm:h-44">
+      <div className="relative h-48 overflow-hidden bg-ink-muted sm:h-56">
         <iframe
           title={`Map, ${label}`}
           src={embedUrl(lat, lng)}

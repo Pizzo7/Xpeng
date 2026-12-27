@@ -149,7 +149,7 @@
   "colors": [],
   "gallery": [
     {
-      "src": "/brand/xpeng_models/Xpeng-G7-8.jpg",
+      "src": "/models/g7/hero.webp",
       "alt": "XPENG G7 in sky blue, front three-quarter view"
     }
   ],
@@ -158,15 +158,15 @@
       "id": "coast",
       "title": "Coastal drives",
       "description": "Quiet electric power for Accra-to-coast weekends and smooth highway cruising.",
-      "poster": "/images/pic_20260412172739_26767.jpg.jpeg",
-      "video": "/videos/driving-scene.mp4"
+      "poster": "/models/g7/hero.webp",
+      "video": "/models/gx/hero.mp4"
     },
     {
       "id": "interior-lux",
       "title": "Cabin calm",
       "description": "A refined cabin for family days, executive trips, and evening city drives.",
-      "poster": "/images/pic_20260412172739_26767.jpg.jpeg",
-      "video": "/videos/_users_1a03c492_9658_4404_b72b_497614eb29a5_generated_be1f3182_45a3.mp4"
+      "poster": "/models/g7/hero.webp",
+      "video": "/models/gx/hero.mp4"
     }
   ],
   "assemblyStory": [

@@ -13,7 +13,7 @@ export function ShowroomCard({ showroom }: ShowroomCardProps) {
   return (
     <TiltCard
       as="article"
-      className="overflow-hidden border border-transparent bg-ink-soft transition-colors hover:border-mist"
+      className="overflow-hidden border border-transparent bg-ink-soft transition-colors"
     >
       <MapPlaceholder
         mapUrl={showroom.mapUrl}

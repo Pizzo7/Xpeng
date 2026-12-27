@@ -1,0 +1,490 @@
+{
+ "id": "gx",
+ "name": "GX",
+ "fullName": "XPENG GX",
+ "trim": "1585 4WD Ultra Flagship REEV",
+ "tagline": "The New Tech Flagship",
+ "hero": {
+  "image": "hero-film",
+  "video": "hero-film.mp4"
+ },
+ "stats": [
+  {
+   "value": "1,200+ km",
+   "label": "Combined range (NEDC)"
+  },
+  {
+   "value": "5.1 s",
+   "label": "0 to 100 km/h"
+  },
+  {
+   "value": "11.4 min",
+   "label": "Ultra-fast charge"
+  }
+ ],
+ "studio": {
+  "title": "Every color. Born elegant.",
+  "body": "Five exterior colours for a full-size flagship.",
+  "colors": [
+   {
+    "name": "Silver Frost over Mirror Grey",
+    "image": "grey",
+    "hex": [
+     "#dfe2e6",
+     "#343841"
+    ]
+   },
+   {
+    "name": "Mirror Grey",
+    "image": "grey-alloy",
+    "hex": [
+     "#474b56"
+    ]
+   },
+   {
+    "name": "Arctic White",
+    "image": "white",
+    "hex": [
+     "#f3f4f5"
+    ]
+   },
+   {
+    "name": "Diamond Black",
+    "image": "black",
+    "hex": [
+     "#15171c"
+    ]
+   },
+   {
+    "name": "Dune Gold (Matte)",
+    "image": "silver",
+    "hex": [
+     "#8f857a"
+    ]
+   }
+  ],
+  "size": {
+   "length": "5,265 mm",
+   "height": "1,800 mm",
+   "wheelbase": "3,115 mm",
+   "carTop": 8.2
+  }
+ },
+ "chapters": [
+  {
+   "id": "design",
+   "nav": "Design",
+   "title": "Luxury you notice at first sight",
+   "body": "The presence of a full-size SUV, drawn with clean lines: a full-width light bar, flush glass and wheels up to 22 inches.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "A silhouette with grand presence",
+     "items": [
+      {
+       "title": "Streamlined from nose to tail",
+       "body": "A long wheelbase, a bold stance and taut surfaces give the GX its flagship look.",
+       "image": "front"
+      },
+      {
+       "title": "Concealed beltline, flush glass",
+       "body": "Precise craftsmanship keeps the large side windows level with the body for smooth, refined lines.",
+       "image": "side"
+      },
+      {
+       "title": "Sculpted in Dune Gold",
+       "body": "The matte finish brings out the strength of the shoulders and wheel arches.",
+       "image": "rear"
+      }
+     ]
+    },
+    {
+     "type": "film",
+     "title": "Projection headlamps that light the way",
+     "body": "DLP headlamps with a high-precision adaptive beam for safer night driving, and welcome patterns projected onto the ground.",
+     "image": "film-lights",
+     "video": "film-lights.mp4"
+    },
+    {
+     "type": "tabs",
+     "title": "Two wheel themes, each with its own character",
+     "items": [
+      {
+       "title": "22-inch Corona",
+       "body": "Luxury multi-spoke wheels with a centre logo that stays upright.",
+       "image": "wheel-1"
+      },
+      {
+       "title": "21-inch Stellar",
+       "body": "Sport wheels with a bold geometric design.",
+       "image": "wheel-2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "nav": "Interior",
+   "title": "The stellar first-class cabin",
+   "body": "Six seats, soft leather and a sky full of light. Every row is designed to feel like the best seat.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "A space reimagined for the future",
+     "body": "A clean dashboard, a floating centre console and a panoramic view out.",
+     "image": "cabin"
+    },
+    {
+     "type": "interior",
+     "title": "Three curated interior palettes",
+     "options": [
+      {
+       "name": "Brown",
+       "image": "interior-tan",
+       "hex": [
+        "#a5713c"
+       ]
+      },
+      {
+       "name": "White",
+       "image": "interior-brown",
+       "hex": [
+        "#e4e2de"
+       ]
+      },
+      {
+       "name": "Mist Purple",
+       "image": "interior-plum",
+       "hex": [
+        "#4e3446"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "Details worth sitting closer for",
+     "items": [
+      {
+       "title": "Tech island display",
+       "body": "A floating screen, a head-up display and air vents hidden out of sight.",
+       "image": "dash"
+      },
+      {
+       "title": "Starry skyline",
+       "body": "Light glows only through tiny star points, like a galaxy at night.",
+       "image": "starry"
+      },
+      {
+       "title": "Floating console",
+       "body": "More storage, with a clean fast-charging pad for phones.",
+       "image": "console"
+      }
+     ]
+    },
+    {
+     "type": "slider",
+     "title": "Comfort in every corner",
+     "items": [
+      {
+       "title": "Zero-gravity seats",
+       "body": "Lean back, lift your legs and rest, with massage built in.",
+       "image": "zero-gravity"
+      },
+      {
+       "title": "Seats that become a bed",
+       "body": "The first and second rows recline flat for a proper rest.",
+       "image": "bed"
+      },
+      {
+       "title": "Room for the whole family",
+       "body": "Second-row captain seats sit under a panoramic glass roof.",
+       "image": "rear-cabin"
+      }
+     ]
+    },
+    {
+     "type": "film",
+     "title": "Six, five or four seats",
+     "body": "The third row folds at the touch of a button, and each side folds on its own. Carry people, golf bags or bikes.",
+     "image": "film-space",
+     "video": "film-space.mp4"
+    },
+    {
+     "type": "facts",
+     "title": "Also on board",
+     "items": [
+      {
+       "title": "Dual-zone fridge",
+       "body": "Two doors and frost-free cooling, with pre-cooling from the app."
+      },
+      {
+       "title": "21.4-inch roof screen",
+       "body": "A 3K entertainment display with low blue light certification."
+      },
+      {
+       "title": "Headrest speakers",
+       "body": "Eight speakers give each seat its own sound."
+      },
+      {
+       "title": "16-point massage",
+       "body": "For the first and second rows, with heated seats in all three rows."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "nav": "Technology",
+   "title": "Intelligence you can feel",
+   "body": "XPENG designs its own Turing AI chip. It works with 33 sensors to read the road, and with the cabin to respond to you.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Smart driving",
+     "body": "Precise perception and quick decisions, with XPENG Turing AI and 33 perception sensors.",
+     "image": "drive"
+    },
+    {
+     "type": "rail",
+     "title": "A cabin that listens",
+     "items": [
+      {
+       "title": "HEY XPENG voice control",
+       "body": "Speak from any of six zones, and the car knows who is asking.",
+       "image": "voice"
+      },
+      {
+       "title": "Smart cockpit",
+       "body": "A Snapdragon 8295 chip and an 88-inch head-up display keep everything quick and clear.",
+       "image": "cockpit"
+      },
+      {
+       "title": "CarPlay and Android Auto",
+       "body": "Use your phone’s apps on the main screen.",
+       "image": "carplay"
+      },
+      {
+       "title": "Parking assistance",
+       "body": "XPILOT ASSIST helps in different kinds of parking spaces.",
+       "image": "parking"
+      }
+     ],
+     "body": "Voice, screens and driving aids that work together."
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "nav": "Performance",
+   "title": "Long range. Pure electric feel.",
+   "body": "The Kunpeng range-extender keeps the wheels driven by electricity at all times, so you get electric smoothness without planning around chargers.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Kunpeng super range-extender",
+     "body": "A next-generation 800V, 5C all-wheel-drive powertrain.",
+     "image": "range",
+     "stats": [
+      {
+       "value": "1,210 km",
+       "label": "Combined range (NEDC)"
+      },
+      {
+       "value": "11.4 min",
+       "label": "Ultra-fast charge"
+      },
+      {
+       "value": "5.1 s",
+       "label": "0 to 100 km/h"
+      },
+      {
+       "value": "200 km/h",
+       "label": "Top speed"
+      }
+     ]
+    },
+    {
+     "type": "rail",
+     "title": "Built around electric driving",
+     "items": [
+      {
+       "title": "Super range",
+       "body": "A large battery and ultra-fast charging go further between stops.",
+       "image": "kunpeng-1"
+      },
+      {
+       "title": "Super efficiency",
+       "body": "Smart energy control brings use down to 20.9 kWh/100 km (NEDC).",
+       "image": "kunpeng-2"
+      },
+      {
+       "title": "Super quiet",
+       "body": "Full-time electric drive keeps the cabin smooth and calm.",
+       "image": "kunpeng-3"
+      }
+     ],
+     "body": "Go further, use less and hear almost nothing."
+    },
+    {
+     "type": "slider",
+     "title": "Composed on every road",
+     "items": [
+      {
+       "title": "Dual-chamber air suspension",
+       "body": "Adaptive damping smooths the road and keeps the body steady, even through water.",
+       "image": "suspension"
+      },
+      {
+       "title": "Rear-wheel steering",
+       "body": "The rear wheels turn too, so a large SUV feels easier to place.",
+       "image": "steps"
+      },
+      {
+       "title": "34.4 m braking",
+       "body": "From 100 km/h to a stop, with instant response.",
+       "image": "handling"
+      },
+      {
+       "title": "Ready to go further",
+       "body": "Space, power and range for the long weekend.",
+       "image": "adventure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "nav": "Safety",
+   "title": "Flagship protection for your family",
+   "body": "A strong structure, airbags all around and backup systems that take over when they are needed.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Protection from every side",
+     "items": [
+      {
+       "title": "Reinforced body",
+       "body": "Tested in a 720-degree, five-stage chain collision.",
+       "image": "frame"
+      },
+      {
+       "title": "11 airbags as standard",
+       "body": "Coverage across the whole cabin.",
+       "image": "airbags"
+      }
+     ]
+    },
+    {
+     "type": "facts",
+     "title": "Backup where it matters",
+     "items": [
+      {
+       "title": "Braking",
+       "body": "A second system can still slow the car."
+      },
+      {
+       "title": "Drivetrain",
+       "body": "All-wheel drive with drivetrain redundancy."
+      },
+      {
+       "title": "Doors",
+       "body": "Backup unlocking for an emergency."
+      },
+      {
+       "title": "Battery",
+       "body": "AI temperature control and triple protection."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "title": "Size",
+   "rows": [
+    {
+     "label": "Length x width x height",
+     "value": "5,265 x 1,999 x 1,800 mm"
+    },
+    {
+     "label": "Wheelbase",
+     "value": "3,115 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "6"
+    },
+    {
+     "label": "Wheels",
+     "value": "Up to 22 inch"
+    }
+   ]
+  },
+  {
+   "title": "Range and power",
+   "rows": [
+    {
+     "label": "Combined range (REEV)",
+     "value": "Up to 1,585 km (CLTC)"
+    },
+    {
+     "label": "Pure electric range (REEV)",
+     "value": "About 430 km (CLTC)"
+    },
+    {
+     "label": "0 to 100 km/h",
+     "value": "5.1 s"
+    },
+    {
+     "label": "Top speed",
+     "value": "200 km/h"
+    },
+    {
+     "label": "Torque",
+     "value": "695 Nm"
+    },
+    {
+     "label": "Charging platform",
+     "value": "800V, 5C"
+    }
+   ]
+  },
+  {
+   "title": "Technology and safety",
+   "rows": [
+    {
+     "label": "AI chips",
+     "value": "2 x XPENG Turing"
+    },
+    {
+     "label": "Head-up display",
+     "value": "88 inch"
+    },
+    {
+     "label": "Braking, 100 to 0 km/h",
+     "value": "34.4 m"
+    },
+    {
+     "label": "Airbags",
+     "value": "11 as standard"
+    }
+   ]
+  }
+ ],
+ "warranty": true,
+ "cta": {
+  "image": "side"
+ },
+ "footnotes": [
+  "Figures are published manufacturer data and are not yet confirmed for Ghana. Equipment, trims and availability are confirmed by our team.",
+  "Range, charging time and performance come from the manufacturer's own testing. Real results change with driving style, load, temperature, road and charger.",
+  "NEDC and CLTC are different test cycles, so their range figures cannot be compared directly.",
+  "XPILOT ASSIST and parking functions are driver assistance. The driver must stay alert and in control at all times. Availability depends on local approval.",
+  "Pictures and films show international versions. Colours, wheels and equipment may differ for Ghana."
+ ]
+}

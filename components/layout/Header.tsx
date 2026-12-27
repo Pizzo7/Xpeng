@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { m, useScroll, useMotionValueEvent } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { NavDropdown } from "@/components/layout/NavDropdown";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -14,7 +13,7 @@ import {
   isGroupActive,
   primaryNav,
 } from "@/lib/nav";
-import { durations, easeOut, pressPresets, transitions } from "@/lib/motion";
+import { pressPresets, transitions } from "@/lib/motion";
 
 /**
  * Three-zone header: logo | centered nav (with dropdowns) | Test Drive
@@ -23,39 +22,52 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  /** On model pages the page menu replaces this header, so only one bar shows. */
+  const [replaced, setReplaced] = useState(false);
+  const isModel = /^\/models\/[^/]+$/.test(pathname);
   const { scrollY } = useScroll();
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
+  const update = useCallback((latest: number) => {
     setScrolled(latest > 12);
-  });
+    const bar = document.querySelector("[data-model-bar]");
+    // The height check skips the moment before the page is shown.
+    const box = bar?.getBoundingClientRect();
+    setReplaced(box !== undefined && box.height > 0 && box.top <= 72);
+  }, []);
+  useMotionValueEvent(scrollY, "change", update);
+  useEffect(() => update(window.scrollY), [pathname, update]);
+
+  const isHome = pathname === "/" || isModel;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const light = isHome && !scrolled && !open && !menuOpen;
 
   return (
-    <m.header
+    <header
+      inert={isModel && replaced}
       className={[
-        "sticky top-0 z-50 border-b shadow-[0_8px_30px_-18px_rgba(14,14,14,0.25)] backdrop-blur-md",
-        scrolled
-          ? "border-transparent bg-header"
-          : "border-transparent bg-header-top",
+        "top-0 z-50 w-full transition-[transform,color,background-color,border-color] duration-200",
+        isModel && replaced ? "-translate-y-full" : "",
+        isHome ? "fixed inset-x-0" : "sticky",
+        light
+          ? "border-b border-transparent bg-transparent text-white"
+          : "border-b border-black/10 bg-white text-mist",
       ].join(" ")}
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: durations.normal, ease: easeOut }}
     >
-      <div className="relative mx-auto flex w-full max-w-content items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 lg:gap-4 lg:px-8">
+      <div className="relative mx-auto flex h-[63px] w-full max-w-none items-center gap-2 px-4 sm:gap-3 sm:px-8 lg:gap-4 lg:px-10">
         <Link
           href="/"
           className="relative z-10 block min-w-0 shrink-0"
           aria-label={`${site.companyName} home`}
         >
-          <BrandLogo className="relative h-7 w-[132px] sm:h-9 sm:w-[168px]" />
+          <BrandLogo tone={light ? "light" : "dark"} className="relative h-6 w-[110px] sm:h-7 sm:w-[132px]" />
         </Link>
 
         <nav
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center justify-center gap-5 lg:flex"
+          className="ml-14 hidden items-center gap-10 self-stretch lg:flex xl:ml-20 xl:gap-11"
           aria-label="Main navigation"
         >
           {primaryNav.map((item) => {
@@ -67,6 +79,9 @@ export function Header() {
                   items={item.group.children}
                   active={isGroupActive(pathname, item.group.id)}
                   pathname={pathname}
+                  light={light}
+                  mega={item.group.id === "models"}
+                  onOpenChange={item.group.id === "models" ? setMenuOpen : undefined}
                 />
               );
             }
@@ -77,8 +92,8 @@ export function Header() {
                 key={item.link.href}
                 href={item.link.href}
                 className={[
-                  "group relative cursor-pointer rounded-sm py-1 text-sm tracking-wide transition-colors duration-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist",
-                  active ? "text-mist" : "text-mist-dim hover:text-mist",
+                  "group pointer-events-auto relative cursor-pointer rounded-sm py-1 text-sm transition-colors duration-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist",
+                  light ? "text-white" : "text-mist",
                 ].join(" ")}
                 aria-current={active ? "page" : undefined}
               >
@@ -98,17 +113,20 @@ export function Header() {
         </nav>
 
         <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <Button
+          <Link
             href="/test-drive"
-            size="sm"
-            variant="gold"
-            className="hidden rounded md:!inline-flex"
+            className={[
+              "hidden h-[31px] items-center rounded-[3px] border px-5 text-xs font-semibold tracking-[0.04em] transition-colors md:inline-flex",
+              light
+                ? "border-white text-white hover:bg-white hover:text-mist"
+                : "border-mist text-mist hover:bg-mist hover:text-white",
+            ].join(" ")}
           >
             Book a Test Drive
-          </Button>
+          </Link>
           <m.button
             type="button"
-            className="relative z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-transparent text-mist sm:h-10 sm:w-10 lg:hidden"
+            className="relative z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-transparent sm:h-10 sm:w-10 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -125,6 +143,6 @@ export function Header() {
       </div>
 
       <MobileNav open={open} onClose={() => setOpen(false)} pathname={pathname} />
-    </m.header>
+    </header>
   );
 }

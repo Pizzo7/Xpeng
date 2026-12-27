@@ -1,6 +1,6 @@
 {
   "headline": "XPENG Models",
-  "subheadline": "Explore the XPENG lineup for Ghana, led by the XPENG G7, with SUVs, sedans, and family MPVs.",
+  "subheadline": "Explore the XPENG lineup for Ghana, led by the XPENG GX.",
   "categories": [
     {
       "id": "all",
@@ -21,215 +21,100 @@
   ],
   "models": [
     {
-      "id": "g7",
-      "name": "G7",
-      "fullName": "XPENG G7",
+      "id": "gx",
+      "name": "GX",
+      "fullName": "XPENG GX",
       "category": "suv",
-      "tagline": "AI-powered electric SUV",
-      "description": "Our focus model: a five-seat electric SUV with XPENG Turing AI chips, 800 V fast charging and up to 702 km of CLTC range.",
+      "tagline": "The New Tech Flagship",
+      "description": "XPENG's new full-size six-seat flagship SUV, built on the SEPA 3.0 architecture, with range-extended and fully electric power.",
       "status": "available",
       "statusLabel": "",
-      "href": "/models/g7",
-      "image": "/brand/xpeng_models/Xpeng-G7-8.jpg",
-      "poster": "/brand/xpeng_models/Xpeng-G7-8.jpg",
+      "href": "/models/gx",
+      "image": "/models/gx/front.webp",
+      "poster": "/models/gx/color-white.webp",
       "highlights": [],
-      "featured": true
-    },
-    {
-      "id": "g9l",
-      "name": "G9L",
-      "fullName": "XPENG G9L",
-      "category": "suv",
-      "tagline": "Flagship SUV, now in Ghana",
-      "description": "Our flagship electric SUV for family and executive journeys, with refined comfort and confident highway range.",
-      "status": "available",
-      "statusLabel": "",
-      "href": "/models/g9l",
-      "image": "/brand/xpeng_models/XPENG_G9L_Arctic_White_Front.jpg",
-      "poster": "/brand/xpeng_models/XPENG_G9L_Arctic_White_Front.jpg",
-      "highlights": [
-        {
-          "label": "Range",
-          "value": "650 km"
-        },
-        {
-          "label": "Charging",
-          "value": "10 to 80% in 20 min"
-        },
-        {
-          "label": "Drive",
-          "value": "AWD"
-        }
-      ],
-      "featured": false
-    },
-    {
-      "id": "l03",
-      "name": "L03",
-      "fullName": "XPENG L03",
-      "category": "sedan",
-      "tagline": "Smart everyday electric",
-      "description": "A versatile electric model for city driving and weekend trips, with a modern cabin and efficient range.",
-      "status": "coming",
-      "statusLabel": "",
-      "href": "/models/l03",
-      "image": "/brand/xpeng_models/XPENG_L03_Space_Silver.jpg",
-      "poster": "/brand/xpeng_models/XPENG_L03_Space_Silver.jpg",
-      "highlights": [
-        {
-          "label": "Range",
-          "value": "520 km"
-        },
-        {
-          "label": "Charging",
-          "value": "Fast DC"
-        },
-        {
-          "label": "Drive",
-          "value": "RWD"
-        }
-      ],
-      "featured": false
-    },
-    {
-      "id": "x9",
-      "name": "X9",
-      "fullName": "XPENG X9",
-      "category": "mpv",
-      "tagline": "Space-first electric MPV",
-      "description": "A family MPV with flexible seating and generous luggage space for school runs, travel, and group journeys.",
-      "status": "inquiry",
-      "statusLabel": "",
-      "href": "/models/x9",
-      "image": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg",
-      "poster": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg",
-      "highlights": [
-        {
-          "label": "Seating",
-          "value": "6 to 7 seats"
-        },
-        {
-          "label": "Range",
-          "value": "580 km"
-        },
-        {
-          "label": "Drive",
-          "value": "AWD"
-        }
-      ],
-      "featured": false
-    },
-    {
-      "id": "p7-plus",
-      "name": "P7+",
-      "fullName": "XPENG P7+",
-      "category": "sedan",
-      "tagline": "Elevated electric sedan",
-      "description": "A refined sedan with extra presence and comfort for Accra evenings and longer coastal drives.",
-      "status": "coming",
-      "statusLabel": "",
-      "href": "/models/p7-plus",
-      "image": "/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg",
-      "poster": "/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg",
-      "highlights": [
-        {
-          "label": "Range",
-          "value": "620 km"
-        },
-        {
-          "label": "Charging",
-          "value": "Fast DC"
-        },
-        {
-          "label": "Drive",
-          "value": "RWD"
-        }
-      ],
-      "featured": false
+      "featured": true,
+      "variant": "1585 4WD Ultra Flagship REEV"
     },
     {
       "id": "g9",
       "name": "G9",
       "fullName": "XPENG G9",
       "category": "suv",
-      "tagline": "Premium electric SUV",
-      "description": "A premium SUV with a quiet cabin and strong presence, built for mixed city traffic and intercity routes.",
-      "status": "coming",
+      "tagline": "Flagship smart SUV",
+      "description": "The XPENG G9 is a flagship electric SUV with fast charging and advanced driver assistance.",
+      "status": "available",
       "statusLabel": "",
       "href": "/models/g9",
-      "image": "/brand/xpeng_models/XPENG_G9_Pearl_White_Front.jpg",
-      "poster": "/brand/xpeng_models/XPENG_G9_Pearl_White_Front.jpg",
-      "highlights": [
-        {
-          "label": "Range",
-          "value": "640 km"
-        },
-        {
-          "label": "Charging",
-          "value": "Fast DC"
-        },
-        {
-          "label": "Drive",
-          "value": "AWD"
-        }
-      ],
-      "featured": false
+      "image": "/models/g9/design-5.webp",
+      "poster": "/models/g9/color-arctic-white.webp",
+      "highlights": [],
+      "featured": false,
+      "variant": "680KM AWD Max"
+    },
+    {
+      "id": "g7",
+      "name": "G7",
+      "fullName": "XPENG G7",
+      "category": "suv",
+      "tagline": "AI-powered electric SUV",
+      "description": "A five-seat electric SUV with XPENG Turing AI chips, 800 V fast charging and up to 702 km of CLTC range.",
+      "status": "available",
+      "statusLabel": "",
+      "href": "/models/g7",
+      "image": "/models/g7/side.webp",
+      "poster": "/models/g7/color-starry-night-purple.webp",
+      "highlights": [],
+      "featured": false,
+      "variant": "1704 Max Flagship REEV"
     },
     {
       "id": "g6",
       "name": "G6",
       "fullName": "XPENG G6",
       "category": "suv",
-      "tagline": "Everyday electric SUV",
-      "description": "An agile electric SUV for Accra traffic and weekend escapes, with a modern cabin and confident handling.",
-      "status": "coming",
+      "tagline": "Sporty smart SUV",
+      "description": "The XPENG G6 is a sleek coupe-style electric SUV built for everyday driving.",
+      "status": "available",
       "statusLabel": "",
       "href": "/models/g6",
-      "image": "/brand/xpeng_models/XPENG_G6_Midnight_Blue_Front.jpg",
-      "poster": "/brand/xpeng_models/XPENG_G6_Midnight_Blue_Front.jpg",
-      "highlights": [
-        {
-          "label": "Range",
-          "value": "570 km"
-        },
-        {
-          "label": "Charging",
-          "value": "Fast DC"
-        },
-        {
-          "label": "Drive",
-          "value": "RWD or AWD"
-        }
-      ],
-      "featured": false
+      "image": "/models/g6/hero.webp",
+      "poster": "/models/g6/color-arctic-white.webp",
+      "highlights": [],
+      "featured": false,
+      "variant": "1704 Max Flagship REEV"
     },
     {
-      "id": "p7",
-      "name": "P7",
-      "fullName": "XPENG P7",
-      "category": "sedan",
-      "tagline": "Performance electric sedan",
-      "description": "A sleek performance sedan with expressive design and a calm cabin for city and highway driving.",
-      "status": "coming",
+      "id": "x9",
+      "name": "X9",
+      "fullName": "XPENG X9",
+      "category": "mpv",
+      "tagline": "The smart family MPV",
+      "description": "The XPENG X9 is a spacious electric MPV designed for families and business travel.",
+      "status": "available",
       "statusLabel": "",
-      "href": "/models/p7",
-      "image": "/brand/xpeng_models/XPENG_P7_Cosmic_Black.jpg",
-      "poster": "/brand/xpeng_models/XPENG_P7_Cosmic_Black.jpg",
-      "highlights": [
-        {
-          "label": "Range",
-          "value": "600 km"
-        },
-        {
-          "label": "Charging",
-          "value": "Fast DC"
-        },
-        {
-          "label": "Drive",
-          "value": "RWD"
-        }
-      ],
-      "featured": false
+      "href": "/models/x9",
+      "image": "/models/x9/hero.webp",
+      "poster": "/models/x9/color-arctic-white.webp",
+      "highlights": [],
+      "featured": false,
+      "variant": "1602 Max REEV"
+    },
+    {
+      "id": "p7-plus",
+      "name": "P7+",
+      "fullName": "XPENG P7+",
+      "category": "sedan",
+      "tagline": "The smart sedan",
+      "description": "The XPENG P7+ is a smart electric sedan with a low, sporty profile.",
+      "status": "available",
+      "statusLabel": "",
+      "href": "/models/p7-plus",
+      "image": "/models/p7-plus/charging.webp",
+      "poster": "/models/p7-plus/color-side.webp",
+      "highlights": [],
+      "featured": false,
+      "variant": "1550 Max Flagship REEV"
     }
   ]
 }

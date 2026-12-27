@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 export default function TestDrivePage() {
   return (
-    <div className="pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <div className="pt-6 pb-10 sm:pt-8 sm:pb-11">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>

@@ -1,12 +1,9 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { site } from "@/lib/data";
 
 /** Floating WhatsApp CTA — number from site.json */
 export function WhatsAppButton() {
-  const pathname = usePathname();
-  const aboveModelBar = /^\/models\/[^/]+$/.test(pathname);
   const number = site.whatsapp.replace(/[^\d]/g, "");
   const href =
     number.length > 0
@@ -18,12 +15,7 @@ export function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={[
-        "fixed right-[max(1.25rem,env(safe-area-inset-right))] z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",
-        aboveModelBar
-          ? "bottom-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:bottom-[max(1.25rem,env(safe-area-inset-bottom))]"
-          : "bottom-[max(1.25rem,env(safe-area-inset-bottom))]",
-      ].join(" ")}
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
       aria-label="Chat on WhatsApp"
     >
       <svg

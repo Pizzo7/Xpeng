@@ -1,37 +1,12 @@
-"use client";
-
-import { m } from "framer-motion";
-import type { ReactNode } from "react";
-import { staggerContainer } from "@/lib/motion";
+import { createElement, type ReactNode } from "react";
 
 interface StaggerProps {
   children: ReactNode;
   className?: string;
-  once?: boolean;
   as?: "div" | "ul" | "ol" | "section" | "dl" | "tbody";
 }
 
-/**
- * Parent wrapper that staggers child StaggerItem animations by 0.12s.
- * Put StaggerItem around each card or list row.
- */
-export function Stagger({
-  children,
-  className,
-  once = true,
-  as = "div",
-}: StaggerProps) {
-  const Tag = m[as];
-
-  return (
-    <Tag
-      className={className}
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount: 0.2 }}
-    >
-      {children}
-    </Tag>
-  );
+/** Wrapper for a group of StaggerItem cards. Each item slides in by itself. */
+export function Stagger({ children, className, as = "div" }: StaggerProps) {
+  return createElement(as, { className }, children);
 }

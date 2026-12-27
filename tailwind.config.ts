@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
 
+/** Lets classes like text-mist/70 work with CSS variable colours. */
+const withAlpha = (name: string) =>
+  `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,27 +14,27 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "var(--ink)",
-          soft: "var(--ink-soft)",
-          muted: "var(--ink-muted)",
+          DEFAULT: withAlpha("--ink"),
+          soft: withAlpha("--ink-soft"),
+          muted: withAlpha("--ink-muted"),
         },
         mist: {
-          DEFAULT: "var(--mist)",
-          dim: "var(--mist-dim)",
-          soft: "var(--mist-soft)",
+          DEFAULT: withAlpha("--mist"),
+          dim: withAlpha("--mist-dim"),
+          soft: withAlpha("--mist-soft"),
         },
         silver: {
-          DEFAULT: "var(--silver)",
-          bright: "var(--silver-bright)",
-          dark: "var(--silver-dark)",
+          DEFAULT: withAlpha("--silver"),
+          bright: withAlpha("--silver-bright"),
+          dark: withAlpha("--silver-dark"),
         },
         gold: {
-          DEFAULT: "var(--gold)",
-          soft: "var(--gold-soft)",
-          dim: "var(--gold-dim)",
+          DEFAULT: withAlpha("--gold"),
+          soft: withAlpha("--gold-soft"),
+          dim: withAlpha("--gold-dim"),
         },
-        "on-gold": "var(--on-gold)",
-        "surface-hover": "var(--surface-hover)",
+        "on-gold": withAlpha("--on-gold"),
+        "surface-hover": withAlpha("--surface-hover"),
       },
       fontFamily: {
         display: ["var(--font-figtree)", "system-ui", "sans-serif"],

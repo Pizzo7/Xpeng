@@ -1,0 +1,410 @@
+{
+ "id": "p7-plus",
+ "name": "P7+",
+ "fullName": "XPENG P7+",
+ "trim": "1550 Max Flagship REEV",
+ "tagline": "Luxury fastback sedan",
+ "hero": {
+  "image": "hero-film",
+  "video": "hero-film.mp4"
+ },
+ "stats": [
+  {
+   "value": "1,550 km",
+   "label": "Combined range, REEV (CLTC)"
+  },
+  {
+   "value": "6.2 s",
+   "label": "0 to 100 km/h, electric"
+  },
+  {
+   "value": "12 min",
+   "label": "10 to 80% charge"
+  }
+ ],
+ "studio": {
+  "title": "Low, long and elegant",
+  "body": "Sports car proportions with the space of a large sedan.",
+  "colors": [
+   {
+    "name": "Silver Frost",
+    "image": "silver-frost",
+    "hex": [
+     "#a9adb4"
+    ]
+   },
+   {
+    "name": "Arctic White",
+    "image": "arctic-white",
+    "hex": [
+     "#f3f4f5"
+    ]
+   },
+   {
+    "name": "Graphite Gray",
+    "image": "graphite-gray",
+    "hex": [
+     "#596066"
+    ]
+   },
+   {
+    "name": "Midnight Black",
+    "image": "midnight-black",
+    "hex": [
+     "#14171d"
+    ]
+   }
+  ],
+  "size": {
+   "length": "5,071 mm",
+   "height": "1,512 mm",
+   "wheelbase": "3,000 mm",
+   "carTop": 20.1
+  }
+ },
+ "chapters": [
+  {
+   "id": "design",
+   "nav": "Design",
+   "title": "A fastback in every sense",
+   "body": "One long, flowing roofline, full-width lights and a double-bladed rear spoiler.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Made to be looked at",
+     "items": [
+      {
+       "title": "A silhouette that flows",
+       "body": "The roof runs in one line from the windscreen to the tail.",
+       "image": "side"
+      },
+      {
+       "title": "At ease anywhere",
+       "body": "Refined enough for the city, relaxed enough for Sunday.",
+       "image": "street"
+      },
+      {
+       "title": "In any season",
+       "body": "Steady and sure when the weather turns.",
+       "image": "hero"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "nav": "Interior",
+   "title": "A calm place above the road",
+   "body": "Soft shapes and warm light, inspired by clouds.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Cloudscape cabin",
+     "body": "Materials, light and form in quiet harmony.",
+     "image": "cabin-3"
+    },
+    {
+     "type": "interior",
+     "title": "Two interiors, one calm mood",
+     "options": [
+      {
+       "name": "Light Grey",
+       "image": "interior-light-grey",
+       "hex": [
+        "#c4c8ce"
+       ]
+      },
+      {
+       "name": "Dark Grey",
+       "image": "interior-dark-grey",
+       "hex": [
+        "#33363b"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "Rest as you ride",
+     "items": [
+      {
+       "title": "Massage, air and heat",
+       "body": "Seats that ease your back, cool you down or warm you up. Watch how it works.",
+       "image": "film-seats",
+       "video": "film-seats.mp4"
+      },
+      {
+       "title": "Reclining rear seats",
+       "body": "Lean back and enjoy the view through the roof.",
+       "image": "film-recline",
+       "video": "film-recline.mp4"
+      },
+      {
+       "title": "A quiet nap",
+       "body": "Active noise reduction brings the cabin down to 26 dB.",
+       "image": "recline"
+      }
+     ]
+    },
+    {
+     "type": "accordion",
+     "title": "Space you did not expect",
+     "items": [
+      {
+       "title": "Stretch out in the back",
+       "body": "A wide rear seat with generous legroom.",
+       "image": "rear-seats",
+       "label": "REAR"
+      },
+      {
+       "title": "573 litres, or 1,931",
+       "body": "Fold the rear seats for a very large load area.",
+       "image": "trunk",
+       "label": "BOOT"
+      },
+      {
+       "title": "Streaming mirror",
+       "body": "A clear view behind, whatever you carry.",
+       "image": "mirror",
+       "label": "MIRROR"
+      },
+      {
+       "title": "8.8-inch driver display",
+       "body": "The essentials, right behind the wheel.",
+       "image": "cluster",
+       "label": "DISPLAY"
+      },
+      {
+       "title": "Everything in reach",
+       "body": "A 15.6-inch centre screen and a wide, open dashboard.",
+       "image": "wheel",
+       "label": "COCKPIT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "nav": "Technology",
+   "title": "Smart in every moment",
+   "body": "XOS learns your routines, and assistance features share the work of driving.",
+   "blocks": [
+    {
+     "type": "rail",
+     "title": "One system, many moods",
+     "items": [
+      {
+       "title": "XOS cockpit",
+       "body": "Quick updates, and a voice assistant that works offline too.",
+       "image": "xos"
+      },
+      {
+       "title": "Pet Mode",
+       "body": "Keeps your companion comfortable while you step out.",
+       "image": "pet"
+      },
+      {
+       "title": "Clear 15.6-inch screen",
+       "body": "Simple menus and sharp graphics.",
+       "image": "screen"
+      },
+      {
+       "title": "XPILOT ASSIST",
+       "body": "A 750 TOPS chip and 27 sensors support driving and parking.",
+       "image": "sensors"
+      },
+      {
+       "title": "Help on the road",
+       "body": "Cruise, lane centring and lane change assistance.",
+       "image": "assist"
+      },
+      {
+       "title": "Parking made easy",
+       "body": "Automatic parking, or guide the car in from your phone.",
+       "image": "auto-park"
+      }
+     ],
+     "body": "Modes for driving, resting and even your dog."
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "nav": "Performance",
+   "title": "Go further on every stop",
+   "body": "Choose pure electric calm on daily trips, with extended range for the long ones.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "800V ultra-fast charging",
+     "body": "Silicon carbide technology takes the battery from 10 to 80% in about 12 minutes.",
+     "image": "charging",
+     "stats": [
+      {
+       "value": "1,550 km",
+       "label": "Combined range (CLTC)"
+      },
+      {
+       "value": "430 km",
+       "label": "Pure electric range (CLTC)"
+      },
+      {
+       "value": "446 kW",
+       "label": "Maximum DC charging"
+      },
+      {
+       "value": "6.2 s",
+       "label": "0 to 100 km/h, electric"
+      }
+     ]
+    },
+    {
+     "type": "rail",
+     "title": "Power for every plan",
+     "items": [
+      {
+       "title": "Electric every day",
+       "body": "Up to 430 km on battery power alone (CLTC).",
+       "image": "street"
+      },
+      {
+       "title": "Extended for long trips",
+       "body": "Up to 1,550 km combined with the range extender (CLTC).",
+       "image": "hero"
+      },
+      {
+       "title": "Quick when you need it",
+       "body": "The electric version goes from 0 to 100 km/h in 6.2 seconds.",
+       "image": "side"
+      },
+      {
+       "title": "Bring the bikes",
+       "body": "An electric rear hitch is ready for a carrier.",
+       "image": "hitch"
+      }
+     ],
+     "body": "Short trips or long ones, one car covers both."
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "nav": "Safety",
+   "title": "Built around you",
+   "body": "A steel cage, seven airbags and a battery tested again and again.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "A strong shell",
+     "body": "2000 MPa steel guards the cabin.",
+     "image": "chassis",
+     "tone": "dark"
+    },
+    {
+     "type": "facts",
+     "title": "Protection as standard",
+     "items": [
+      {
+       "title": "7 airbags",
+       "body": "For front and rear passengers."
+      },
+      {
+       "title": "37 battery standards",
+       "body": "Cells and the full pack are tested to each one."
+      },
+      {
+       "title": "27 sensors",
+       "body": "A constant view around the car."
+      },
+      {
+       "title": "Automatic parking",
+       "body": "With control from your phone."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "title": "Size",
+   "rows": [
+    {
+     "label": "Length x width x height",
+     "value": "5,071 x 1,937 x 1,512 mm"
+    },
+    {
+     "label": "Wheelbase",
+     "value": "3,000 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5"
+    },
+    {
+     "label": "Boot space",
+     "value": "573 L (1,931 L seats folded)"
+    },
+    {
+     "label": "Wheels",
+     "value": "20 inch"
+    }
+   ]
+  },
+  {
+   "title": "Range-extended version",
+   "rows": [
+    {
+     "label": "Combined range (CLTC)",
+     "value": "Up to 1,550 km"
+    },
+    {
+     "label": "Pure electric range (CLTC)",
+     "value": "Up to 430 km"
+    }
+   ]
+  },
+  {
+   "title": "Electric version, RWD",
+   "rows": [
+    {
+     "label": "0 to 100 km/h",
+     "value": "6.2 s"
+    },
+    {
+     "label": "DC charging",
+     "value": "446 kW (10 to 80% in 12 min)"
+    }
+   ]
+  },
+  {
+   "title": "Cabin",
+   "rows": [
+    {
+     "label": "Driver display",
+     "value": "8.8 inch"
+    },
+    {
+     "label": "Centre screen",
+     "value": "15.6 inch"
+    },
+    {
+     "label": "Airbags",
+     "value": "7 as standard"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "image": "side"
+ },
+ "footnotes": [
+  "Figures are published manufacturer data and are not yet confirmed for Ghana. Equipment, trims and availability are confirmed by our team.",
+  "Acceleration and charging figures are for the published global electric P7+. The range-extended trim planned for Ghana will differ.",
+  "Range, charging time and performance come from the manufacturer's own testing. Real results change with driving style, load, temperature, road and charger.",
+  "XPILOT ASSIST and parking functions are driver assistance. The driver must stay alert and in control at all times. Availability depends on local approval.",
+  "Pictures and films show international versions. Colours, wheels and equipment may differ for Ghana."
+ ]
+}

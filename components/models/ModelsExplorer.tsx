@@ -1,103 +1,87 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AnimatePresence, m } from "framer-motion";
+import { useState } from "react";
 import { ModelCard } from "@/components/models/ModelCard";
-import { Stagger, StaggerItem } from "@/components/motion";
+import { SlideIn } from "@/components/motion";
 import { models } from "@/lib/data";
-import { durations, easeOut } from "@/lib/motion";
 import { moveTabIndex } from "@/lib/keyboard";
+import { sideFor } from "@/lib/slide";
 
-/**
- * Category filter + animated model grid.
- * Hover states live on each ModelCard.
- */
+const inCategory = (id: string) =>
+  id === "all" ? models.models : models.models.filter((model) => model.category === id);
+
+/** Title, body type filter and the model cards. */
 export function ModelsExplorer() {
-  const categoryParam = useSearchParams().get("category");
+  const wanted = useSearchParams().get("category");
   const [active, setActive] = useState(
-    categoryParam && models.categories.some((c) => c.id === categoryParam)
-      ? categoryParam
-      : "all",
+    models.categories.some((category) => category.id === wanted) && wanted ? wanted : "all",
   );
 
-  const filtered = useMemo(() => {
-    if (active === "all") return models.models;
-    return models.models.filter((m) => m.category === active);
-  }, [active]);
+  const [lead, ...rest] = inCategory(active);
 
   return (
     <div>
-      <div
-        className="flex flex-wrap gap-2"
-        role="tablist"
-        aria-label="Model categories"
-      >
-        {models.categories.map((cat, index) => {
-          const selected = active === cat.id;
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SlideIn from="left">
+          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">Find the one for you</h2>
+          <p className="mt-2 text-[15px] text-[#0e0e0c]/65">Six electric models, from a compact coupe SUV to a seven-seat family car.</p>
+        </SlideIn>
+        <SlideIn from="right">
+          <div role="tablist" aria-label="Body type" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
+            {models.categories.map((category, index) => {
+              const selected = category.id === active;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(category.id)}
+                  onKeyDown={(event) => {
+                    const next = moveTabIndex(event.key, index, models.categories.length);
+                    const target = next === null ? undefined : models.categories[next];
+                    if (next === null || !target) return;
+                    event.preventDefault();
+                    setActive(target.id);
+                    event.currentTarget.parentElement
+                      ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+                      [next]?.focus();
+                  }}
+                  className={[
+                    "h-10 shrink-0 rounded-[2px] border px-5 text-[13px] font-semibold transition-colors",
+                    selected
+                      ? "border-[#0e0e0c] bg-[#0e0e0c] text-white"
+                      : "border-black/15 bg-white text-mist hover:border-[#0e0e0c]",
+                  ].join(" ")}
+                >
+                  {category.label}
+                  <span className={`ml-1.5 font-normal ${selected ? "text-white/70" : "text-[#0e0e0c]/50"}`}>{inCategory(category.id).length}</span>
+                </button>
+              );
+            })}
+          </div>
+        </SlideIn>
+      </div>
+
+      <div key={active} className="mt-6 grid gap-5 sm:mt-7 md:grid-cols-6">
+        {lead ? (
+          <SlideIn from="left" className="md:col-span-6">
+            <ModelCard model={lead} wide />
+          </SlideIn>
+        ) : null}
+        {rest.map((model, index) => {
+          // Five cards sit as two large and three smaller. Three fill one row.
+          const large = rest.length === 5 && index < 2;
+          const from = large ? sideFor(index, 2) : sideFor(rest.length === 5 ? index - 2 : index, 3);
           return (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setActive(cat.id)}
-              onKeyDown={(event) => {
-                const next = moveTabIndex(
-                  event.key,
-                  index,
-                  models.categories.length,
-                );
-                if (next === null) return;
-                event.preventDefault();
-                const nextCat = models.categories[next];
-                if (!nextCat) return;
-                setActive(nextCat.id);
-                const tabs =
-                  event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
-                    '[role="tab"]',
-                  );
-                tabs?.[next]?.focus();
-              }}
-              className={[
-                "cursor-pointer rounded-sm border px-4 py-2 text-sm tracking-wide transition-all duration-300",
-                selected
-                  ? "border-mist bg-mist/10 text-mist"
-                  : "border-transparent text-mist-dim hover:border-mist hover:text-mist",
-              ].join(" ")}
-            >
-              {cat.label}
-            </button>
+            <SlideIn key={model.id} from={from} className={large ? "md:col-span-3" : "md:col-span-3 lg:col-span-2"}>
+              <ModelCard model={model} />
+            </SlideIn>
           );
         })}
       </div>
-
-      <AnimatePresence mode="wait">
-        <m.div
-          key={active}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: durations.fast, ease: easeOut }}
-          className="mt-8"
-        >
-          <Stagger className="grid gap-6 sm:grid-cols-2">
-            {filtered.map((model, index) => (
-              <StaggerItem
-                key={model.id}
-                direction={index % 2 === 0 ? "left" : "right"}
-              >
-                <ModelCard model={model} />
-              </StaggerItem>
-            ))}
-          </Stagger>
-          {filtered.length === 0 ? (
-            <p className="text-mist-dim text-sm">
-              No models in this category yet.
-            </p>
-          ) : null}
-        </m.div>
-      </AnimatePresence>
     </div>
   );
 }

@@ -1,10 +1,11 @@
-import { pageMetadata } from "@/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion";
+import { Stats } from "@/components/info/Blocks";
+import { CtaBand, InfoHero, Notes, PhotoCards, Section, SectionIntro, Split } from "@/components/info/Parts";
+import { SlideIn } from "@/components/motion/SlideIn";
 import { models, site } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
+import { sideFor } from "@/lib/slide";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -12,203 +13,115 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-const CATEGORY_COPY: Record<string, { title: string; description: string }> = {
-  suv: {
-    title: "SUVs",
-    description:
-      "Space, presence, and highway confidence for family trips and executive travel across Ghana.",
-  },
-  sedan: {
-    title: "Sedans",
-    description:
-      "Refined electric sedans with a calm cabin and responsive drive for city and intercity roads.",
-  },
-  mpv: {
-    title: "MPVs",
-    description:
-      "People-first layouts for larger households, hospitality, and flexible everyday journeys.",
-  },
-};
-
-const PILLARS = [
-  {
-    title: "Test drives",
-    body: "Book a drive in Accra, Kumasi, or another major city and feel XPENG on Ghana’s roads.",
-    href: "/test-drive",
-  },
-  {
-    title: "Showrooms",
-    body: "Visit our experience centres for walkthroughs, charging advice, and ownership support.",
-    href: "/showrooms",
-  },
-  {
-    title: "Charging",
-    body: "Home wallboxes and partner public chargers. We help you choose the right setup.",
-    href: "/charging-points",
-  },
-  {
-    title: "Ownership",
-    body: "Warranty, service, and guidance that stay with you after delivery.",
-    href: "/ownership",
-  },
-];
+/** XPENG company facts from xpeng.com/brand, checked 27 December 2026. */
+const milestones = [
+  ["2014", "XPENG is founded on the belief that technology can change how we move."],
+  ["2018", "The first production car, the G3, reaches customers."],
+  ["2020", "XPENG lists in New York and sends its first cars to Europe."],
+  ["2023", "A long-term partnership with Volkswagen Group begins."],
+  ["2025", "The one-millionth XPENG leaves the production line."],
+  ["2026", "Global sales pass 1.2 million cars."],
+] as const;
 
 export default function AboutPage() {
-  const categories = models.categories.filter((c) => c.id !== "all");
-  const lineup = models.models;
+  const [first, ...rest] = site.about.body.split("\n\n");
 
   return (
-    <div className="pt-8 pb-12 sm:pt-10 sm:pb-16">
-      <Container>
-        <Reveal direction="left">
-          <SectionHeading
-            title={site.about.headline}
-            description={site.distributorWording}
-            className="max-w-4xl"
-          />
-        </Reveal>
-        <Reveal direction="right" delay={0.08}>
-          <p className="mt-6 max-w-4xl text-lg leading-relaxed whitespace-pre-line text-mist-dim">
-            {site.about.body}
-          </p>
-        </Reveal>
+    <div className="bg-white">
+      <InfoHero
+        title={site.about.headline}
+        body={`${site.distributorWording}.`}
+        media={{ image: "/models/gx/range" }}
+        actions={[
+          { href: "/models", label: "Explore models" },
+          { href: "/showrooms", label: "Visit a showroom" },
+        ]}
+      />
 
-        <Reveal direction="left" className="mt-12">
-          <SectionHeading
-            title="Vehicle types for every journey"
-            description="The XPENG Ghana lineup covers SUVs, sedans, and MPVs, so you can match the car to how you drive."
-            className="max-w-4xl mb-8"
-          />
-        </Reveal>
-        <Stagger className="grid gap-5 md:grid-cols-3">
-          {categories.map((category, index) => {
-            const copy = CATEGORY_COPY[category.id];
-            const count = lineup.filter((m) => m.category === category.id).length;
-            return (
-              <StaggerItem
-                key={category.id}
-                direction={index % 2 === 0 ? "left" : "right"}
-              >
-                <TiltCard
-                  as="article"
-                  className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8"
-                >
-                  <p className="text-xs uppercase tracking-brand text-mist">
-                    {count} model{count === 1 ? "" : "s"}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl text-mist">
-                    {copy?.title ?? category.label}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-mist-dim">
-                    {copy?.description}
-                  </p>
-                  <Link
-                    href={`/models?category=${category.id}`}
-                    className="mt-5 inline-block cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
-                  >
-                    View {category.label} →
-                  </Link>
-                </TiltCard>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-
-        <Reveal direction="left" className="mt-16">
-          <SectionHeading
-            title="The XPENG Ghana lineup"
-            description="Explore every model we offer. Specs, availability, and test drives are confirmed with our team."
-            className="max-w-4xl mb-8"
-          />
-        </Reveal>
-        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {lineup.map((model, index) => (
-            <StaggerItem
-              key={model.id}
-              direction={index % 2 === 0 ? "left" : "right"}
-            >
-              <TiltCard
-                as="article"
-                className="flex h-full flex-col border border-transparent bg-ink-soft p-5 transition-colors hover:border-mist sm:p-6"
-              >
-                <p className="text-xs uppercase tracking-brand text-mist">
-                  {model.category.toUpperCase()}
-                </p>
-                <h3 className="mt-2 font-display text-xl text-mist sm:text-2xl">
-                  {model.fullName}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-dim">
-                  {model.tagline}
-                </p>
-                <Link
-                  href={model.href}
-                  className="mt-4 inline-block cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
-                >
-                  Explore {model.name} →
-                </Link>
-              </TiltCard>
-            </StaggerItem>
+      <Section>
+        <Split image="/models/g9/arrival" title="A local team you can rely on">
+          <p>{first}</p>
+        </Split>
+      </Section>
+      <Section joined>
+        <Split image="/models/gx/adventure" title="Close to home, across Ghana" flip>
+          {rest.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}
-        </Stagger>
+        </Split>
+      </Section>
 
-        <Reveal direction="left" className="mt-16">
-          <SectionHeading
-            title="How we support you"
-            description="From first visit to everyday ownership. Local help, clear advice, and a team close by."
-            className="max-w-4xl mb-8"
+      <section className="section-gap overflow-hidden bg-[#0e0e0c] text-white">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+          <SlideIn from="left" className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl sm:text-[42px] sm:leading-tight">Part of a global company</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/70">
+              XPENG designs its own cars, chips and software, and wants to be a technology company people trust.
+            </p>
+          </SlideIn>
+          <Stats
+            className="mx-auto mt-8 max-w-4xl"
+            items={[
+              { value: "79", label: "Countries and regions" },
+              { value: "1,200+", label: "Stores" },
+              { value: "8", label: "Research centres" },
+              { value: "6", label: "Factories" },
+            ]}
           />
-        </Reveal>
-        <Stagger className="grid gap-5 sm:grid-cols-2">
-          {PILLARS.map((pillar, index) => (
-            <StaggerItem
-              key={pillar.title}
-              direction={index % 2 === 0 ? "left" : "right"}
-            >
-              <TiltCard
-                as="article"
-                className="h-full border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist"
-              >
-                <h3 className="font-display text-2xl text-mist">{pillar.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-mist-dim">
-                  {pillar.body}
-                </p>
-                <Link
-                  href={pillar.href}
-                  className="mt-4 inline-block cursor-pointer text-sm text-mist underline-offset-4 hover:underline"
-                >
-                  Learn more →
-                </Link>
-              </TiltCard>
-            </StaggerItem>
-          ))}
-        </Stagger>
+          <ol className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-6 lg:gap-x-6">
+            {milestones.map(([year, text], index) => (
+              <SlideIn as="li" key={year} from={sideFor(index, 6)} delay={index * 0.05}>
+                <div className="relative border-t border-white/25 pt-4">
+                  <span aria-hidden className="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-[#9cc83c]" />
+                  <h3 className="font-display text-2xl font-semibold">{year}</h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-white/70">{text}</p>
+                </div>
+              </SlideIn>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        <Reveal direction="right" className="mt-16">
-          <TiltCard className="border border-transparent bg-ink-soft p-6 transition-colors hover:border-mist sm:p-8">
-            <h3 className="font-display text-2xl text-mist sm:text-3xl">
-              Serving customers across Ghana
-            </h3>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-mist-dim sm:text-base">
-              {site.ghanaNotes.roads} {site.ghanaNotes.charging}
-            </p>
-            <p className="mt-5 text-xs uppercase tracking-brand text-mist">
-              Cities we support
-            </p>
-            <p className="mt-2 text-mist">{site.cities.join(" · ")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/models" variant="gold">
-                Explore models
-              </Button>
-              <Button href="/test-drive" variant="secondary">
-                Book a Test Drive
-              </Button>
-              <Button href="/contact" variant="ghost">
-                Contact
-              </Button>
-            </div>
-          </TiltCard>
-        </Reveal>
-      </Container>
+      <Section>
+        <SectionIntro title="Find the right XPENG" body="SUVs, a sedan and a seven-seat family car. Our team confirms equipment and availability for Ghana." />
+        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-x-8">
+          {models.models.map((model, index) => (
+            <SlideIn key={model.id} from={sideFor(index, 3)}>
+              <Link href={model.href} className="group block text-center">
+                <Image src={`/models/finder/${model.id}.webp`} alt="" width={1800} height={605} quality={85} sizes="(min-width: 1024px) 420px, 50vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-105" />
+                <span className="mt-3 block text-lg font-semibold text-mist">{model.name}</span>
+                <span className="mt-0.5 block text-[13px] text-[#0e0e0c]/65">{model.tagline}</span>
+              </Link>
+            </SlideIn>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="soft">
+        <SectionIntro title="How we look after you" body={`${site.ghanaNotes.roads} ${site.ghanaNotes.charging}`} />
+        <div className="mt-7">
+          <PhotoCards
+            columns={4}
+            items={[
+              { title: "Test drives", body: "Drive an XPENG on Ghana's roads before you decide.", image: "/models/g9/drive", action: { href: "/test-drive", label: "Book" } },
+              { title: "Showrooms", body: "See the cars and ask your questions in person.", image: "/models/g9/design-5", action: { href: "/showrooms", label: "Find one" } },
+              { title: "Charging", body: "Help to choose the right setup for your home.", image: "/models/gx/kunpeng-1", action: { href: "/charging-points", label: "Learn more" } },
+              { title: "Ownership", body: "Warranty, service and advice after delivery.", image: "/models/g7/family", action: { href: "/ownership", label: "Learn more" } },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Come and meet us"
+        body={`Visit the team in ${site.cities.slice(0, -1).join(", ")} or ${site.cities.at(-1)}.`}
+        image="/models/gx/rear"
+        actions={[
+          { href: "/test-drive", label: "Book a Test Drive" },
+          { href: "/contact", label: "Contact us" },
+        ]}
+      />
+      <Notes items={["Company figures: xpeng.com, December 2026."]} />
     </div>
   );
 }

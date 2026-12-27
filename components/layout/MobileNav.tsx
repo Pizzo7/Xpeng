@@ -9,8 +9,7 @@ import {
   isActivePath,
   isGroupActive,
   primaryNav,
-  type NavGroup,
-} from "@/lib/nav";
+  type NavGroup, externalProps } from "@/lib/nav";
 import { durations, easeOut, pressPresets, transitions } from "@/lib/motion";
 
 interface MobileNavProps {
@@ -69,6 +68,7 @@ function MobileAccordion({
                   <Link
                     key={`${link.href}-${link.label}`}
                     href={link.href}
+                    {...externalProps(link.href)}
                     onClick={onClose}
                     className={[
                       "block cursor-pointer rounded px-3 py-2.5 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",

@@ -25,7 +25,7 @@ export function TestDrivePreview() {
             </div>
           </Reveal>
           <Reveal delay={0.1} direction="right">
-            <TiltCard className="space-y-4 border border-transparent bg-ink p-6 transition-colors hover:border-mist">
+            <TiltCard className="space-y-4 border border-transparent bg-ink p-6 transition-colors">
               <p className="text-sm text-mist-dim">
                 Call {site.phone} · WhatsApp {site.whatsapp}
               </p>

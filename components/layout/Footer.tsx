@@ -1,21 +1,8 @@
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/motion";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { site } from "@/lib/data";
-import { telHref } from "@/lib/format";
-
-const footerLinks = [
-  { href: "/models", label: "Models" },
-  { href: "/charging-points", label: "Charging points" },
-  { href: "/news", label: "News" },
-  { href: "/services", label: "Services" },
-  { href: "/test-drive", label: "Test Drive" },
-  { href: "/showrooms", label: "Showrooms" },
-  { href: "/ownership", label: "Ownership" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+import { CurrentYear } from "@/components/layout/CurrentYear";
+import { models, site } from "@/lib/data";
+import { externalProps, technologyLinks } from "@/lib/nav";
 
 const legalLinks = [
   { href: "/privacy", label: "Privacy Policy" },
@@ -86,140 +73,145 @@ const socialLabels: Record<string, string> = {
   whatsapp: "WhatsApp",
 };
 
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+
 function FooterLink({
   href,
   children,
-  external = false,
 }: {
   href: string;
   children: React.ReactNode;
-  external?: boolean;
 }) {
-  const className =
-    "group relative inline-block cursor-pointer rounded-sm py-0.5 text-sm text-white/70 transition-colors duration-200 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-
-  const underline = (
-    <span
-      aria-hidden
-      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
-    />
-  );
-
-  if (external) {
-    return (
-      <a href={href} className={className}>
-        {children}
-        {underline}
-      </a>
-    );
-  }
-
   return (
-    <Link href={href} className={className}>
+    <Link
+      href={href}
+      {...externalProps(href)}
+      className={`inline-block rounded-sm text-sm leading-6 text-white/65 transition-colors duration-200 hover:text-white ${focusRing}`}
+    >
       {children}
-      {underline}
     </Link>
   );
 }
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const buildYear = new Date().getFullYear();
+  const socials: [string, string][] = [
+    ...Object.entries(site.socials),
+    ["whatsapp", `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`],
+  ];
+  const columns: { title: string; links: { href: string; label: string }[] }[] =
+    [
+      {
+        title: "Models",
+        links: models.models.map((model) => ({
+          href: model.href,
+          label: model.name,
+        })),
+      },
+      { title: "Technology", links: technologyLinks },
+      {
+        title: "Discover",
+        links: [
+          { href: "/about", label: "About XPENG" },
+          { href: "https://www.xpeng.com/news", label: "News" },
+          { href: "/showrooms", label: "Showrooms" },
+          { href: "/ownership", label: "Ownership" },
+          { href: "https://ir.xiaopeng.com", label: "Investor Relations" },
+          { href: "https://www.xpeng.com/esg", label: "ESG Report" },
+        ],
+      },
+      {
+        title: "Services",
+        links: [
+          { href: "/services", label: "Service" },
+          { href: "/charging-points", label: "Charging" },
+          { href: "/#xpeng-app", label: "XPENG App" },
+          { href: "https://www.xpeng.com/user-manual", label: "User Manual" },
+          { href: "https://tis.xpeng.com/#/home", label: "Repair Manual" },
+          { href: "/test-drive", label: "Book a Test Drive" },
+          { href: "/contact", label: "Contact Us" },
+        ],
+      },
+    ];
 
   return (
-    <footer className="bg-[#0e0e0e] text-white">
-      <Container className="py-14 sm:py-16">
-        <Reveal>
-          <div className="grid gap-10 md:grid-cols-3">
-            <div className="space-y-4">
-              <BrandLogo tone="light" />
-              <p className="text-sm text-white/70 leading-relaxed">
-                {site.distributorWording}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs uppercase tracking-brand text-white/50 mb-4">
-                Explore
-              </p>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                {footerLinks.map((link) => (
-                  <li key={link.href}>
-                    <FooterLink href={link.href}>{link.label}</FooterLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <p className="text-xs uppercase tracking-brand text-white/50 mb-4">
-                Contact
-              </p>
-              <ul className="space-y-2.5">
-                <li>
-                  <FooterLink href={telHref(site.phone)} external>
-                    {site.phone}
-                  </FooterLink>
-                </li>
-                <li>
-                  <FooterLink href={`mailto:${site.email}`} external>
-                    {site.email}
-                  </FooterLink>
-                </li>
-                <li className="text-sm text-white/70">WhatsApp {site.whatsapp}</li>
-              </ul>
-              <div className="flex flex-wrap gap-x-5 gap-y-3 pt-2">
-                {[
-                  ...Object.entries(site.socials),
-                  [
-                    "whatsapp",
-                    `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`,
-                  ] as [string, string],
-                ].map(([name, url]) => (
+    <footer className="bg-[#0e0e0c] text-white">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <div className="grid gap-10 py-10 lg:grid-cols-[300px_1fr] lg:gap-20 lg:py-12">
+          <div>
+            <Link
+              href="/"
+              aria-label={`${site.companyName} home`}
+              className={`inline-block rounded-sm ${focusRing}`}
+            >
+              <BrandLogo tone="light" className="relative -ml-1 h-[52px] w-[156px]" />
+            </Link>
+            <p className="mt-4 max-w-[280px] text-sm leading-6 text-white/65">
+              {site.distributorWording}.
+            </p>
+            <Link
+              href="/test-drive"
+              className={`mt-5 inline-flex h-10 items-center rounded-[3px] bg-white px-6 text-xs font-semibold text-[#0e0e0c] transition-colors hover:bg-[#a9cc63] ${focusRing}`}
+            >
+              Book a Test Drive
+            </Link>
+            <ul className="mt-6 flex gap-2.5">
+              {socials.map(([name, url]) => (
+                <li key={name}>
                   <a
-                    key={name}
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative inline-flex cursor-pointer items-center gap-1.5 py-0.5 text-sm text-white/70 transition-colors duration-200 ease-out hover:text-white"
-                    aria-label={name}
+                    aria-label={socialLabels[name] ?? name}
+                    className={`flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] transition-colors hover:bg-white/20 ${focusRing}`}
                   >
                     <SocialIcon name={name} />
-                    {socialLabels[name] ?? name}
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
-                    />
                   </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-white/50">
-              © {year} {site.companyName}. All rights reserved.
-            </p>
-            <ul className="flex gap-5">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group relative inline-block cursor-pointer py-0.5 text-xs text-white/50 transition-colors duration-200 ease-out hover:text-white"
-                  >
-                    {link.label}
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
-                    />
-                  </Link>
                 </li>
               ))}
             </ul>
           </div>
-        </Reveal>
-      </Container>
+
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4"
+          >
+            {columns.map((column) => (
+              <div key={column.title}>
+                <h2 className="text-sm font-semibold text-white">
+                  {column.title}
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <FooterLink href={link.href}>{link.label}</FooterLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-white/10 pb-24 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:gap-8 sm:pb-8 sm:pr-20">
+          <p>
+            © <CurrentYear buildYear={buildYear} /> {site.companyName}. All rights reserved.
+          </p>
+          <ul className="flex gap-6">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`rounded-sm transition-colors hover:text-white ${focusRing}`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </footer>
   );
 }

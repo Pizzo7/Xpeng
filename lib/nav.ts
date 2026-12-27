@@ -23,17 +23,28 @@ export const modelLinks: NavLink[] = [
   { href: "/models", label: "View all models" },
 ];
 
+/** Technology pages on this site. */
 export const technologyLinks: NavLink[] = [
-  { href: "/#why-xpeng", label: "Why XPENG" },
-  { href: "/#ngp", label: "NGP" },
-  { href: "/#xmart-os", label: "Xmart OS" },
-  { href: "/#ota", label: "OTA updates" },
-  { href: "/#safety", label: "Safety" },
+  { href: "/technology/ai-car", label: "AI Car" },
+  { href: "/technology/ai-robot", label: "AI Robot" },
+  {
+    href: "/technology/turing-ai-chip",
+    label: "Turing AI Chip",
+  },
+  { href: "/technology/ai-engineering", label: "AI Engineering" },
 ];
+
+/** XPENG's own pages open in the same tab. Any other outside link opens a new one. */
+export function externalProps(href: string) {
+  const own = /^https:\/\/([a-z]+\.)?(xpeng|xiaopeng)\.com/.test(href);
+  return href.startsWith("http") && !own
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
+}
 
 export const discoverLinks: NavLink[] = [
   { href: "/about", label: "About" },
-  { href: "/news", label: "News" },
+  { href: "https://www.xpeng.com/news", label: "News" },
   { href: "/showrooms", label: "Showrooms" },
 ];
 

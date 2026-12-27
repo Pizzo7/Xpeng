@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <div className="pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <div className="pt-6 pb-10 sm:pt-8 sm:pb-11">
       <Container narrow>
         <SectionHeading title={site.terms.headline} />
         <p className="mt-6 text-mist-dim leading-relaxed whitespace-pre-line">

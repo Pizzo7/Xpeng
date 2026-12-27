@@ -39,7 +39,7 @@ export function FeaturedModelShowcase() {
             >
               <div className="relative aspect-[4/3] bg-ink-muted">
                 <SkeletonImage
-                  src={leadImage?.src ?? "/brand/xpeng_models/Xpeng-G7-8.jpg"}
+                  src={leadImage?.src ?? "/images/gxwhite.jpg.jpeg"}
                   alt={leadImage?.alt ?? model.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

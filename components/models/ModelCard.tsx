@@ -1,70 +1,63 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { SkeletonImage } from "@/components/media/SkeletonImage";
-import { TiltCard } from "@/components/motion";
+import { getModelPage } from "@/lib/pages";
 import type { ModelItem } from "@/lib/types";
 
-interface ModelCardProps {
-  model: ModelItem;
-}
+const primary =
+  "inline-flex h-10 items-center rounded-[3px] bg-[#0e0e0c] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#6d9427]";
+const secondary =
+  "inline-flex h-10 items-center rounded-[3px] border border-black/25 px-5 text-xs font-semibold text-[#0e0e0c] transition-colors hover:border-[#0e0e0c]";
 
-/**
- * Interactive model card — sharp studio image, 3D tilt on desktop.
- */
-export function ModelCard({ model }: ModelCardProps) {
+const categoryName: Record<string, string> = { suv: "SUV", sedan: "Sedan", mpv: "MPV" };
+
+/** One model: photo, key figures and what to do next. `wide` is the lead card. */
+export function ModelCard({ model, wide = false }: { model: ModelItem; wide?: boolean }) {
+  const page = getModelPage(model.id);
+
   return (
-    <TiltCard
-      as="article"
-      className="group relative h-full overflow-hidden rounded-sm border border-transparent bg-ink-soft"
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-[2px] border border-black/10 bg-white ${wide ? "lg:grid lg:grid-cols-[1.55fr_1fr]" : ""}`}
     >
       <Link
         href={model.href}
-        className="flex h-full cursor-pointer flex-col outline-none focus-visible:ring-2 focus-visible:ring-mist"
+        tabIndex={-1}
+        aria-hidden
+        className={`relative block overflow-hidden bg-[#f0efec] ${wide ? "aspect-[16/10] lg:aspect-auto lg:min-h-[480px]" : "aspect-[16/10]"}`}
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-ink-muted">
-          <SkeletonImage
-            src={model.poster}
-            alt={`${model.fullName} exterior`}
-            fill
-            quality={75}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-contain object-center p-3 transition-transform duration-700 ease-premium group-hover:scale-[1.03] sm:p-4"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-          <div>
-            <p className="text-xs uppercase tracking-brand text-silver">
-              {model.category}
-            </p>
-            <h3 className="mt-1 font-display text-xl text-mist transition-colors group-hover:text-mist">
+        <Image
+          src={model.image}
+          alt=""
+          fill
+          quality={85}
+          sizes={wide ? "(min-width: 1024px) 1100px, 130vw" : "(min-width: 1024px) 760px, 130vw"}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </Link>
+      <div className={`flex flex-1 flex-col p-5 sm:p-6 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className={`font-display font-semibold text-mist ${wide ? "text-3xl lg:text-5xl" : "text-2xl"}`}>
+            <Link href={model.href} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e0e0c]">
               {model.fullName}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-mist-dim">
-              {model.tagline}
-            </p>
-          </div>
-
-          <dl className="mt-auto grid grid-cols-3 gap-1.5 border-t border-transparent pt-4 sm:gap-2">
-            {model.highlights.map((item) => (
-              <div key={item.label} className="min-w-0">
-                <dt className="text-xs uppercase tracking-brand text-mist-dim">
-                  {item.label}
-                </dt>
-                <dd className="mt-1 break-words text-[11px] leading-snug text-mist sm:text-xs">
-                  {item.value}
-                </dd>
+            </Link>
+          </h3>
+          <span className="shrink-0 text-[13px] text-[#0e0e0c]/65">{categoryName[model.category] ?? model.category}</span>
+        </div>
+        <p className={`mt-1.5 text-[#0e0e0c]/65 ${wide ? "text-base" : "text-sm"}`}>{page?.tagline ?? model.tagline}</p>
+        {page ? (
+          <dl className={`mt-5 grid grid-cols-3 gap-3 border-t border-black/10 pt-4 ${wide ? "lg:mt-9 lg:pt-6" : ""}`}>
+            {page.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-[11px] leading-snug text-[#0e0e0c]/65 sm:text-xs">{stat.label}</dt>
+                <dd className={`font-semibold leading-tight text-mist ${wide ? "text-lg lg:text-2xl" : "text-base sm:text-lg"}`}>{stat.value}</dd>
               </div>
             ))}
           </dl>
-
-          <span className="inline-flex items-center gap-2 text-sm text-mist transition-transform duration-300 group-hover:translate-x-1">
-            Explore model
-            <span aria-hidden>→</span>
-          </span>
+        ) : null}
+        <div className={`mt-auto flex flex-wrap gap-2.5 pt-6 ${wide ? "lg:mt-0 lg:pt-9" : ""}`}>
+          <Link href={model.href} className={primary}>Explore {model.name}</Link>
+          <Link href={`/test-drive?model=${model.id}`} className={secondary}>Test drive</Link>
         </div>
-      </Link>
-    </TiltCard>
+      </div>
+    </article>
   );
 }

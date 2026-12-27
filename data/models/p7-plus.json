@@ -74,12 +74,12 @@
       "id": "starry-blue",
       "name": "Starry Blue",
       "hex": "#2B4C7E",
-      "image": "/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg"
+      "image": "/models/p7-plus/hero.webp"
     }
   ],
   "gallery": [
     {
-      "src": "/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg",
+      "src": "/models/p7-plus/hero.webp",
       "alt": "XPENG P7+ Starry Blue"
     }
   ],
@@ -88,15 +88,15 @@
       "id": "coast",
       "title": "Coastal drives",
       "description": "Quiet electric power for Accra-to-coast weekends and smooth highway cruising.",
-      "poster": "/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg",
-      "video": "/videos/driving-scene.mp4"
+      "poster": "/models/p7-plus/hero.webp",
+      "video": "/models/gx/hero.mp4"
     },
     {
       "id": "interior-lux",
       "title": "Cabin calm",
       "description": "A refined cabin for family days, executive trips, and evening city drives.",
-      "poster": "/brand/xpeng_models/XPENG_P7_Plus_Starry_Blue.jpg",
-      "video": "/videos/_users_1a03c492_9658_4404_b72b_497614eb29a5_generated_be1f3182_45a3.mp4"
+      "poster": "/models/p7-plus/hero.webp",
+      "video": "/models/gx/hero.mp4"
     }
   ],
   "assemblyStory": [

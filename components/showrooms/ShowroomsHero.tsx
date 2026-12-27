@@ -5,10 +5,10 @@ import { SkeletonImage } from "@/components/media/SkeletonImage";
  */
 export function ShowroomsHero() {
   return (
-    <section className="relative min-h-[78svh] overflow-hidden bg-black">
+    <section className="relative min-h-[58svh] overflow-hidden bg-black">
       <div className="absolute inset-0">
         <SkeletonImage
-          src="/images/pic_20260412172739_26767.jpg.jpeg"
+          src="/models/gx/side.webp"
           alt="XPENG electric SUV on a city terrace"
           fill
           sizes="100vw"

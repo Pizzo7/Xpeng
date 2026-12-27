@@ -1,0 +1,312 @@
+{
+ "id": "x9",
+ "name": "X9",
+ "fullName": "XPENG X9",
+ "trim": "1602 Max REEV",
+ "tagline": "The ultra intelligent seven seater",
+ "hero": {
+  "image": "hero"
+ },
+ "stats": [
+  {
+   "value": "7",
+   "label": "Seats"
+  },
+  {
+   "value": "2,554 L",
+   "label": "Maximum cargo space"
+  },
+  {
+   "value": "12 min",
+   "label": "10 to 80% charge"
+  }
+ ],
+ "studio": {
+  "title": "A starship in four shades",
+  "body": "A coupe-like profile for a car that carries seven.",
+  "colors": [
+   {
+    "name": "Matte Gray",
+    "image": "matte-gray",
+    "hex": [
+     "#4a4d50"
+    ]
+   },
+   {
+    "name": "Arctic White",
+    "image": "arctic-white",
+    "hex": [
+     "#f3f4f5"
+    ]
+   },
+   {
+    "name": "Silver Frost",
+    "image": "silver-frost",
+    "hex": [
+     "#b9bdc4"
+    ]
+   },
+   {
+    "name": "Midnight Black",
+    "image": "midnight-black",
+    "hex": [
+     "#14171d"
+    ]
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "design",
+   "nav": "Design",
+   "title": "A new shape for family travel",
+   "body": "Flowing lines and a low-drag body turn the people carrier into something you want to look at.",
+   "blocks": [
+    {
+     "type": "slider",
+     "title": "Starship exterior",
+     "items": [
+      {
+       "title": "One flowing line",
+       "body": "A sharp nose rises into a long glass roof.",
+       "image": "design-1"
+      },
+      {
+       "title": "A tail of light",
+       "body": "A full-width light finishes the rear.",
+       "image": "design-2"
+      },
+      {
+       "title": "Easy at home",
+       "body": "Big inside, neat on the driveway.",
+       "image": "home"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "nav": "Interior",
+   "title": "First class, in every row",
+   "body": "A flat, step-free floor and seats that change with your plans.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Everyone gets the best seat",
+     "body": "A wide, bright lounge with room to lie back and play.",
+     "image": "lounge"
+    },
+    {
+     "type": "accordion",
+     "title": "One cabin, many lives",
+     "items": [
+      {
+       "title": "Playroom",
+       "body": "Fold the seats for a flat floor and up to 2,554 litres.",
+       "image": "family",
+       "label": "PLAY"
+      },
+      {
+       "title": "Cinema",
+       "body": "A 21.4-inch ceiling screen and 27 speakers.",
+       "image": "play",
+       "label": "CINEMA"
+      },
+      {
+       "title": "Quiet time",
+       "body": "Zero-gravity seats with heating, ventilation and massage.",
+       "image": "recline",
+       "label": "RELAX"
+      },
+      {
+       "title": "Easy access",
+       "body": "Sliding doors open wide for children and bags.",
+       "image": "rear-seats",
+       "label": "ACCESS"
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "Space that adapts",
+     "items": [
+      {
+       "title": "Seven seats, plus luggage",
+       "body": "The boot holds seven suitcases with every seat in use.",
+       "image": "seats"
+      }
+     ]
+    },
+    {
+     "type": "facts",
+     "title": "Also on board",
+     "items": [
+      {
+       "title": "Fridge that heats and cools",
+       "body": "Cold drinks or warm meals on the road."
+      },
+      {
+       "title": "Gentle airflow",
+       "body": "Over 6,000 tiny vents move air softly."
+      },
+      {
+       "title": "27 speakers",
+       "body": "Rich sound for every row."
+      },
+      {
+       "title": "One-touch third row",
+       "body": "Folds away electrically."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "nav": "Technology",
+   "title": "A co-pilot for the whole family",
+   "body": "Clear screens and voice control that works from six zones.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "Xmart OS cockpit",
+     "body": "A 17.3-inch central screen you can arrange your way, with a streaming rear-view mirror.",
+     "image": "cockpit"
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "nav": "Performance",
+   "title": "Big car. Easy to drive.",
+   "body": "Air suspension and rear-wheel steering make the X9 feel smaller than it is.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "A chassis that looks ahead",
+     "body": "Dual-chamber air suspension reads the road up to 30 metres in front and adjusts the ride.",
+     "image": "chassis",
+     "tone": "dark"
+    },
+    {
+     "type": "rail",
+     "title": "Ready for the long way",
+     "items": [
+      {
+       "title": "12-minute charging",
+       "body": "An 800V silicon carbide platform and 5C battery go from 10 to 80% fast.",
+       "image": "battery"
+      },
+      {
+       "title": "Rear-wheel steering",
+       "body": "The rear wheels turn to help with tight corners and narrow streets.",
+       "image": "design-2"
+      },
+      {
+       "title": "Six ride heights",
+       "body": "Set the air suspension by hand, or let it adjust with your speed.",
+       "image": "hero"
+      }
+     ],
+     "body": "Easy in town, relaxed on the highway."
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "nav": "Safety",
+   "title": "Peace of mind for seven",
+   "body": "A strong safety cage and airbags for every row.",
+   "blocks": [
+    {
+     "type": "film",
+     "title": "2000 MPa safety cage",
+     "body": "Ultra-high-strength steel surrounds the cabin.",
+     "image": "body",
+     "tone": "dark"
+    },
+    {
+     "type": "facts",
+     "title": "Protection for every row",
+     "items": [
+      {
+       "title": "Five-star Euro NCAP standard",
+       "body": "Designed to one of the toughest safety tests."
+      },
+      {
+       "title": "9 airbags as standard",
+       "body": "Coverage from the first row to the third."
+      },
+      {
+       "title": "Six ride heights",
+       "body": "Set by hand, or adjusted with speed."
+      },
+      {
+       "title": "Streaming mirror",
+       "body": "A clear rear view with every seat full."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "title": "Space",
+   "rows": [
+    {
+     "label": "Seats",
+     "value": "7"
+    },
+    {
+     "label": "Cargo space, third row folded",
+     "value": "2,554 L"
+    }
+   ]
+  },
+  {
+   "title": "Charging",
+   "rows": [
+    {
+     "label": "Platform",
+     "value": "800V silicon carbide, 5C"
+    },
+    {
+     "label": "10 to 80%",
+     "value": "12 minutes"
+    }
+   ]
+  },
+  {
+   "title": "Cabin and safety",
+   "rows": [
+    {
+     "label": "Central screen",
+     "value": "17.3 inch"
+    },
+    {
+     "label": "Rear screen",
+     "value": "21.4 inch"
+    },
+    {
+     "label": "Speakers",
+     "value": "27"
+    },
+    {
+     "label": "Airbags",
+     "value": "9 as standard"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "image": "home"
+ },
+ "footnotes": [
+  "Figures are published manufacturer data and are not yet confirmed for Ghana. Equipment, trims and availability are confirmed by our team.",
+  "Range, charging time and performance come from the manufacturer's own testing. Real results change with driving style, load, temperature, road and charger.",
+  "XPILOT ASSIST and parking functions are driver assistance. The driver must stay alert and in control at all times. Availability depends on local approval.",
+  "Pictures and films show international versions. Colours, wheels and equipment may differ for Ghana."
+ ]
+}

@@ -21,26 +21,26 @@ export function Accordion({ items }: AccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-transparent border-y border-transparent">
+    <div className="divide-y divide-black/10 border-y border-black/10">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const panelId = `faq-panel-${index}`;
         const buttonId = `faq-button-${index}`;
 
         return (
-          <div key={item.q} className="py-1">
+          <div key={item.q}>
             <h3>
               <m.button
                 id={buttonId}
                 type="button"
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-mist transition-colors hover:text-mist"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-mist transition-colors hover:text-mist"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 whileTap={pressPresets.icon.whileTap}
                 transition={transitions.button}
               >
-                <span className="font-display text-lg sm:text-xl">
+                <span className="text-base font-semibold sm:text-lg">
                   {item.q}
                 </span>
                 <span
@@ -64,7 +64,7 @@ export function Accordion({ items }: AccordionProps) {
                   transition={{ duration: durations.fast, ease: easeOut }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-5 text-mist-dim leading-relaxed">{item.a}</p>
+                  <p className="max-w-2xl pb-5 text-[15px] leading-relaxed text-[#0e0e0c]/65">{item.a}</p>
                 </m.div>
               ) : null}
             </AnimatePresence>

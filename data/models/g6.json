@@ -74,22 +74,22 @@
       "id": "midnight-blue",
       "name": "Midnight Blue",
       "hex": "#1C2A44",
-      "image": "/brand/xpeng_models/XPENG_G6_Midnight_Blue_Front.jpg"
+      "image": "/models/g6/hero.webp"
     },
     {
       "id": "graphite-gray",
       "name": "Graphite Gray",
       "hex": "#5A5E63",
-      "image": "/brand/xpeng_models/XPENG_G6_Graphite_Gray.jpg"
+      "image": "/models/g6/hero.webp"
     }
   ],
   "gallery": [
     {
-      "src": "/brand/xpeng_models/XPENG_G6_Midnight_Blue_Front.jpg",
+      "src": "/models/g6/hero.webp",
       "alt": "XPENG G6 Midnight Blue front view"
     },
     {
-      "src": "/brand/xpeng_models/XPENG_G6_Graphite_Gray.jpg",
+      "src": "/models/g6/hero.webp",
       "alt": "XPENG G6 Graphite Gray"
     }
   ],
@@ -98,15 +98,15 @@
       "id": "coast",
       "title": "Coastal drives",
       "description": "Quiet electric power for Accra-to-coast weekends and smooth highway cruising.",
-      "poster": "/brand/xpeng_models/XPENG_G6_Midnight_Blue_Front.jpg",
-      "video": "/videos/driving-scene.mp4"
+      "poster": "/models/g6/hero.webp",
+      "video": "/models/gx/hero.mp4"
     },
     {
       "id": "interior-lux",
       "title": "Cabin calm",
       "description": "A refined cabin for family days, executive trips, and evening city drives.",
-      "poster": "/brand/xpeng_models/XPENG_G6_Graphite_Gray.jpg",
-      "video": "/videos/_users_1a03c492_9658_4404_b72b_497614eb29a5_generated_be1f3182_45a3.mp4"
+      "poster": "/models/g6/hero.webp",
+      "video": "/models/gx/hero.mp4"
     }
   ],
   "assemblyStory": [

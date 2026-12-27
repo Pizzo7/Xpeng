@@ -1,3 +1,4 @@
+export { SlideIn } from "@/components/motion/SlideIn";
 export { MotionProvider } from "@/components/motion/MotionProvider";
 export { Reveal } from "@/components/motion/Reveal";
 export { Stagger } from "@/components/motion/Stagger";

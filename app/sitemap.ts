@@ -1,12 +1,16 @@
 import type { MetadataRoute } from "next";
-import { getModelSlugs, site } from "@/lib/data";
+import { site } from "@/lib/data";
+import { getModelPageSlugs } from "@/lib/pages";
 
 const staticRoutes = [
   "",
   "/models",
   "/charging-points",
-  "/news",
   "/services",
+  "/technology/ai-car",
+  "/technology/ai-robot",
+  "/technology/turing-ai-chip",
+  "/technology/ai-engineering",
   "/test-drive",
   "/showrooms",
   "/ownership",
@@ -18,11 +22,8 @@ const staticRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const modelRoutes = getModelSlugs().map((slug) => `/models/${slug}`);
-  const featureRoutes = getModelSlugs().map(
-    (slug) => `/models/${slug}/features`,
-  );
-  return [...staticRoutes, ...modelRoutes, ...featureRoutes].map((path) => ({
+  const modelRoutes = getModelPageSlugs().map((slug) => `/models/${slug}`);
+  return [...staticRoutes, ...modelRoutes].map((path) => ({
     url: `${site.siteUrl}${path}`,
     lastModified: now,
     changeFrequency: path === "" ? "weekly" : "monthly",

@@ -74,22 +74,22 @@
       "id": "arctic-white",
       "name": "Arctic White",
       "hex": "#F5F5F5",
-      "image": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg"
+      "image": "/models/x9/hero.webp"
     },
     {
       "id": "pearl-white",
       "name": "Pearl White",
       "hex": "#EDEAE3",
-      "image": "/brand/xpeng_models/XPENG_X9_Pearl_White.jpg"
+      "image": "/models/x9/hero.webp"
     }
   ],
   "gallery": [
     {
-      "src": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg",
+      "src": "/models/x9/hero.webp",
       "alt": "XPENG X9 Arctic White front view"
     },
     {
-      "src": "/brand/xpeng_models/XPENG_X9_Pearl_White.jpg",
+      "src": "/models/x9/hero.webp",
       "alt": "XPENG X9 Pearl White"
     }
   ],
@@ -98,15 +98,15 @@
       "id": "coast",
       "title": "Coastal drives",
       "description": "Quiet electric power for Accra-to-coast weekends and smooth highway cruising.",
-      "poster": "/brand/xpeng_models/XPENG_X9_Arctic_White_Front.jpg",
-      "video": "/videos/driving-scene.mp4"
+      "poster": "/models/x9/hero.webp",
+      "video": "/models/gx/hero.mp4"
     },
     {
       "id": "interior-lux",
       "title": "Cabin calm",
       "description": "A refined cabin for family days, executive trips, and evening city drives.",
-      "poster": "/brand/xpeng_models/XPENG_X9_Pearl_White.jpg",
-      "video": "/videos/_users_1a03c492_9658_4404_b72b_497614eb29a5_generated_be1f3182_45a3.mp4"
+      "poster": "/models/x9/hero.webp",
+      "video": "/models/gx/hero.mp4"
     }
   ],
   "assemblyStory": [
