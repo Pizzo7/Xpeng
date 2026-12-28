@@ -1,5 +1,11 @@
 {
   "meta": { "title": "Book a Test Drive", "description": "Book {aBrand} test drive in Accra, Kumasi, or another city in {country}." },
   "title": "Come drive {brand}",
-  "body": "Choose a model interest, city, and time. Our team will confirm your drive shortly."
+  "body": "Choose a car, a city and a day. Our team will contact you to confirm.",
+  "steps": [
+    "Send the form with the day you prefer.",
+    "We contact you to confirm the exact time.",
+    "Come to the showroom and drive."
+  ],
+  "help": "Prefer to talk to someone?"
 }

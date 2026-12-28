@@ -21,9 +21,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={areaId}
           className={[
-            "min-h-[110px] resize-y w-full rounded-md border bg-white px-4 py-2.5 text-[15px] text-mist placeholder:text-placeholder shadow-[0_1px_0_rgba(0,0,0,0.03)] transition focus:outline-none focus:ring-2 focus:ring-mist/15",
+            "min-h-[110px] resize-y w-full scroll-mt-28 rounded-md border bg-white px-4 py-2.5 text-base sm:text-[15px] text-mist placeholder:text-placeholder shadow-[0_1px_0_rgba(0,0,0,0.03)] transition focus:outline-none focus:ring-2 focus:ring-mist/15",
             error
-              ? "border-red-400 focus:border-red-500 focus:ring-red-400/20"
+              ? "border-red-600 focus:border-red-600 focus:ring-red-400/20"
               : "border-line hover:border-line-strong focus:border-mist",
             className,
           ].join(" ")}
@@ -32,7 +32,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error ? (
-          <p id={`${areaId}-error`} className="text-sm text-red-500" role="alert">
+          <p id={`${areaId}-error`} className="text-sm text-red-700" role="alert">
             {error}
           </p>
         ) : null}

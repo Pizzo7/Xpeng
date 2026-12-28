@@ -3,7 +3,7 @@ import { models, site } from "@/lib/data";
 export interface TestDriveRequest {
   name: string;
   phone: string;
-  email: string;
+  email?: string;
   model: string;
   city: string;
   showroomId?: string;
@@ -53,7 +53,7 @@ export async function sendTestDriveEmail(data: TestDriveRequest): Promise<void> 
       from: process.env.TEST_DRIVE_FROM || `${site.siteName} <onboarding@resend.dev>`,
       to,
       // Pressing Reply answers the customer.
-      reply_to: data.email,
+      ...(data.email ? { reply_to: data.email } : {}),
       subject: `Test drive: ${model}, ${data.name.replace(/\s+/g, " ")}`,
       text: `New test drive request from the ${site.siteName} website.\n\n${lines.join("\n")}\n`,
     }),

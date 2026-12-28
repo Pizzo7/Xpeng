@@ -297,6 +297,13 @@ button {
   }
 }
 
+/* On small screens the button would cover the booking form. The page has its own WhatsApp link. */
+@media (max-width: 1023px) {
+  body:has([data-booking-form]) .whatsapp-button {
+    visibility: hidden;
+  }
+}
+
 /* While the cookie bar is open, the WhatsApp button waits (phones) or sits above it. */
 @media (max-width: 639px) and (scripting: enabled) {
   html:not([data-cookies]) .whatsapp-button {

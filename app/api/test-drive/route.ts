@@ -9,7 +9,7 @@ const payloadSchema = z
   .object({
     name: z.string().min(2).max(100),
     phone: z.string().min(7).max(40),
-    email: z.string().email().max(200),
+    email: z.string().email().max(200).optional(),
     model: z.string().min(1).max(100),
     city: z.string().min(1).max(100),
     showroomId: z.string().max(100).optional(),

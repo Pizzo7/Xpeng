@@ -368,7 +368,12 @@ export interface ShowroomsContent extends Page {
   cta: CtaContent;
 }
 
-export interface TestDriveContent extends Page, TextBlock {}
+export interface TestDriveContent extends Page, TextBlock {
+  /** What happens after sending, in order */
+  steps: string[];
+  /** Above the phone and WhatsApp links */
+  help: string;
+}
 
 export interface TechnologyPage {
   slug: string;
