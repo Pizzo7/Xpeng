@@ -67,17 +67,17 @@ export default function ContactPage() {
         <div className={`${wrap} grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
           {[
             <Way key="call" icon="phone" title="Call us" note="Speak to the sales and service team.">
-              <a href={telHref(site.phone)} className={`block ${link}`}>{site.phone}</a>
-              {site.phoneAlt ? <a href={telHref(site.phoneAlt)} className={`block ${link}`}>{site.phoneAlt}</a> : null}
+              <a href={telHref(site.phone)} className={`block py-1.5 ${link}`}>{site.phone}</a>
+              {site.phoneAlt ? <a href={telHref(site.phoneAlt)} className={`block py-1.5 ${link}`}>{site.phoneAlt}</a> : null}
             </Way>,
             <Way key="chat" icon="chat" title="WhatsApp" note="Send a message or a picture any time.">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>{site.whatsapp}</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`tap ${link}`}>{site.whatsapp}</a>
             </Way>,
             <Way key="mail" icon="mail" title="Email" note="Best for quotes and documents.">
-              <a href={`mailto:${site.email}`} className={`break-words ${link}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`} className={`tap break-words ${link}`}>{site.email}</a>
             </Way>,
             <Way key="visit" icon="pin" title="Visit" note={office.shortAddress}>
-              <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className={link}>Get directions</a>
+              <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className={`tap ${link}`}>Get directions</a>
             </Way>,
           ].map((way, index) => (
             <SlideIn key={way.key} from={sideFor(index, 4)} delay={index % 2 === 0 ? 0 : 0.08}>
@@ -130,8 +130,8 @@ export default function ContactPage() {
                   <h3 className="title-block text-mist">{showroom.city}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist/65">{showroom.address}</p>
                   <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-mist">
-                    <a href={telHref(showroom.phone)} className={link}>{showroom.phone}</a>
-                    <a href={showroom.mapUrl} target="_blank" rel="noopener noreferrer" className={link}>Directions</a>
+                    <a href={telHref(showroom.phone)} className={`tap ${link}`}>{showroom.phone}</a>
+                    <a href={showroom.mapUrl} target="_blank" rel="noopener noreferrer" className={`tap ${link}`}>Directions</a>
                   </div>
                 </div>
               </SlideIn>

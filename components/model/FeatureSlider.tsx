@@ -44,6 +44,7 @@ export function FeatureSlider({ id, title, items }: { id: string; title: string;
     <div role="region" aria-roledescription="carousel" aria-label={title} className="relative">
       <div
         ref={trackRef}
+        tabIndex={0}
         className="no-scrollbar relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-[5vw] sm:gap-6 sm:px-[8vw]"
       >
         {items.map((item, index) => (

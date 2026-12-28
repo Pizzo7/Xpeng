@@ -15,7 +15,7 @@ export function NewsStrip({ title, body, stories, joined = false }: HomeContent[
           <h2 className="title-section text-mist">
             {title}
           </h2>
-          <p className="mt-3 text-xs text-mist">
+          <p className="mt-3 text-[15px] text-mist/65">
             {body}
           </p>
         </SlideIn>

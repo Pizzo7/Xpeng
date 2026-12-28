@@ -87,7 +87,7 @@ function FooterLink({
     <Link
       href={href}
       {...externalProps(href)}
-      className={`inline-block rounded-sm text-sm leading-6 text-mist/70 transition-colors duration-200 hover:text-mist ${focusRing}`}
+      className={`inline-block rounded-sm py-1.5 text-sm leading-6 lg:py-1 text-mist/70 transition-colors duration-200 hover:text-mist ${focusRing}`}
     >
       {children}
     </Link>
@@ -130,7 +130,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={socialLabels[name] ?? name}
-                    className={`flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.05] transition-colors hover:bg-black/10 ${focusRing}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full bg-black/[0.05] transition-colors hover:bg-black/10 ${focusRing}`}
                   >
                     <SocialIcon name={name} />
                   </a>
@@ -148,7 +148,7 @@ export function Footer() {
                 <h2 className="text-sm font-semibold text-mist">
                   {column.title}
                 </h2>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <FooterLink href={link.href}>{link.label}</FooterLink>
@@ -169,7 +169,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`rounded-sm transition-colors hover:text-mist ${focusRing}`}
+                  className={`tap rounded-sm transition-colors hover:text-mist ${focusRing}`}
                 >
                   {link.label}
                 </Link>

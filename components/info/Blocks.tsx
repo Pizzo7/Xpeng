@@ -31,9 +31,9 @@ export function Stats({ items, className = "" }: { items: PageStat[]; className?
   return (
     <dl className={`grid gap-y-5 ${items.length === 3 ? "grid-cols-3" : "grid-cols-2 md:grid-cols-4"} ${className}`}>
       {items.map((stat) => (
-        <div key={stat.label} className="flex flex-col-reverse justify-end px-2 text-center">
-          <dt className="mt-1 text-[11px] leading-snug opacity-80 sm:text-[13px]">{stat.label}</dt>
-          <dd className="font-display text-[22px] leading-none sm:text-4xl">
+        <div key={stat.label} className="flex flex-col-reverse justify-end px-1 text-center sm:px-2">
+          <dt className="mt-1.5 text-xs leading-snug opacity-80 sm:text-[13px]">{stat.label}</dt>
+          <dd className={`whitespace-nowrap font-display leading-none sm:text-4xl ${items.length === 3 ? "text-lg min-[375px]:text-xl" : "text-[22px]"}`}>
             <CountUp value={stat.value} />
           </dd>
         </div>
@@ -150,16 +150,16 @@ function Block({ id, name, block }: { id: string; name: string; block: PageBlock
             <SlideIn from="left">
               <h3 className="title-block text-mist">{block.title}</h3>
             </SlideIn>
-            <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
               {block.items.map((item, index) => (
                 <SlideIn key={item.title} from={sideFor(index, 4)} delay={(index % 2) * 0.08}>
                   <div className="border-t border-black/20 pt-4">
-                    <dt className="text-base font-semibold text-mist">{item.title}</dt>
-                    <dd className="mt-1.5 text-sm leading-relaxed text-mist/65">{item.body}</dd>
+                    <h4 className="text-base font-semibold text-mist">{item.title}</h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-mist/65">{item.body}</p>
                   </div>
                 </SlideIn>
               ))}
-            </dl>
+            </div>
           </div>
         </div>
       );

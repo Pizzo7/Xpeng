@@ -57,7 +57,7 @@ export function LegalPage({ headline, intro, updated, sections, links }: LegalCo
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {links.map((link) => (
               <div key={link.href} className="rounded-[2px] border border-black/10 bg-ink-soft p-5">
-                <ActionLink href={link.href} label={`${link.label} →`} className="text-[15px] font-semibold text-mist transition-colors hover:text-accent" />
+                <ActionLink href={link.href} label={`${link.label} →`} className="tap text-[15px] font-semibold text-mist transition-colors hover:text-accent" />
                 <p className="mt-1.5 text-sm leading-relaxed text-mist/65">{link.body}</p>
               </div>
             ))}

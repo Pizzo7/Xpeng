@@ -145,7 +145,7 @@ export function FilmShowcase({ title, body, items: films }: HomeContent["films"]
                         />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[11px] font-semibold tracking-[0.08em] text-accent-soft">{getModel(item.model).name}</span>
+                        <span className="block text-xs font-semibold tracking-[0.08em] text-accent-soft">{getModel(item.model).name}</span>
                         <span className={`mt-0.5 block text-[15px] font-semibold leading-snug ${selected ? "text-white" : "text-white/75 group-hover:text-white"}`}>
                           {item.title}
                         </span>

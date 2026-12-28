@@ -58,7 +58,7 @@ export function Header() {
           className="relative z-10 block min-w-0 shrink-0"
           aria-label={`${site.siteName} home`}
         >
-          <BrandLogo tone={light ? "light" : "dark"} className="relative top-[3px] -ml-1 h-12 w-36 lg:top-0 lg:ml-0 lg:h-7 lg:w-[132px]" />
+          <BrandLogo tone={light ? "light" : "dark"} className="relative top-[3px] -ml-1 h-12 w-36" />
         </Link>
 
         <nav

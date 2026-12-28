@@ -23,20 +23,17 @@ export function CookieNotice() {
       <div
         role="dialog"
         aria-label="Cookie notice"
-        className="cookie-notice fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 z-[60] mx-auto max-w-xl rounded-sm border border-transparent bg-ink-soft/95 p-4 shadow-2xl backdrop-blur-md sm:left-6 sm:right-auto"
+        className="cookie-notice fixed inset-x-0 bottom-0 z-[60] flex items-center justify-between gap-4 border-t border-black/10 bg-white px-5 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 sm:justify-center sm:gap-6"
       >
-        <p className="text-sm text-mist-dim leading-relaxed">
-          We use only what this site needs to work, and no tracking cookies. See our{" "}
-          <Link href="/privacy#cookies" className="text-mist hover:underline">
+        <p className="text-[13px] leading-snug text-mist-dim">
+          We use only what this site needs, no tracking cookies.{" "}
+          <Link href="/privacy#cookies" className="font-semibold text-mist underline underline-offset-2">
             Privacy Policy
           </Link>
-          .
         </p>
-        <div className="mt-3 flex justify-end">
-          <Button size="sm" variant="primary" data-accept-cookies="">
-            Accept
-          </Button>
-        </div>
+        <Button size="sm" className="shrink-0" data-accept-cookies="">
+          Accept
+        </Button>
       </div>
     </>
   );

@@ -142,7 +142,7 @@ export function Hero({ slides }: HomeContent["hero"]) {
         );
       })}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-[5.5rem] sm:px-8 sm:pb-20 lg:px-10">
         <div
           key={text.model}
           className={`pointer-events-auto ${direction === 0 ? "" : leaving === index ? "fade-rise" : "fade-up-out"}`}
@@ -188,7 +188,7 @@ export function Hero({ slides }: HomeContent["hero"]) {
 
     </section>
       {/* Progress bars, under the hero */}
-      <div className="flex justify-center gap-2 bg-white px-5 py-2">
+      <div className="flex justify-center gap-2 bg-white px-5 py-1">
         {slides.map((item, i) => (
           <button
             key={item.model}
@@ -196,7 +196,7 @@ export function Hero({ slides }: HomeContent["hero"]) {
             aria-label={`Show ${getModel(item.model).fullName}`}
             aria-current={i === index}
             onClick={() => go(i, i > index ? 1 : -1)}
-            className="group relative h-6 w-10 sm:w-14"
+            className="group relative h-8 w-10 sm:w-14"
           >
             <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded bg-black/15">
               {i === index ? (

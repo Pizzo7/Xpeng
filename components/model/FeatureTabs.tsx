@@ -97,7 +97,7 @@ export function FeatureTabs({ id, title, items }: { id: string; title: string; i
                   />
                 ) : null}
               </span>
-              <span className={`block text-base font-semibold transition-colors ${selected ? "text-mist" : "text-mist/50 group-hover:text-mist"}`}>
+              <span className={`block text-base font-semibold transition-colors ${selected ? "text-mist" : "text-mist/65 group-hover:text-mist"}`}>
                 {item.title}
               </span>
               <span

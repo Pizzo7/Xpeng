@@ -40,7 +40,7 @@ export function ExperienceBand({ title, body, image, cards: all }: HomeContent["
               </div>
               <h3 className="title-item mt-4 text-mist">{card.title}</h3>
               <p className="mt-1 text-sm text-mist/70">{card.body}</p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+              <p className="mt-2 text-sm font-semibold text-mist transition-colors group-hover:text-accent">
                 {card.action.label} &rarr;
               </p>
             </Link>

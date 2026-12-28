@@ -93,7 +93,7 @@ export function PinnedRail({
 
       <section className="section-gap overflow-hidden lg:hidden">
         <div className="px-5 sm:px-8">{intro}</div>
-        <div className="no-scrollbar mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 sm:px-8">
+        <div tabIndex={0} className="no-scrollbar mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 sm:px-8">
           {children}
         </div>
       </section>
@@ -121,7 +121,7 @@ export function RailCard({
       <div className="flex min-h-[112px] flex-col px-[18px] pb-5 pt-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="title-item text-mist">{title}</h3>
-          <span className="pt-1.5 text-[10px] tracking-[0.14em] text-accent">
+          <span className="pt-1 text-xs tracking-[0.08em] text-accent">
             {String(number).padStart(2, "0")}
           </span>
         </div>

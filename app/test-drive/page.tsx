@@ -16,7 +16,7 @@ export default function TestDrivePage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <LoadIn>
             <div>
-              <SectionHeading title={content.title} description={content.body} />
+              <SectionHeading as="h1" title={content.title} description={content.body} />
               <div className="mt-6 space-y-2 text-sm text-mist-dim">
                 <p>Phone: {site.phone}</p>
                 <p>WhatsApp: {site.whatsapp}</p>

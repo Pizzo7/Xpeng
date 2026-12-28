@@ -51,7 +51,7 @@ export function ModelsExplorer({ cards }: { cards: CardModel[] }) {
                   className="btn-tab shrink-0"
                 >
                   {category.label}
-                  <span className={`ml-1.5 font-normal ${selected ? "text-white/70" : "text-mist/50"}`}>{inCategory(category.id).length}</span>
+                  <span className={`ml-1.5 font-normal ${selected ? "text-white/70" : "text-mist/65"}`}>{inCategory(category.id).length}</span>
                 </button>
               );
             })}

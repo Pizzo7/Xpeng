@@ -48,9 +48,9 @@ function MobileAccordion({
         onClick={() => setExpanded((v) => !v)}
       >
         {group.label}
-        <span aria-hidden className="text-xs">
-          {expanded ? "▴" : "▾"}
-        </span>
+        <svg viewBox="0 0 24 24" className={`h-5 w-5 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M6 9l6 6 6-6" />
+        </svg>
       </button>
       <div className="fold" data-open={expanded} inert={!expanded}>
         <div>
@@ -67,7 +67,7 @@ function MobileAccordion({
                     {...externalProps(link.href)}
                     onClick={onClose}
                     className={[
-                      "block cursor-pointer rounded px-3 py-2.5 text-sm transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",
+                      "block cursor-pointer rounded px-3 py-3 text-[15px] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist",
                       itemActive
                         ? "bg-mist/10 text-mist"
                         : "text-mist-dim hover:bg-surface-hover hover:text-mist",

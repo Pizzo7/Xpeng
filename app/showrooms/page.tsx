@@ -35,7 +35,7 @@ export default function ShowroomsPage() {
                       <div key={label} className="grid grid-cols-[76px_1fr] gap-3 py-2.5">
                         <dt className="text-mist/65">{label}</dt>
                         <dd className="font-medium text-mist">
-                          {label === "Phone" ? <a href={telHref(showroom.phone)} className="underline-offset-4 hover:underline">{value}</a> : value}
+                          {label === "Phone" ? <a href={telHref(showroom.phone)} className="tap underline-offset-4 hover:underline">{value}</a> : value}
                         </dd>
                       </div>
                     ))}

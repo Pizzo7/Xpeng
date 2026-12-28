@@ -47,7 +47,7 @@ export function ModelCard({ model, wide = false }: { model: CardModel; wide?: bo
           <dl className={`mt-5 grid grid-cols-3 gap-3 border-t border-black/10 pt-4 ${wide ? "lg:mt-9 lg:pt-6" : ""}`}>
             {model.stats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-[11px] leading-snug text-mist/65 sm:text-xs">{stat.label}</dt>
+                <dt className="mt-1 text-xs leading-snug text-mist/65">{stat.label}</dt>
                 <dd className={`font-semibold leading-tight text-mist ${wide ? "text-lg lg:text-2xl" : "text-base sm:text-lg"}`}>{stat.value}</dd>
               </div>
             ))}

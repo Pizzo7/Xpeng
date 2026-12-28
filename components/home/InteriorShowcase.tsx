@@ -61,7 +61,7 @@ export function InteriorShowcase({ title, body, items: interiors }: HomeContent[
             </p>
           </div>
           <div
-            className="flex flex-wrap gap-2"
+            className="btn-tabs"
             role="tablist"
             aria-label="Choose a model interior"
           >

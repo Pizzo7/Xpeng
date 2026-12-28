@@ -29,7 +29,7 @@ export function ModelFinder({ title, body }: TextBlock) {
         </SlideIn>
 
         <div
-          className="mt-6 flex flex-wrap gap-2"
+          className="btn-tabs mt-6"
           role="tablist"
           aria-label="Model picker"
         >
@@ -79,7 +79,7 @@ export function ModelFinder({ title, body }: TextBlock) {
         </div>
 
         <div className="text-center">
-        <p className="mt-4 text-[10px] uppercase tracking-[0.14em] text-mist/40">
+        <p className="mt-4 text-xs tracking-[0.04em] text-mist/65">
           {active.variant ?? ""}
         </p>
         <p className="mt-2 text-sm text-mist">{active.tagline}</p>
@@ -92,7 +92,7 @@ export function ModelFinder({ title, body }: TextBlock) {
         <div className="mt-4">
           <Link
             href="/models"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
+            className="tap text-sm font-semibold text-mist underline-offset-4 hover:text-accent hover:underline"
           >
             View full lineup
           </Link>

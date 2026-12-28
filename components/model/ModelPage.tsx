@@ -134,9 +134,9 @@ export function ModelPage({ page }: { page: ModelPageData }) {
             </div>
             <p className="mt-6 text-sm text-white/85">
               Call{" "}
-              <a href={telHref(site.phone)} className="font-semibold text-white underline-offset-4 hover:underline">{site.phone}</a>{" "}
+              <a href={telHref(site.phone)} className="tap font-semibold text-white underline-offset-4 hover:underline">{site.phone}</a>{" "}
               or{" "}
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline-offset-4 hover:underline">chat on WhatsApp</a>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="tap font-semibold text-white underline-offset-4 hover:underline">chat on WhatsApp</a>
             </p>
           </SlideIn>
         </div>

@@ -29,6 +29,9 @@ export function ModelNav({
   const pathname = usePathname();
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  /** Phones: the booking bar shows between the first screen and the footer. */
+  const [booking, setBooking] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -43,6 +46,11 @@ export function ModelNav({
         if (section.getBoundingClientRect().top <= 130) current = section.id;
       }
       setActive(current);
+      const footer = document.querySelector("footer");
+      setBooking(
+        (navRef.current?.getBoundingClientRect().top ?? 1) <= 0 &&
+          (footer?.getBoundingClientRect().top ?? Infinity) > window.innerHeight,
+      );
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -66,6 +74,7 @@ export function ModelNav({
 
   return (
     <nav
+      ref={navRef}
       aria-label={`${name} page`}
       className="sticky top-0 z-40 border-b border-black/10 bg-white"
       data-model-bar
@@ -76,7 +85,7 @@ export function ModelNav({
           aria-label={`${site.siteName} home`}
           className="hidden shrink-0 lg:block"
         >
-          <BrandLogo tone="dark" className="relative h-7 w-[132px]" />
+          <BrandLogo tone="dark" className="relative top-[3px] -ml-1 h-12 w-36" />
         </Link>
         <a
           href="#main-content"
@@ -127,6 +136,15 @@ export function ModelNav({
         >
           <MenuIcon />
         </button>
+      </div>
+      {/* The right side stays free for the WhatsApp button. */}
+      <div
+        inert={!booking}
+        className={`fixed inset-x-0 bottom-0 border-t border-black/10 bg-white pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-5 pr-20 pt-3 transition-transform duration-300 sm:hidden ${booking ? "" : "translate-y-full"}`}
+      >
+        <Link href={testDriveHref} className="btn btn-dark w-full">
+          Book a Test Drive
+        </Link>
       </div>
       <MobileNav open={menuOpen} onClose={closeMenu} pathname={pathname} />
     </nav>
