@@ -17,7 +17,7 @@ export const wrap = "mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10";
 export function BlockHeading({ title, body }: { title: string; body?: string }) {
   return (
     <SlideIn className="mx-auto mb-6 max-w-3xl px-5 text-center sm:mb-7">
-      <h3 className="text-balance font-display text-2xl text-mist sm:text-[34px] sm:leading-tight">
+      <h3 className="title-block text-balance text-mist">
         {title}
       </h3>
       {body ? (
@@ -33,7 +33,7 @@ export function Stats({ items, className = "" }: { items: PageStat[]; className?
       {items.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse justify-end px-2 text-center">
           <dt className="mt-1 text-[11px] leading-snug opacity-80 sm:text-[13px]">{stat.label}</dt>
-          <dd className="font-display text-[22px] font-semibold leading-none sm:text-4xl">
+          <dd className="font-display text-[22px] leading-none sm:text-4xl">
             <CountUp value={stat.value} />
           </dd>
         </div>
@@ -49,7 +49,7 @@ function Film({ id, block }: { id: string; block: Extract<PageBlock, { type: "fi
     <div className={`relative overflow-hidden ${dark ? "bg-panel text-mist" : "bg-mist text-white"}`}>
       <div className="relative z-10 px-5 pb-7 pt-9 text-center md:absolute md:inset-x-0 md:top-0 md:pb-24 md:pt-16">
         <SlideIn from="left">
-          <h3 className="mx-auto max-w-3xl text-balance font-display text-[28px] leading-tight sm:text-[42px]">
+          <h3 className="title-section mx-auto max-w-3xl text-balance">
             {block.title}
           </h3>
         </SlideIn>
@@ -94,7 +94,7 @@ function Block({ id, name, block }: { id: string; name: string; block: PageBlock
           offset={BARS}
           intro={
             <>
-              <h3 className="text-balance font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
+              <h3 className="title-section text-balance text-mist">
                 {block.title}
               </h3>
               <p className="mt-3 max-w-[390px] text-[15px] leading-relaxed text-mist/65">{block.body}</p>
@@ -148,7 +148,7 @@ function Block({ id, name, block }: { id: string; name: string; block: PageBlock
         <div className="section-gap bg-ink-soft">
           <div className={wrap}>
             <SlideIn from="left">
-              <h3 className="font-display text-2xl text-mist sm:text-[34px] sm:leading-tight">{block.title}</h3>
+              <h3 className="title-block text-mist">{block.title}</h3>
             </SlideIn>
             <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
               {block.items.map((item, index) => (

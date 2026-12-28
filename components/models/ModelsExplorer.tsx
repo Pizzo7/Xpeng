@@ -23,7 +23,7 @@ export function ModelsExplorer({ cards }: { cards: CardModel[] }) {
     <div>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SlideIn from="left">
-          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">{models.explorer.title}</h2>
+          <h2 className="title-section text-mist">{models.explorer.title}</h2>
           <p className="mt-2 text-[15px] text-mist/65">{models.explorer.body}</p>
         </SlideIn>
         <SlideIn from="right">
@@ -48,12 +48,7 @@ export function ModelsExplorer({ cards }: { cards: CardModel[] }) {
                       ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
                       [next]?.focus();
                   }}
-                  className={[
-                    "h-10 shrink-0 rounded-[2px] border px-5 text-[13px] font-semibold transition-colors",
-                    selected
-                      ? "border-mist bg-mist text-white"
-                      : "border-black/15 bg-white text-mist hover:border-mist",
-                  ].join(" ")}
+                  className="btn-tab shrink-0"
                 >
                   {category.label}
                   <span className={`ml-1.5 font-normal ${selected ? "text-white/70" : "text-mist/50"}`}>{inCategory(category.id).length}</span>

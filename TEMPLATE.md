@@ -31,7 +31,7 @@ so replace all of them on a new site.
 |------|----------|
 | `site/config.json` | Brand, contact details, showrooms, logo, menu, footer, outside links, warranty, pages on or off |
 | `site/theme.json` | Every colour. `accent` is the brand colour; the other `accent` shades are lighter versions for dark backgrounds |
-| `site/font.ts`, `site/fonts/` | The font. Put a variable `.woff2` file in `site/fonts/` and its name in `font.ts` |
+| `site/font.ts`, `site/fonts/` | The font, and the slanted style for the big faded model names. Put variable `.woff2` files in `site/fonts/` and their names in `font.ts` |
 | `site/home.json` | Homepage sections, their order and their content |
 | `site/pages/*.json` | One file per page: about, charging, contact, legal, ownership, services, showrooms, technology, test-drive |
 | `site/models/lineup.json` | The list of models: name, type, tagline and card picture |

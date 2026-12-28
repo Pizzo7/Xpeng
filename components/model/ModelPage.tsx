@@ -16,9 +16,9 @@ import { sideFor } from "@/lib/slide";
 import type { ModelPageData } from "@/lib/types";
 
 const solid =
-  "inline-flex h-11 items-center justify-center rounded-[3px] border border-white bg-white px-7 text-[13px] font-semibold text-mist transition-colors hover:bg-transparent hover:text-white";
+  "btn btn-light";
 const outline =
-  "inline-flex h-11 items-center justify-center rounded-[3px] border border-white px-7 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-mist";
+  "btn btn-line-light";
 
 export function ModelPage({ page }: { page: ModelPageData }) {
   const others = models.models.filter((model) => model.id !== page.id);
@@ -39,7 +39,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/5 to-black/75" />
         <LoadIn delay={0.15} className="relative z-10 px-5 pt-[calc(64px+7vh)] text-center">
-          <h1 className="font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-none">{page.fullName}</h1>
+          <h1 className="title-page">{page.fullName}</h1>
           <p className="mt-3 text-base sm:text-lg">{page.tagline}</p>
         </LoadIn>
         <LoadIn delay={0.4} className="relative z-10 px-3 pb-20 sm:pb-12">
@@ -69,7 +69,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
           <div className={`section-gap bg-white ${chapter === page.chapters[0] ? "section-gap-joined" : ""}`}>
             <div className={`${wrap} grid gap-3 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16`}>
               <SlideIn from="left">
-                <h2 className="text-balance font-display text-3xl text-mist sm:text-5xl sm:leading-[1.08]">{chapter.title}</h2>
+                <h2 className="title-section text-balance text-mist">{chapter.title}</h2>
               </SlideIn>
               <SlideIn from="right">
                 <p className="text-[15px] leading-relaxed text-mist/65 sm:text-base">{chapter.body}</p>
@@ -83,14 +83,14 @@ export function ModelPage({ page }: { page: ModelPageData }) {
       <section id="specs" className="section-gap scroll-mt-[63px] bg-white">
         <div className={wrap}>
           <SlideIn from="left">
-            <h2 className="font-display text-3xl text-mist sm:text-5xl">Specifications</h2>
+            <h2 className="title-section text-mist">Specifications</h2>
             <p className="mt-3 text-[15px] text-mist/65">Planned for {site.country}: {page.trim}</p>
           </SlideIn>
           <div className="mt-6">
             {page.specs.map((group, index) => (
               <SlideIn key={group.title} from={sideFor(index, 2)}>
                 <div className="grid gap-x-10 border-t border-black/20 py-5 md:grid-cols-[240px_1fr]">
-                  <h3 className="pb-3 text-lg font-semibold text-mist">{group.title}</h3>
+                  <h3 className="title-item pb-3 text-mist">{group.title}</h3>
                   <dl>
                     {group.rows.map((row) => (
                       <div key={row.label} className="flex justify-between gap-6 border-b border-black/[0.07] py-2.5 text-sm last:border-0">
@@ -108,7 +108,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
               {site.warranty.items.map(({ value, label }, index) => (
                 <div key={label} className="bg-mist px-6 py-7 text-center">
                   <SlideIn from={index === 0 ? "left" : "right"}>
-                    <p className="font-display text-4xl font-semibold">{value}</p>
+                    <p className="font-display text-4xl">{value}</p>
                     <p className="mt-1.5 text-sm text-white/75">{label} warranty</p>
                     <p className="mt-1 text-xs text-white/50">{site.warranty.note}</p>
                   </SlideIn>
@@ -124,7 +124,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
         <div className={`${wrap} relative z-10 w-full py-16`}>
           <SlideIn from="left" className="max-w-lg">
-            <h2 className="text-balance font-display text-3xl sm:text-5xl sm:leading-[1.08]">See the {page.name} in person</h2>
+            <h2 className="title-section text-balance">See the {page.name} in person</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/85">
               {fill("Sit inside, ask your questions and take it for a drive in {citiesOr}.")}
             </p>
@@ -145,7 +145,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
       <section className="section-gap overflow-hidden bg-white">
         <div className={wrap}>
           <SlideIn className="text-center">
-            <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">Explore other models</h2>
+            <h2 className="title-section text-mist">Explore other models</h2>
           </SlideIn>
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
             {others.map((model, index) => (

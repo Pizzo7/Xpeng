@@ -22,7 +22,7 @@ export function ModelFinder({ title, body }: TextBlock) {
     <section className="section-gap overflow-hidden bg-panel-warm">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <SlideIn from="left">
-        <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
+        <h2 className="title-section text-mist">
           {title}
         </h2>
         <p className="mt-2 text-sm text-mist/60">{body}</p>
@@ -52,12 +52,7 @@ export function ModelFinder({ title, body }: TextBlock) {
                     ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
                     [next]?.focus();
                 }}
-                className={[
-                  "h-9 cursor-pointer rounded-[2px] border px-5 text-xs font-semibold tracking-[0.04em] transition-colors",
-                  selected
-                    ? "border-mist bg-mist text-white"
-                    : "border-black/10 bg-white text-mist hover:border-mist",
-                ].join(" ")}
+                className="btn-tab"
               >
                 {model.name}
               </button>
@@ -68,7 +63,7 @@ export function ModelFinder({ title, body }: TextBlock) {
         <div className="relative mx-auto mt-6 aspect-[1100/370] w-full max-w-[1000px]">
           <span
             aria-hidden
-            className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[clamp(6rem,24vw,18rem)] xl:-left-32 font-semibold italic leading-none tracking-[-0.04em] text-black/[0.06]"
+            className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[clamp(6rem,24vw,18rem)] xl:-left-32 model-mark"
           >
             {active.name}
           </span>
@@ -90,7 +85,7 @@ export function ModelFinder({ title, body }: TextBlock) {
         <p className="mt-2 text-sm text-mist">{active.tagline}</p>
         <Link
           href={active.href}
-          className="mt-4 inline-flex h-9 items-center rounded-[3px] border border-mist px-6 text-xs font-semibold tracking-[0.04em] text-mist transition-colors hover:bg-mist hover:text-white"
+          className="btn btn-line mt-4"
         >
           Explore {active.name}
         </Link>

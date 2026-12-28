@@ -5,11 +5,13 @@ import type { HomeContent } from "@/lib/types";
 
 function Tile({
   image,
+  title,
   text,
   sizes,
   className,
 }: {
   image: string;
+  title: string;
   text: string;
   sizes: string;
   className: string;
@@ -24,9 +26,8 @@ function Tile({
         className="object-cover transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/45 to-transparent px-4 pb-5 pt-14 sm:px-6">
-        <h3 className="text-[13px] font-semibold leading-relaxed text-white sm:text-[15px]">
-          {text}
-        </h3>
+        <h3 className="text-[13px] font-semibold uppercase leading-relaxed text-white sm:text-[15px]">{title}</h3>
+        <p className="text-[13px] font-medium leading-normal text-white sm:text-[15px]">{text}</p>
       </div>
     </div>
   );
@@ -38,7 +39,7 @@ export function ValuesGrid({ title, body, lead, tiles, joined = false }: HomeCon
     <section className={`section-gap ${joined ? "section-gap-joined" : ""} bg-white px-5 sm:px-8`}>
       <div className="mx-auto max-w-[1024px]">
         <SlideIn className="text-center">
-          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
+          <h2 className="title-section text-mist">
             {title}
           </h2>
           <p className="mt-3 text-sm tracking-[0.04em] text-mist sm:text-[15px]">

@@ -7,3 +7,13 @@ export const font = localFont({
   display: "swap",
   variable: "--font-site",
 });
+
+/** The slanted heavy style, only for the big faded model names. */
+export const markFont = localFont({
+  src: "./fonts/figtree-italic.woff2",
+  weight: "300 900",
+  style: "italic",
+  display: "swap",
+  preload: false,
+  variable: "--font-mark",
+});

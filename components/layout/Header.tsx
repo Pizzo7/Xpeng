@@ -81,12 +81,7 @@ export function Header() {
         <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
           <Link
             href="/test-drive"
-            className={[
-              "hidden h-[31px] items-center rounded-[3px] border px-5 text-xs font-semibold tracking-[0.04em] transition-colors md:inline-flex",
-              light
-                ? "border-white text-white hover:bg-white hover:text-mist"
-                : "border-mist text-mist hover:bg-mist hover:text-white",
-            ].join(" ")}
+            className={`btn btn-sm hidden md:inline-flex ${light ? "btn-line-light" : "btn-line"}`}
           >
             Book a Test Drive
           </Link>

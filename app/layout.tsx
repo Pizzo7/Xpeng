@@ -8,7 +8,7 @@ import { JsonLdOrganization } from "@/components/seo/JsonLdOrganization";
 import { site } from "@/lib/data";
 import { ogLocale, shareImage } from "@/lib/seo";
 import { theme, themeVars } from "@/lib/theme";
-import { font } from "@/site/font";
+import { font, markFont } from "@/site/font";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -56,7 +56,7 @@ export default function RootLayout({
     // The cookie script may mark <html> before React starts.
     <html lang={site.locale} style={themeVars} suppressHydrationWarning>
       <body
-        className={`${font.variable} min-h-screen flex flex-col font-sans`}
+        className={`${font.variable} ${markFont.variable} min-h-screen flex flex-col font-sans`}
       >
         <JsonLdOrganization />
         <a

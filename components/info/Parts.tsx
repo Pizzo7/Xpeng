@@ -11,13 +11,11 @@ import { isEnabled } from "@/lib/features";
 import { bandSizes, imageUrl } from "@/lib/media";
 import type { Action, CtaContent, HeroContent, PhotoItem, TextBlock } from "@/lib/types";
 
-const base =
-  "inline-flex h-11 items-center justify-center rounded-[3px] border px-7 text-[13px] font-semibold transition-colors";
 export const button = {
-  dark: `${base} border-mist bg-mist text-white hover:border-accent hover:bg-accent`,
-  line: `${base} border-mist text-mist hover:bg-mist hover:text-white`,
-  light: `${base} border-white bg-white text-mist hover:bg-transparent hover:text-white`,
-  lightLine: `${base} border-white text-white hover:bg-white hover:text-mist`,
+  dark: "btn btn-dark",
+  line: "btn btn-line",
+  light: "btn btn-light",
+  lightLine: "btn btn-line-light",
 };
 
 /**
@@ -50,7 +48,7 @@ export function InfoHero({
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
       <div className={`${wrap} relative z-10 grid w-full gap-8 pb-9 sm:pb-11 ${stats ? "lg:grid-cols-[1fr_auto] lg:items-end" : ""}`}>
         <LoadIn>
-          <h1 className="max-w-3xl text-balance font-display text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.04]">{title}</h1>
+          <h1 className="title-page max-w-3xl text-balance">{title}</h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-lg">{body}</p>
           {actions.length > 0 ? (
             <div className="mt-6 flex flex-wrap gap-3">
@@ -75,7 +73,7 @@ export function SectionIntro({ title, body, className = "" }: { title: string; b
   return (
     <div className={`grid gap-3 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16 ${className}`}>
       <SlideIn from="left">
-        <h2 className="text-balance font-display text-3xl text-mist sm:text-[42px] sm:leading-[1.1]">{title}</h2>
+        <h2 className="title-section text-balance text-mist">{title}</h2>
       </SlideIn>
       {body ? (
         <SlideIn from="right">
@@ -125,7 +123,7 @@ export function PhotoCards({ items: all, columns: wanted = 3 }: { items: PhotoIt
               />
             </div>
             <div className="flex flex-1 flex-col p-5 sm:p-6">
-              <h3 className="text-lg font-semibold leading-snug text-mist sm:text-xl">{item.title}</h3>
+              <h3 className="title-item text-mist">{item.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-mist/65">{item.body}</p>
               {item.action ? (
                 <span className="mt-auto pt-4 text-[13px] font-semibold text-mist transition-colors group-hover:text-accent">
@@ -161,7 +159,7 @@ export function Steps({ items }: { items: TextBlock[] }) {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mist text-[13px] font-semibold text-white">{index + 1}</span>
             <span aria-hidden className="h-px flex-1 bg-black/20" />
           </div>
-          <h3 className="mt-4 text-lg font-semibold text-mist">{item.title}</h3>
+          <h3 className="title-item mt-4 text-mist">{item.title}</h3>
           <p className="mt-1 text-sm leading-relaxed text-mist/65">{item.body}</p>
         </SlideIn>
       ))}
@@ -189,7 +187,7 @@ export function Split({
         </div>
       </SlideIn>
       <SlideIn from={flip ? "left" : "right"}>
-        <h2 className="text-balance font-display text-3xl text-mist sm:text-[38px] sm:leading-[1.12]">{title}</h2>
+        <h2 className="title-section text-balance text-mist">{title}</h2>
         <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-mist/70">{children}</div>
       </SlideIn>
     </div>
@@ -204,7 +202,7 @@ export function CtaBand({ title, body, image, actions }: CtaContent) {
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/10" />
       <div className={`${wrap} relative z-10 w-full py-12`}>
         <SlideIn from="left" className="max-w-lg">
-          <h2 className="text-balance font-display text-3xl sm:text-[44px] sm:leading-[1.08]">{title}</h2>
+          <h2 className="title-section text-balance">{title}</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/85">{body}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {actions.map((action, index) => (

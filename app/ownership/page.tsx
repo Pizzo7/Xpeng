@@ -38,7 +38,7 @@ export default function OwnershipPage() {
           {documents.map((item, index) => (
             <SlideIn key={item.title} from={sideFor(index, 4)} className="h-full">
               <div className="flex h-full flex-col rounded-[2px] border border-black/10 bg-white p-5">
-                <h3 className="text-lg font-semibold text-mist">{item.title}</h3>
+                <h3 className="title-item text-mist">{item.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-mist/65">{item.body}</p>
                 <ActionLink href={item.action.href} label={`${item.action.label} →`} className="mt-auto pt-4 text-[13px] font-semibold text-mist transition-colors hover:text-accent" />
               </div>
@@ -50,7 +50,7 @@ export default function OwnershipPage() {
       <Section id="questions">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <SlideIn from="left">
-            <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-[1.1]">{faq.title}</h2>
+            <h2 className="title-section text-mist">{faq.title}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-mist/65">{faq.body}</p>
           </SlideIn>
           <SlideIn from="right">

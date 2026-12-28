@@ -41,7 +41,7 @@ function Way({
       <svg viewBox="0 0 24 24" className="h-7 w-7 text-accent" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d={icons[icon]} />
       </svg>
-      <h2 className="mt-5 text-lg font-semibold text-mist">{title}</h2>
+      <h2 className="title-item mt-5 text-mist">{title}</h2>
       <p className="mt-1 text-sm leading-relaxed text-mist/65">{note}</p>
       <div className="mt-auto space-y-1 pt-5 text-[15px] font-semibold text-mist">{children}</div>
     </div>
@@ -105,7 +105,7 @@ export default function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            <h2 className="mt-6 text-xl font-semibold text-mist">{office.name}</h2>
+            <h2 className="title-item mt-6 text-mist">{office.name}</h2>
             <dl className="mt-3 divide-y divide-black/10 border-y border-black/10 text-sm">
               {office.details.map(({ label, value }) => (
                 <div key={label} className="grid grid-cols-[96px_1fr] gap-4 py-3">
@@ -121,13 +121,13 @@ export default function ContactPage() {
       <section className="section-gap overflow-hidden bg-ink-soft">
         <div className={wrap}>
           <SlideIn from="left">
-            <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">{content.showrooms.title}</h2>
+            <h2 className="title-section text-mist">{content.showrooms.title}</h2>
           </SlideIn>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {site.showrooms.map((showroom, index) => (
               <SlideIn key={showroom.id} from={sideFor(index, 3)}>
                 <div className="flex h-full flex-col rounded-[2px] border border-black/10 bg-white p-6">
-                  <h3 className="text-2xl font-semibold text-mist">{showroom.city}</h3>
+                  <h3 className="title-block text-mist">{showroom.city}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist/65">{showroom.address}</p>
                   <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-mist">
                     <a href={telHref(showroom.phone)} className={link}>{showroom.phone}</a>
@@ -143,12 +143,12 @@ export default function ContactPage() {
       <section className="section-gap overflow-hidden">
         <div className={`${wrap} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}>
           <SlideIn from="left">
-            <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">{content.closing.title}</h2>
+            <h2 className="title-section text-mist">{content.closing.title}</h2>
             <p className="mt-2 text-[15px] text-mist/65">{content.closing.body}</p>
           </SlideIn>
           <SlideIn from="right" className="flex flex-wrap gap-3">
-            <Link href="/test-drive" className="inline-flex h-11 items-center rounded-[3px] bg-mist px-7 text-[13px] font-semibold text-white transition-colors hover:bg-accent">Book a Test Drive</Link>
-            <Link href="/models" className="inline-flex h-11 items-center rounded-[3px] border border-mist px-7 text-[13px] font-semibold text-mist transition-colors hover:bg-mist hover:text-white">See all models</Link>
+            <Link href="/test-drive" className="btn btn-dark">Book a Test Drive</Link>
+            <Link href="/models" className="btn btn-line">See all models</Link>
           </SlideIn>
         </div>
       </section>

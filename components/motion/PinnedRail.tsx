@@ -120,7 +120,7 @@ export function RailCard({
       </div>
       <div className="flex min-h-[112px] flex-col px-[18px] pb-5 pt-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg font-semibold leading-snug text-mist">{title}</h3>
+          <h3 className="title-item text-mist">{title}</h3>
           <span className="pt-1.5 text-[10px] tracking-[0.14em] text-accent">
             {String(number).padStart(2, "0")}
           </span>

@@ -27,13 +27,13 @@ export default function ServicesPage() {
         <Section>
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <SlideIn from="left">
-              <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-[1.1]">{warranty.title}</h2>
+              <h2 className="title-section text-mist">{warranty.title}</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-mist/65">{warranty.body}</p>
             </SlideIn>
             <SlideIn from="right" className="grid grid-cols-2 gap-px overflow-hidden rounded-[2px] bg-white">
               {site.warranty.items.map(({ value, label }) => (
                 <div key={label} className="bg-mist px-4 py-10 text-center text-white">
-                  <p className="font-display text-4xl font-semibold sm:text-5xl">{value}</p>
+                  <p className="font-display text-4xl sm:text-5xl">{value}</p>
                   <p className="mt-2 text-sm text-white/75">{label}</p>
                 </div>
               ))}

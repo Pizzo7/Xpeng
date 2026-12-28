@@ -11,7 +11,7 @@ export function WhyBrand({ title, body, action, cards }: HomeContent["why"]) {
       id="why"
       intro={
         <>
-          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight lg:whitespace-nowrap">
+          <h2 className="title-section text-mist">
             {title}
           </h2>
           <p className="mt-3 max-w-[390px] text-[15px] leading-[1.45] text-mist/65">
@@ -19,7 +19,7 @@ export function WhyBrand({ title, body, action, cards }: HomeContent["why"]) {
           </p>
           <ActionLink
             {...action}
-            className="mt-5 inline-flex h-[34px] items-center rounded-[3px] border border-mist px-8 text-xs font-semibold text-mist transition-colors hover:bg-mist hover:text-white"
+            className="btn btn-line mt-5"
           />
         </>
       }

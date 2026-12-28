@@ -36,16 +36,16 @@ export default function ModelsPage() {
       <section className="section-gap overflow-hidden bg-mist text-white">
         <div className={`${wrap} flex flex-col gap-7 md:flex-row md:items-center md:justify-between`}>
           <SlideIn from="left">
-            <h2 className="font-display text-3xl sm:text-[42px] sm:leading-tight">Not sure which one fits?</h2>
+            <h2 className="title-section">Not sure which one fits?</h2>
             <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/75">
               Tell us how you drive and who comes along. We will suggest a model and arrange a visit.
             </p>
           </SlideIn>
           <SlideIn from="right" className="flex flex-wrap gap-3">
-            <Link href="/contact" className="inline-flex h-11 items-center rounded-[3px] bg-white px-7 text-[13px] font-semibold text-mist transition-colors hover:bg-accent-light">
+            <Link href="/contact" className="btn btn-light">
               Ask our team
             </Link>
-            <Link href="/test-drive" className="inline-flex h-11 items-center rounded-[3px] border border-white px-7 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-mist">
+            <Link href="/test-drive" className="btn btn-line-light">
               Book a Test Drive
             </Link>
           </SlideIn>

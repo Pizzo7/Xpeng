@@ -53,7 +53,7 @@ export function InteriorShowcase({ title, body, items: interiors }: HomeContent[
       <div className="mx-auto max-w-[1280px]">
         <SlideIn className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="font-display text-3xl sm:text-[42px] sm:leading-tight">
+            <h2 className="title-section">
               {title}
             </h2>
             <p className="mt-2 text-[15px] text-white/65">
@@ -82,12 +82,7 @@ export function InteriorShowcase({ title, body, items: interiors }: HomeContent[
                     ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
                     [next]?.focus();
                 }}
-                className={[
-                  "h-9 rounded-[2px] border px-5 text-xs font-semibold tracking-[0.04em] transition-colors",
-                  i === index
-                    ? "border-white bg-white text-mist"
-                    : "border-white/25 text-white hover:border-white",
-                ].join(" ")}
+                className="btn-tab btn-tab-dark"
               >
                 {getModel(item.model).name}
               </button>
@@ -130,7 +125,7 @@ export function InteriorShowcase({ title, body, items: interiors }: HomeContent[
           <p className="text-[15px] text-white/80">{active.line}</p>
           <Link
             href={model.href}
-            className="inline-flex h-[34px] shrink-0 items-center self-start rounded-[3px] border border-white px-6 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-mist"
+            className="btn btn-line-light shrink-0 self-start"
           >
             Explore the {model.name}
           </Link>

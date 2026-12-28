@@ -23,7 +23,7 @@ export function AppSection() {
           </div>
         </SlideIn>
         <SlideIn from="right">
-          <h2 className="font-display text-2xl text-mist sm:text-3xl">{title}</h2>
+          <h2 className="title-block text-mist">{title}</h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-mist/70">
             {body}
           </p>

@@ -65,7 +65,7 @@ export function MessageForm() {
 
   return (
     <form onSubmit={send} className="rounded-[2px] bg-ink-soft p-5 sm:p-8">
-      <h2 className="font-display text-2xl text-mist sm:text-[34px] sm:leading-tight">Send a message</h2>
+      <h2 className="title-block text-mist">Send a message</h2>
       <p className="mt-2 text-sm leading-relaxed text-mist/65">
         Fill this in, then choose WhatsApp or email. Your message opens ready to send.
       </p>
@@ -97,10 +97,10 @@ export function MessageForm() {
         </label>
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <button type="submit" value="whatsapp" className="h-12 rounded-[3px] bg-mist px-6 text-sm font-semibold text-white transition-colors hover:bg-accent">
+        <button type="submit" value="whatsapp" className="btn btn-dark">
           Send on WhatsApp
         </button>
-        <button type="submit" value="email" className="h-12 rounded-[3px] border border-mist px-6 text-sm font-semibold text-mist transition-colors hover:bg-mist hover:text-white">
+        <button type="submit" value="email" className="btn btn-line">
           Send by email
         </button>
       </div>

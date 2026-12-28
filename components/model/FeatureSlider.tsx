@@ -56,7 +56,7 @@ export function FeatureSlider({ id, title, items }: { id: string; title: string;
               <MediaFrame id={id} media={item} alt={item.title} sizes="(min-width: 640px) 90vw, 130vw" />
             </div>
             <div className="flex-1 bg-ink-soft px-5 py-5 sm:px-8 sm:py-6">
-              <h4 className="border-l-2 border-accent-bright pl-3 text-base font-semibold text-mist sm:text-lg">
+              <h4 className="title-item border-l-2 border-accent-bright pl-3 text-mist">
                 {item.title}
               </h4>
               <p className="mt-1.5 max-w-3xl pl-3.5 text-[13px] leading-relaxed text-mist/65 sm:text-sm">

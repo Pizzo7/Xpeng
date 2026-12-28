@@ -48,7 +48,7 @@ export default function ChargingPage() {
                   <Link href={model.href} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 border-b border-black/10 py-4 sm:grid-cols-[1.2fr_1fr_auto]">
                     <span className="text-lg font-semibold text-mist transition-colors group-hover:text-accent">{model.fullName}</span>
                     <span className="order-3 col-span-2 text-sm text-mist/65 sm:order-none sm:col-span-1">{system}</span>
-                    <span className="font-display text-2xl font-semibold text-mist sm:text-3xl">{time}</span>
+                    <span className="font-display text-2xl text-mist sm:text-3xl">{time}</span>
                   </Link>
                 </SlideIn>
               );

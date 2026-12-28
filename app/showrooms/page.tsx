@@ -25,7 +25,7 @@ export default function ShowroomsPage() {
               <article className="flex h-full flex-col overflow-hidden rounded-[2px] border border-black/10 bg-white">
                 <MapPlaceholder mapUrl={showroom.mapUrl} label={showroom.name} lat={showroom.lat} lng={showroom.lng} />
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h2 className="text-2xl font-semibold text-mist">{showroom.city}</h2>
+                  <h2 className="title-block text-mist">{showroom.city}</h2>
                   <dl className="mt-3 divide-y divide-black/10 border-y border-black/10 text-sm">
                     {[
                       ["Address", showroom.address],

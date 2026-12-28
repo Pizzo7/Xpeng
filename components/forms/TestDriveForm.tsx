@@ -119,7 +119,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
           className="rounded-sm border border-mist/30 bg-ink-soft p-8 shadow-card"
           role="status"
         >
-          <h3 className="font-display text-2xl text-mist">Request received</h3>
+          <h3 className="title-block text-mist">Request received</h3>
           <p className="mt-3 leading-relaxed text-mist-dim">
             Thank you. Our team will confirm your test drive shortly. For a
             faster reply, WhatsApp us on {site.whatsapp}.
@@ -155,7 +155,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
         noValidate
       >
         <div className="pb-1">
-          <h2 className="font-display text-2xl text-mist">
+          <h2 className="title-block text-mist">
             Request your test drive
           </h2>
           <p className="mt-1 text-sm text-mist-dim">
@@ -278,8 +278,6 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
 
         <Button
           type="submit"
-          variant="solid"
-          size="lg"
           className="w-full sm:w-auto"
           disabled={status === "loading"}
         >

@@ -17,14 +17,14 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
     <section id="colors" className="section-gap scroll-mt-[63px] overflow-hidden bg-white">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <SlideIn className="text-center">
-          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">{title}</h2>
+          <h2 className="title-section text-mist">{title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-mist/65">{body}</p>
         </SlideIn>
 
         <SlideIn from="right" className="relative mx-auto mt-6 w-full max-w-[1080px] sm:mt-7">
           <span
             aria-hidden
-            className="pointer-events-none absolute -top-[6%] left-0 select-none whitespace-nowrap text-[clamp(5rem,20vw,16rem)] font-semibold italic leading-none tracking-[-0.04em] text-black/[0.05]"
+            className="pointer-events-none absolute -top-[6%] left-0 select-none whitespace-nowrap text-[clamp(5rem,20vw,16rem)] model-mark"
           >
             {page.name}
           </span>
@@ -77,7 +77,7 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
               type="button"
               aria-pressed={measured}
               onClick={() => setMeasured((value) => !value)}
-              className="h-9 rounded-[3px] border border-black/20 px-5 text-xs font-semibold text-mist transition-colors hover:border-mist"
+              className="btn-tab"
             >
               {measured ? "Hide dimensions" : "Show dimensions"}
             </button>

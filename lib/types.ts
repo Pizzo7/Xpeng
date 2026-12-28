@@ -264,6 +264,7 @@ export interface Interior {
 
 export interface PictureTile {
   image: string;
+  title: string;
   text: string;
 }
 

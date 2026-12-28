@@ -33,7 +33,7 @@ export default function AboutPage() {
         <section className="section-gap overflow-hidden bg-mist text-white">
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
             <SlideIn from="left" className="mx-auto max-w-2xl text-center">
-              <h2 className="font-display text-3xl sm:text-[42px] sm:leading-tight">{company.title}</h2>
+              <h2 className="title-section">{company.title}</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-white/70">{company.body}</p>
             </SlideIn>
             <Stats className="mx-auto mt-8 max-w-4xl" items={company.stats} />
@@ -42,7 +42,7 @@ export default function AboutPage() {
                 <SlideIn as="li" key={year} from={sideFor(index, 6)} delay={index * 0.05}>
                   <div className="relative border-t border-white/25 pt-4">
                     <span aria-hidden className="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-accent-bright" />
-                    <h3 className="font-display text-2xl font-semibold">{year}</h3>
+                    <h3 className="title-block">{year}</h3>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-white/70">{text}</p>
                   </div>
                 </SlideIn>

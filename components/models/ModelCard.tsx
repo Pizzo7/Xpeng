@@ -5,9 +5,9 @@ import { imageUrl } from "@/lib/media";
 import type { ModelItem, PageStat } from "@/lib/types";
 
 const primary =
-  "inline-flex h-10 items-center rounded-[3px] bg-mist px-5 text-xs font-semibold text-white transition-colors hover:bg-accent";
+  "btn btn-dark";
 const secondary =
-  "inline-flex h-10 items-center rounded-[3px] border border-black/25 px-5 text-xs font-semibold text-mist transition-colors hover:border-mist";
+  "btn btn-line";
 
 export type CardModel = ModelItem & { stats: PageStat[] };
 
@@ -35,7 +35,7 @@ export function ModelCard({ model, wide = false }: { model: CardModel; wide?: bo
       </Link>
       <div className={`flex flex-1 flex-col p-5 sm:p-6 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className={`font-display font-semibold text-mist ${wide ? "text-3xl lg:text-5xl" : "text-2xl"}`}>
+          <h3 className={`text-mist ${wide ? "title-section" : "title-block"}`}>
             <Link href={model.href} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist">
               {model.fullName}
             </Link>

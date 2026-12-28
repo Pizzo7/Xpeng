@@ -65,7 +65,7 @@ export function FilmShowcase({ title, body, items: films }: HomeContent["films"]
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
         <SlideIn from="left">
-          <h2 id="films-title" className="font-display text-3xl sm:text-[42px] sm:leading-tight">
+          <h2 id="films-title" className="title-section">
             {title}
           </h2>
           <p className="mt-2 text-[15px] text-white/65">{body}</p>
@@ -167,7 +167,7 @@ export function FilmShowcase({ title, body, items: films }: HomeContent["films"]
             </ul>
             <Link
               href={model.href}
-              className="mt-4 inline-flex h-10 shrink-0 items-center justify-center rounded-[3px] border border-white px-6 text-xs font-semibold transition-colors hover:bg-white hover:text-mist"
+              className="btn btn-line-light mt-4 shrink-0"
             >
               Explore the {model.name}
             </Link>

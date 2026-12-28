@@ -16,7 +16,7 @@ export function ExperienceBand({ title, body, image, cards: all }: HomeContent["
         <ParallaxImage src={imageUrl(image)} />
         <div aria-hidden className="absolute inset-0 bg-black/25" />
         <SlideIn className="relative z-10 text-center">
-          <h2 className="font-display text-[clamp(2.5rem,8vw,6rem)] font-semibold text-white">
+          <h2 className="title-page text-white">
             {title}
           </h2>
           <p className="mt-2 text-sm text-white/90 sm:text-base">
@@ -38,7 +38,7 @@ export function ExperienceBand({ title, body, image, cards: all }: HomeContent["
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-mist">{card.title}</h3>
+              <h3 className="title-item mt-4 text-mist">{card.title}</h3>
               <p className="mt-1 text-sm text-mist/70">{card.body}</p>
               <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
                 {card.action.label} &rarr;

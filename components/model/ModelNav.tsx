@@ -113,7 +113,7 @@ export function ModelNav({
         </div>
         <Link
           href={testDriveHref}
-          className="hidden h-[34px] shrink-0 items-center rounded-[3px] bg-mist px-5 text-xs font-semibold text-white transition-colors hover:bg-accent sm:inline-flex"
+          className="btn btn-dark btn-sm hidden shrink-0 sm:inline-flex"
         >
           Book a Test Drive
         </Link>

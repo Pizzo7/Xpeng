@@ -12,7 +12,7 @@ export function NewsStrip({ title, body, stories, joined = false }: HomeContent[
     <section className={`section-gap ${joined ? "section-gap-joined" : ""} bg-white px-5 sm:px-8`}>
       <div className="mx-auto max-w-[1010px]">
         <SlideIn className="text-center">
-          <h2 className="font-display text-3xl text-mist sm:text-[42px] sm:leading-tight">
+          <h2 className="title-section text-mist">
             {title}
           </h2>
           <p className="mt-3 text-xs text-mist">
@@ -47,7 +47,7 @@ export function NewsStrip({ title, body, stories, joined = false }: HomeContent[
           <a
             href={site.links.news}
             {...externalProps(site.links.news)}
-            className="inline-flex h-[34px] items-center rounded-[3px] border border-mist px-6 text-xs font-semibold text-mist transition-colors hover:bg-mist hover:text-white"
+            className="btn btn-line"
           >
             Learn more
           </a>

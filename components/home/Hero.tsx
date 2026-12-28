@@ -18,9 +18,9 @@ const TRAVEL = 80;
 const SWIPE_PX = 45;
 
 const outline =
-  "inline-flex h-10 items-center rounded-[3px] border border-white px-6 text-xs font-semibold tracking-[0.04em] text-white transition-colors hover:bg-white hover:text-mist";
+  "btn btn-line-light";
 const solid =
-  "inline-flex h-10 items-center rounded-[3px] border border-white bg-white px-6 text-xs font-semibold tracking-[0.04em] text-mist transition-colors hover:bg-transparent hover:text-white";
+  "btn btn-light";
 
 /** Picture of one slide. Its film starts once the page has loaded, and fades in over it. */
 function SlideMedia({ slide, first }: { slide: Slide; first: boolean }) {
@@ -147,7 +147,7 @@ export function Hero({ slides }: HomeContent["hero"]) {
           key={text.model}
           className={`pointer-events-auto ${direction === 0 ? "" : leaving === index ? "fade-rise" : "fade-up-out"}`}
         >
-          <h1 className="font-display text-[clamp(2rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] text-white">
+          <h1 className="title-page uppercase text-white">
             {model.fullName}
           </h1>
           <p className="mt-4 max-w-md text-base text-white sm:text-lg">

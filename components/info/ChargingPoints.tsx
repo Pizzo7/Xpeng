@@ -21,7 +21,7 @@ export function ChargingPoints({ points }: { points: ChargingPoint[] }) {
             type="button"
             aria-pressed={city === name}
             onClick={() => setCity(name)}
-            className={`h-10 rounded-[3px] border px-5 text-[13px] font-semibold transition-colors ${city === name ? "border-mist bg-mist text-white" : "border-black/20 text-mist hover:border-mist"}`}
+            className="btn-tab"
           >
             {name}
           </button>
@@ -32,7 +32,7 @@ export function ChargingPoints({ points }: { points: ChargingPoint[] }) {
           <SlideIn key={point.id} from={sideFor(index, 3)} className="h-full">
             <article className="flex h-full flex-col rounded-[2px] border border-black/10 bg-ink-soft p-5 sm:p-6">
               <p className="text-[13px] font-semibold text-accent">{point.city}</p>
-              <h3 className="mt-1 text-xl font-semibold text-mist">{point.name}</h3>
+              <h3 className="title-item mt-1 text-mist">{point.name}</h3>
               <p className="mt-1.5 text-sm text-mist/65">{point.address}</p>
               <dl className="mt-4 divide-y divide-black/10 border-y border-black/10 text-sm">
                 {[

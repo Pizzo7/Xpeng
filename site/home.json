@@ -31,13 +31,13 @@
   },
   "why": {
     "title": "Why Choose {brand}",
-    "body": "Drive smarter. Ride safer. NGP, Xmart OS and OTA keep evolving – backed by Euro NCAP five-star safety.",
+    "body": "Drive smarter. Ride safer. NGP, Xmart OS and OTA keep evolving, backed by Euro NCAP five-star safety.",
     "action": { "href": "/about", "label": "Discover {brand}" },
     "cards": [
-      { "title": "NGP", "body": "Intelligent driving assistance – easy to drive, easy to park. (Subject to pending regulatory approval)", "image": "/models/gx/drive" },
+      { "title": "NGP", "body": "Intelligent driving assistance. Easy to drive, easy to park. (Subject to pending regulatory approval)", "image": "/models/gx/drive" },
       { "title": "Xmart OS", "body": "From driving cockpit to intelligent space.", "image": "/home/xmart-os" },
       { "title": "OTA", "body": "New experience brought to you with each upgrade.", "image": "/home/ota" },
-      { "title": "Safety", "body": "Euro NCAP five-star safety – tested rigorously, trusted always.", "image": "/models/g7/battery" }
+      { "title": "Safety", "body": "Euro NCAP five-star safety. Tested rigorously, trusted always.", "image": "/models/g7/battery" }
     ]
   },
   "interiors": {
@@ -113,12 +113,12 @@
   "values": {
     "title": "Intelligently Moving Your World",
     "body": "Mobility is changing. It is no longer just about movement. It’s about human experience.",
-    "lead": { "image": "/home/sustainability", "text": "SUSTAINABILITY - Our commitment to a cleaner future" },
+    "lead": { "image": "/home/sustainability", "title": "Sustainability", "text": "Our commitment to a cleaner future" },
     "tiles": [
-      { "image": "/models/p7-plus/sensors", "text": "INTELLIGENCE - Technology that keeps learning" },
-      { "image": "/models/gx/frame", "text": "QUALITY - Held to a higher standard" },
-      { "image": "/models/g7/lake", "text": "EXPERIENCE - More than just A to B" },
-      { "image": "/models/gx/suspension", "text": "EXPLORATION - Off the beaten track" }
+      { "image": "/models/p7-plus/sensors", "title": "Intelligence", "text": "Technology that keeps learning" },
+      { "image": "/models/gx/frame", "title": "Quality", "text": "Held to a higher standard" },
+      { "image": "/models/g7/lake", "title": "Experience", "text": "More than just A to B" },
+      { "image": "/models/gx/suspension", "title": "Exploration", "text": "Off the beaten track" }
     ]
   },
   "news": {

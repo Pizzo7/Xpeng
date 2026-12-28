@@ -158,7 +158,7 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
               ))}
 
               <div className="pt-4" onClick={onClose}>
-                <Button href="/test-drive" variant="solid" className="w-full rounded">
+                <Button href="/test-drive" className="w-full">
                   Book a Test Drive
                 </Button>
               </div>

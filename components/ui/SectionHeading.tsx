@@ -30,7 +30,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-display text-[1.75rem] leading-tight text-balance text-mist sm:text-4xl md:text-5xl">
+      <h2 className="title-section text-balance text-mist">
         {title}
       </h2>
       {description ? (

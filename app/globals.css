@@ -92,8 +92,178 @@ button {
   }
 
   .font-display {
-    font-weight: 600;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Headings, matched to xpeng.com. Four sizes that grow with the screen. */
+@layer components {
+  /* Page title */
+  .title-page {
+    font-size: clamp(2.5rem, 4.7vw, 5.6rem);
+    font-weight: 650;
     letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  /* Section heading */
+  .title-section {
+    font-size: clamp(1.8rem, 2.65vw, 3.15rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  /* Heading inside a section */
+  .title-block {
+    font-size: clamp(1.5rem, 1.85vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  /* Card or item heading */
+  .title-item {
+    font-size: clamp(1.125rem, 1.17vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.33;
+  }
+
+  /* Buttons, matched to xpeng.com: a green fill slides in from the left on hover. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 8rem;
+    height: 2.75rem;
+    padding: 0 1.5rem;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  }
+
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background: var(--accent-bright);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .btn-dark {
+    background: var(--mist);
+    color: #fff;
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--mist);
+  }
+
+  .btn-line {
+    border-color: var(--mist);
+    color: var(--mist);
+  }
+
+  .btn-line-light {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .btn-sm {
+    min-width: 5.5rem;
+    height: 2rem;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+  }
+
+  @media (min-width: 1024px) {
+    .btn:not(.btn-sm) {
+      height: 2.625rem;
+      padding: 0 1.75rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn:hover::after {
+      transform: none;
+    }
+  }
+
+  .btn:active::after {
+    transform: none;
+  }
+
+  .btn:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* Choice buttons: one of a row is selected. */
+  .btn-tab {
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border: 1px solid #e6e6e1;
+    border-radius: 4px;
+    background: #fff;
+    color: #63635c;
+    font-size: 0.8125rem;
+    transition: border-color 0.3s, color 0.3s, background-color 0.3s;
+  }
+
+  .btn-tab:hover {
+    border-color: var(--mist);
+    color: var(--mist);
+  }
+
+  .btn-tab:is([aria-selected="true"], [aria-pressed="true"]) {
+    border-color: var(--mist);
+    background: var(--mist);
+    color: #fff;
+  }
+
+  .btn-tab-dark {
+    border-color: rgb(255 255 255 / 0.25);
+    background: transparent;
+    color: #fff;
+  }
+
+  .btn-tab-dark:hover {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .btn-tab-dark[aria-selected="true"] {
+    border-color: #fff;
+    background: #fff;
+    color: var(--mist);
+  }
+
+  /* Big faded model name behind a car */
+  .model-mark {
+    font-family: var(--font-mark), var(--font-site), sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    color: rgb(0 0 0 / 0.05);
   }
 }
 
@@ -174,6 +344,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .photo-waiting {
     animation: none;
+  }
+  .btn::after {
+    transition: none;
   }
 }
 

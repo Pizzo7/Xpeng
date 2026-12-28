@@ -8,7 +8,7 @@ export function LegalPage({ headline, intro, updated, sections, links }: LegalCo
     <div className="bg-white">
       <header className="bg-ink-soft">
         <div className={`${wrap} py-9 sm:py-12`}>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-mist sm:text-[56px]">{headline}</h1>
+          <h1 className="title-section text-mist">{headline}</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-mist/70 sm:text-lg">{intro}</p>
           <p className="mt-4 text-[13px] text-mist/65">Last updated: {updated}</p>
         </div>
@@ -32,7 +32,7 @@ export function LegalPage({ headline, intro, updated, sections, links }: LegalCo
         <div className="max-w-[720px]">
           {sections.map((section, index) => (
             <section key={section.id} id={section.id} className="scroll-mt-24 border-b border-black/10 py-6 first:pt-0">
-              <h2 className="text-xl font-semibold leading-snug text-mist sm:text-2xl">
+              <h2 className="title-item text-mist">
                 {index + 1}. {section.title}
               </h2>
               <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-mist/75">

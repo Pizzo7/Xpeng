@@ -74,7 +74,7 @@ const socialLabels: Record<string, string> = {
 };
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mist";
 
 function FooterLink({
   href,
@@ -87,7 +87,7 @@ function FooterLink({
     <Link
       href={href}
       {...externalProps(href)}
-      className={`inline-block rounded-sm text-sm leading-6 text-white/65 transition-colors duration-200 hover:text-white ${focusRing}`}
+      className={`inline-block rounded-sm text-sm leading-6 text-mist/70 transition-colors duration-200 hover:text-mist ${focusRing}`}
     >
       {children}
     </Link>
@@ -102,7 +102,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-mist text-white">
+    <footer className="border-t border-black/10 bg-white text-mist">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-10 py-10 lg:grid-cols-[300px_1fr] lg:gap-20 lg:py-12">
           <div>
@@ -111,14 +111,14 @@ export function Footer() {
               aria-label={`${site.siteName} home`}
               className={`inline-block rounded-sm ${focusRing}`}
             >
-              <BrandLogo tone="light" className="relative -ml-1 h-[52px] w-[156px]" />
+              <BrandLogo tone="dark" className="relative -ml-1 h-[52px] w-[156px]" />
             </Link>
-            <p className="mt-4 max-w-[280px] text-sm leading-6 text-white/65">
+            <p className="mt-4 max-w-[280px] text-sm leading-6 text-mist/70">
               {site.distributor}.
             </p>
             <Link
               href="/test-drive"
-              className={`mt-5 inline-flex h-10 items-center rounded-[3px] bg-white px-6 text-xs font-semibold text-mist transition-colors hover:bg-accent-soft ${focusRing}`}
+              className="btn btn-dark mt-5"
             >
               Book a Test Drive
             </Link>
@@ -130,7 +130,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={socialLabels[name] ?? name}
-                    className={`flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] transition-colors hover:bg-white/20 ${focusRing}`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.05] transition-colors hover:bg-black/10 ${focusRing}`}
                   >
                     <SocialIcon name={name} />
                   </a>
@@ -145,7 +145,7 @@ export function Footer() {
           >
             {footerColumns.map((column) => (
               <div key={column.title}>
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="text-sm font-semibold text-mist">
                   {column.title}
                 </h2>
                 <ul className="mt-4 space-y-2.5">
@@ -160,7 +160,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 pb-24 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:gap-8 sm:pb-8 sm:pr-20">
+        <div className="flex flex-col gap-3 border-t border-black/10 pb-24 pt-6 text-xs text-mist/65 sm:flex-row sm:items-center sm:gap-8 sm:pb-8 sm:pr-20">
           <p>
             © <CurrentYear buildYear={buildYear} /> {site.siteName}. All rights reserved.
           </p>
@@ -169,7 +169,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`rounded-sm transition-colors hover:text-white ${focusRing}`}
+                  className={`rounded-sm transition-colors hover:text-mist ${focusRing}`}
                 >
                   {link.label}
                 </Link>
