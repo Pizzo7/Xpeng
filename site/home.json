@@ -3,7 +3,7 @@
     "title": "Electric cars in {country}",
     "description": "Quiet power. Long range. Explore {brand} electric cars and book a test drive in {country}."
   },
-  "sections": ["hero", "finder", "films", "why", "interiors", "experience", "values", "news", "app"],
+  "sections": ["hero", "finder", "films", "why", "interiors", "experience", "values", "news", "warranty", "app"],
   "hero": {
     "slides": [
       { "model": "gx", "tagline": "The new tech flagship, now coming to {country}.", "image": "/models/gx/front", "video": "/models/gx/hero-film.mp4" },

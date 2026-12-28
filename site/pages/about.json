@@ -14,15 +14,20 @@
       "title": "A local team you can rely on",
       "image": "/models/g9/arrival",
       "paragraphs": [
-        "XPENG Ghana draws on the experience of Hyundai Motors and Investment Ghana Ltd, an authorised Hyundai dealer. That business sells SUVs, sedans, hatchbacks and minibuses, and looks after them with spare parts and servicing, including repairs, brakes, fluids, batteries and oil changes."
+        "{siteName} builds on the automotive expertise of Stallion Motors, an authorised dealer for renowned global automotive brands. Stallion Motors offers a diverse range of SUVs, sedans, hatchbacks and minibuses, backed by comprehensive after-sales support, including spare parts, routine maintenance, vehicle repairs, brake servicing, fluid checks, battery replacements and oil changes."
       ]
     },
     {
-      "title": "Close to home, across {country}",
+      "title": "Close to Home, Across {country}",
       "image": "/models/gx/adventure",
       "paragraphs": [
-        "Its branches in Accra, Tema, Kumasi, Takoradi and Tamale give customers support close to home, and it has set up an assembly plant in Tema as a step towards local manufacturing and jobs. It has also been recognised in Ghana's motor industry awards, including Automobile Brand of the Year in 2022, and it supports education, the environment and community development.",
-        "We bring that same focus on quality, reliability and community to every {brand} we deliver, led by the XPENG GX."
+        "With branches in Accra, Tema, Kumasi, Takoradi and Tamale, Stallion Motors brings trusted automotive support closer to customers across {country}. Its vehicle assembly plant in Tema represents a significant step towards strengthening local manufacturing and creating employment opportunities.",
+        "Stallion Motors has also earned recognition within {country}’s automotive industry, including the Automobile Brand of the Year award in 2022. Beyond the automotive sector, the company actively supports education, environmental sustainability and community development.",
+        "At {siteName}, we carry forward this commitment to quality, reliability and community in every vehicle we deliver, with the XPENG GX leading the way."
+      ],
+      "closing": [
+        "{company}",
+        "Authorized {brand} distributor in {country}"
       ]
     }
   ],

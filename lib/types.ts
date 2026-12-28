@@ -157,6 +157,8 @@ export interface SiteData {
   showrooms: Showroom[];
   warranty: { note: string; items: PageStat[] };
   pages: Record<PageKey, boolean>;
+  /** Links that are hidden everywhere for now. */
+  hidden?: string[];
   links: Record<string, string>;
   /** The brand's own sites. Links to them open in the same tab. */
   brandDomains: string[];
@@ -236,6 +238,7 @@ export type HomeSectionKey =
   | "experience"
   | "values"
   | "news"
+  | "warranty"
   | "app";
 
 export interface HeroSlide {
@@ -291,7 +294,8 @@ interface Page {
 
 export interface AboutContent extends Page {
   hero: HeroContent;
-  story: { title: string; image: string; paragraphs: string[] }[];
+  /** closing: a short sign-off, the first line in bold */
+  story: { title: string; image: string; paragraphs: string[]; closing?: string[] }[];
   /** Facts about the maker. Leave it out to hide the dark band. */
   company?: TextBlock & { stats: PageStat[]; milestones: { year: string; text: string }[] };
   lineup: TextBlock;

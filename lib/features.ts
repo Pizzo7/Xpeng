@@ -12,9 +12,9 @@ const paths: [string, PageKey][] = [
   ["/technology", "technology"],
 ];
 
-/** False for links to pages that are switched off in site/config.json. */
+/** False for links that are hidden or switched off in site/config.json. */
 export function isEnabled(href: string): boolean {
-  if (!href) return false;
+  if (!href || site.hidden?.includes(href)) return false;
   if (site.links.news && href.startsWith(site.links.news)) return site.pages.news;
   if (!href.startsWith("/")) return true;
   if (href.endsWith("#app") && !site.pages.app) return false;

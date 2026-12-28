@@ -9,7 +9,7 @@ import path from "node:path";
 // Visitors get the smaller sizes from build-images.mjs, so originals may be larger than what is sent.
 const MAX_IMAGE_KB = 2000;
 const MAX_FILM_MB = 5;
-const SECTIONS = ["hero", "finder", "films", "why", "interiors", "experience", "values", "news", "app"];
+const SECTIONS = ["hero", "finder", "films", "why", "interiors", "experience", "values", "news", "warranty", "app"];
 const ROUTES = {
   "/": true, "/models": true, "/test-drive": true, "/contact": true, "/privacy": true, "/terms": true,
   "/about": "about", "/charging-points": "charging", "/news": "news", "/ownership": "ownership",

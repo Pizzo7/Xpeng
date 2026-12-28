@@ -8,6 +8,7 @@ import { ModelFinder } from "@/components/home/ModelFinder";
 import { NewsStrip } from "@/components/home/NewsStrip";
 import { ValuesGrid } from "@/components/home/ValuesGrid";
 import { WhyBrand } from "@/components/home/WhyBrand";
+import { WarrantySection } from "@/components/info/WarrantySection";
 import { homeContent as home } from "@/lib/content";
 import { site } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
@@ -37,11 +38,12 @@ const registry: Record<HomeSectionKey, HomeSection> = {
   experience: { render: () => <ExperienceBand {...home.experience} />, whiteBottom: true },
   values: { render: (joined) => <ValuesGrid {...home.values} joined={joined} />, whiteTop: true, whiteBottom: true },
   news: { render: (joined) => <NewsStrip {...home.news} joined={joined} />, whiteTop: true, whiteBottom: true },
+  warranty: { render: (joined) => <WarrantySection joined={joined} />, whiteTop: true, whiteBottom: true },
   app: { render: () => <AppSection /> },
 };
 
 const shown = home.sections.filter(
-  (key) => !((key === "news" && !site.pages.news) || (key === "app" && !site.pages.app)),
+  (key) => !((key === "news" && !site.pages.news) || (key === "app" && !site.pages.app) || (key === "warranty" && !site.warranty.items.length)),
 );
 
 export default function HomePage() {

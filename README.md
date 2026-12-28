@@ -33,8 +33,8 @@ Built with Next.js 15 (App Router), TypeScript, Tailwind CSS, React Hook Form an
 
 ## Before launch
 
-- **Test-drive requests are not sent to anyone yet.** `app/api/test-drive/route.ts` checks
-  them and writes them to the server log. Connect email or a CRM there.
+- **Test-drive requests are emailed through Resend.** Set `RESEND_API_KEY` and
+  `TEST_DRIVE_EMAIL` on the host, as explained in `.env.example`.
 - Set `siteUrl` in `site/config.json` to the real web address.
 - Confirm prices, range, warranty and the distributor wording with the client.
 

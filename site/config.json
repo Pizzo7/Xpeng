@@ -21,7 +21,7 @@
   "phone": "+233 53 655 5355",
   "phoneAlt": "+233 53 655 5515",
   "whatsapp": "+233 53 655 5355",
-  "email": "nextsocialgh@gmail.com",
+  "email": "sales@xpengghana.com",
   "socials": {
     "instagram": "https://instagram.com/xpengghana",
     "facebook": "https://facebook.com/xpengghana",
@@ -87,12 +87,17 @@
     "about": true,
     "app": true,
     "charging": true,
-    "news": true,
+    "news": false,
     "ownership": true,
     "services": true,
     "showrooms": true,
     "technology": true
   },
+  "hidden": [
+    "/technology/ai-robot",
+    "{links.investors}",
+    "{links.esg}"
+  ],
   "links": {
     "news": "https://www.xpeng.com/news",
     "userManual": "https://www.xpeng.com/user-manual",

@@ -21,8 +21,8 @@ so replace all of them on a new site.
 7. **Check it**: `npm run check:site` lists missing pictures, broken links and unknown models.
 8. **Remove the old media**: `npm run check:site -- --unused` lists files nothing uses.
 9. **Replace the browser icons**: `app/icon.png` and `app/apple-icon.png`.
-10. **Connect the test-drive form.** Requests are only written to the server log until
-    you connect email or a CRM in `app/api/test-drive/route.ts`.
+10. **Connect the test-drive form.** Fill in the settings in `.env.example`. Without them the
+    live form shows an error, so no request is lost without anyone knowing.
 11. **Build it**: `npm run build`, then `npm start` to look at the result.
 
 ## What each file controls
@@ -42,13 +42,18 @@ so replace all of them on a new site.
 
 Change the order of `sections` in `site/home.json`, or delete a name to hide that section:
 
-`hero`, `finder`, `films`, `why`, `interiors`, `experience`, `values`, `news`, `app`
+`hero`, `finder`, `films`, `why`, `interiors`, `experience`, `values`, `news`, `warranty`, `app`
 
 ### Pages on or off
 
 Set a page to `false` under `pages` in `site/config.json`. Its address then shows "not found",
 and links to it disappear from the menu, footer, buttons and sitemap. Home, models,
 test drive, contact, privacy and terms are always on.
+
+### Hiding one link or technology page
+
+Add its address to `hidden` in `site/config.json`, e.g. `"/technology/ai-robot"` or
+`"{links.esg}"`. It disappears everywhere. Delete the line to show it again.
 
 ### Outside links
 

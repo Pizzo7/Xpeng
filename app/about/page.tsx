@@ -25,6 +25,13 @@ export default function AboutPage() {
             {part.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
+            {part.closing ? (
+              <p>
+                {part.closing.map((line, i) => (
+                  <span key={line} className={`block ${i === 0 ? "font-semibold text-mist" : ""}`}>{line}</span>
+                ))}
+              </p>
+            ) : null}
           </Split>
         </Section>
       ))}
