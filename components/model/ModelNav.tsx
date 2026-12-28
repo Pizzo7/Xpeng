@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { MenuIcon } from "@/components/ui/MenuIcon";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { site } from "@/lib/data";
 
@@ -122,9 +123,9 @@ export function ModelNav({
           aria-label="Open menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
-          className="-mr-1 inline-flex h-10 w-10 shrink-0 items-center justify-center text-lg text-mist lg:hidden"
+          className="press -mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center text-mist lg:hidden"
         >
-          <span aria-hidden>☰</span>
+          <MenuIcon />
         </button>
       </div>
       <MobileNav open={menuOpen} onClose={closeMenu} pathname={pathname} />

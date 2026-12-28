@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { MenuIcon } from "@/components/ui/MenuIcon";
 import { Button } from "@/components/ui/Button";
 import {
   externalProps,
@@ -136,11 +137,11 @@ export function MobileNav({ open, onClose, pathname }: MobileNavProps) {
               <button
                 ref={closeRef}
                 type="button"
-                className="press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-transparent text-mist"
+                className="press -mr-1.5 inline-flex h-11 w-11 items-center justify-center text-mist"
                 aria-label="Close menu"
                 onClick={onClose}
               >
-                <span aria-hidden>✕</span>
+                <MenuIcon open />
               </button>
             </div>
 

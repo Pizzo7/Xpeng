@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { NavDropdown } from "@/components/layout/NavDropdown";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { MenuIcon } from "@/components/ui/MenuIcon";
 import { site } from "@/lib/data";
 import { isGroupActive, primaryNav } from "@/lib/nav";
 import { useOnScroll } from "@/lib/motion";
@@ -57,7 +58,7 @@ export function Header() {
           className="relative z-10 block min-w-0 shrink-0"
           aria-label={`${site.siteName} home`}
         >
-          <BrandLogo tone={light ? "light" : "dark"} className="relative h-6 w-[110px] sm:h-7 sm:w-[132px]" />
+          <BrandLogo tone={light ? "light" : "dark"} className="relative top-[3px] -ml-1 h-12 w-36 lg:top-0 lg:ml-0 lg:h-7 lg:w-[132px]" />
         </Link>
 
         <nav
@@ -87,15 +88,13 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="press relative z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-transparent sm:h-10 sm:w-10 lg:hidden"
+            className="press relative z-20 -mr-1.5 inline-flex h-11 w-11 items-center justify-center lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
           >
-            <span aria-hidden className="text-lg">
-              {open ? "✕" : "☰"}
-            </span>
+            <MenuIcon open={open} />
           </button>
         </div>
       </div>
