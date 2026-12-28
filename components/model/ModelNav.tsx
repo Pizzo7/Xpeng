@@ -79,7 +79,7 @@ export function ModelNav({
       className="sticky top-0 z-40 border-b border-black/10 bg-white"
       data-model-bar
     >
-      <div className="mx-auto flex h-[63px] items-center gap-4 px-4 sm:gap-6 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[55px] items-center gap-4 px-4 sm:gap-6 sm:px-8 lg:px-10">
         <Link
           href="/"
           aria-label={`${site.siteName} home`}
@@ -114,7 +114,7 @@ export function ModelNav({
               <span
                 aria-hidden
                 className={[
-                  "absolute inset-x-0 bottom-0 h-[2px] bg-accent-bright transition-transform duration-300",
+                  "absolute inset-x-0 top-1/2 mt-[15px] h-[2px] bg-accent-bright transition-transform duration-300",
                   active === item.id ? "scale-x-100" : "scale-x-0",
                 ].join(" ")}
               />

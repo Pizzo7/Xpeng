@@ -14,7 +14,7 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
   const [measured, setMeasured] = useState(false);
 
   return (
-    <section id="colors" className="section-gap scroll-mt-[63px] overflow-hidden bg-white">
+    <section id="colors" className="section-gap scroll-mt-[55px] overflow-hidden bg-white">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <SlideIn className="text-center">
           <h2 className="title-section text-mist">{title}</h2>

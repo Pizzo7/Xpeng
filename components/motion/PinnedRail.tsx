@@ -17,7 +17,7 @@ export function PinnedRail({
   id,
   intro,
   children,
-  offset = 64,
+  offset = 56,
   className = "",
 }: {
   id?: string;

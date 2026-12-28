@@ -109,10 +109,13 @@ export function NavDropdown({
         <span
           aria-hidden
           className={[
-            "pointer-events-none absolute -inset-x-1.5 bottom-0 h-[2px] origin-center bg-accent-bright transition-transform duration-300 ease-out",
-            active || open
+            "pointer-events-none absolute inset-x-0 top-1/2 mt-[15px] h-[2px] origin-center bg-accent-bright transition-transform duration-300 ease-out",
+            open
               ? "scale-x-100"
-              : "scale-x-0 group-hover:scale-x-100",
+              : active
+                // Only one line at a time: it makes way while another menu is in use.
+                ? "scale-x-100 group-hover/nav:scale-x-0"
+                : "scale-x-0 group-hover:scale-x-100",
           ].join(" ")}
         />
       </button>
@@ -126,7 +129,7 @@ export function NavDropdown({
         <div
           inert={!open}
           className={[
-            "pointer-events-none fixed inset-x-0 top-16 z-40 overflow-hidden pb-12 transition-[visibility] duration-500 motion-reduce:transition-none",
+            "pointer-events-none fixed inset-x-0 top-14 z-40 overflow-hidden pb-12 transition-[visibility] duration-500 motion-reduce:transition-none",
             open ? "visible" : "invisible",
           ].join(" ")}
         >
@@ -171,7 +174,7 @@ export function NavDropdown({
         <div
           inert={!open}
           className={[
-            "absolute left-1/2 top-full z-50 w-max min-w-[9rem] -translate-x-1/2 pt-3 transition-[clip-path,opacity,visibility] duration-[400ms] ease-in-out motion-reduce:transition-none",
+            "absolute left-1/2 top-full z-50 w-max min-w-[9rem] -translate-x-1/2 pt-1 transition-[clip-path,opacity,visibility] duration-[400ms] ease-in-out motion-reduce:transition-none",
             open
               ? "visible opacity-100 [clip-path:inset(0_-3rem_-4rem_-3rem)]"
               : "invisible opacity-0 [clip-path:inset(0_-3rem_100%_-3rem)]",

@@ -52,7 +52,7 @@ export function Header() {
           : "border-b border-black/10 bg-white text-mist",
       ].join(" ")}
     >
-      <div className="relative mx-auto flex h-[63px] w-full max-w-none items-center gap-2 px-4 sm:gap-3 sm:px-8 lg:gap-4 lg:px-10">
+      <div className="relative mx-auto flex h-[55px] w-full max-w-none items-center gap-2 px-4 sm:gap-3 sm:px-8 lg:gap-4 lg:px-10">
         <Link
           href="/"
           className="relative z-10 block min-w-0 shrink-0"
@@ -62,7 +62,7 @@ export function Header() {
         </Link>
 
         <nav
-          className="ml-14 hidden items-center gap-10 self-stretch lg:flex xl:ml-20 xl:gap-11"
+          className="group/nav ml-14 hidden items-center gap-10 self-stretch lg:flex xl:ml-20 xl:gap-11"
           aria-label="Main navigation"
         >
           {primaryNav.map((item) => (

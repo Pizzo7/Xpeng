@@ -9,7 +9,7 @@ export function AppSection() {
   if (!site.pages.app) return null;
 
   return (
-    <section id="app" className="scroll-mt-16 section-gap bg-panel-light px-5 sm:px-8 lg:px-10">
+    <section id="app" className="scroll-mt-14 section-gap bg-panel-light px-5 sm:px-8 lg:px-10">
       <div className="mx-auto grid max-w-[1100px] items-center gap-10 md:grid-cols-2 md:gap-16">
         <SlideIn from="left">
           <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-panel-cool to-ink-soft">

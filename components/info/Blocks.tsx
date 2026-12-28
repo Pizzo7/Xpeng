@@ -10,7 +10,7 @@ import { sideFor } from "@/lib/slide";
 import type { PageBlock, PageStat } from "@/lib/types";
 
 /** Height of the bar fixed at the top: the header, or the page menu on model pages. */
-const BARS = 64;
+const BARS = 56;
 
 export const wrap = "mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10";
 

@@ -38,7 +38,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
           controlClassName="bottom-5 left-5 sm:left-8 lg:left-10"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/5 to-black/75" />
-        <LoadIn delay={0.15} className="relative z-10 px-5 pt-[calc(64px+7vh)] text-center">
+        <LoadIn delay={0.15} className="relative z-10 px-5 pt-[calc(56px+7vh)] text-center">
           <h1 className="title-page">{page.fullName}</h1>
           <p className="mt-3 text-base sm:text-lg">{page.tagline}</p>
         </LoadIn>
@@ -65,7 +65,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
       <ColorStudio page={page} />
 
       {page.chapters.map((chapter) => (
-        <section key={chapter.id} id={chapter.id} className="scroll-mt-[63px]">
+        <section key={chapter.id} id={chapter.id} className="scroll-mt-[55px]">
           <div className={`section-gap bg-white ${chapter === page.chapters[0] ? "section-gap-joined" : ""}`}>
             <div className={`${wrap} grid gap-3 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16`}>
               <SlideIn from="left">
@@ -80,7 +80,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
         </section>
       ))}
 
-      <section id="specs" className="section-gap scroll-mt-[63px] bg-white">
+      <section id="specs" className="section-gap scroll-mt-[55px] bg-white">
         <div className={wrap}>
           <SlideIn from="left">
             <h2 className="title-section text-mist">Specifications</h2>

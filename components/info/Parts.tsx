@@ -97,7 +97,7 @@ export function Section({
   joined?: boolean;
 }) {
   return (
-    <section id={id} className={`section-gap scroll-mt-16 overflow-hidden ${joined ? "section-gap-joined" : ""} ${tone === "soft" ? "bg-ink-soft" : "bg-white"}`}>
+    <section id={id} className={`section-gap scroll-mt-14 overflow-hidden ${joined ? "section-gap-joined" : ""} ${tone === "soft" ? "bg-ink-soft" : "bg-white"}`}>
       <div className={wrap}>{children}</div>
     </section>
   );
