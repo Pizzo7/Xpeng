@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MediaFrame } from "@/components/model/MediaFrame";
@@ -116,7 +116,7 @@ export function PhotoCards({ items: all, columns: wanted = 3 }: { items: PhotoIt
         const card = (
           <article className="flex h-full flex-col overflow-hidden rounded-[2px] border border-black/10 bg-white">
             <div className={`relative overflow-hidden bg-panel ${columns === 2 ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
-              <Image
+              <Photo
                 src={imageUrl(item.image)}
                 alt=""
                 fill
@@ -185,7 +185,7 @@ export function Split({
     <div className="grid items-center gap-7 lg:grid-cols-2 lg:gap-14">
       <SlideIn from={flip ? "right" : "left"} className={flip ? "lg:order-2" : ""}>
         <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-panel">
-          <Image src={imageUrl(image)} alt="" fill sizes="(min-width: 1024px) 760px, 120vw" className="object-cover" />
+          <Photo src={imageUrl(image)} alt="" fill sizes="(min-width: 1024px) 760px, 120vw" className="object-cover" />
         </div>
       </SlideIn>
       <SlideIn from={flip ? "left" : "right"}>

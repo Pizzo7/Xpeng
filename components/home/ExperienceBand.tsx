@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
@@ -30,7 +30,7 @@ export function ExperienceBand({ title, body, image, cards: all }: HomeContent["
           <SlideIn from={sideFor(i, 3)} key={card.title}>
             <Link href={card.action.href} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden bg-panel">
-                <Image
+                <Photo
                   src={imageUrl(card.image)}
                   alt=""
                   fill

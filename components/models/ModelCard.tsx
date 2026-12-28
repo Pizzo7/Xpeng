@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { models } from "@/lib/data";
 import { imageUrl } from "@/lib/media";
@@ -25,7 +25,7 @@ export function ModelCard({ model, wide = false }: { model: CardModel; wide?: bo
         aria-hidden
         className={`relative block overflow-hidden bg-panel ${wide ? "aspect-[16/10] lg:aspect-auto lg:min-h-[480px]" : "aspect-[16/10]"}`}
       >
-        <Image
+        <Photo
           src={imageUrl(model.image)}
           alt=""
           fill

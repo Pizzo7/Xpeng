@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { ContactIntro, ContactTitle } from "@/components/contact/ContactIntro";
@@ -54,7 +54,7 @@ export default function ContactPage() {
   return (
     <div className="bg-white">
       <section className="relative flex min-h-[420px] items-end overflow-hidden bg-mist text-white md:h-[56vh]">
-        <Image src={imageUrl(content.image)} alt="" fill priority sizes={bandSizes} className="object-cover" />
+        <Photo src={imageUrl(content.image)} alt="" fill priority sizes={bandSizes} className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
         <div className={`${wrap} relative w-full pb-10 sm:pb-14`}>
           <Suspense fallback={<ContactTitle {...content.intro} />}>
@@ -96,6 +96,7 @@ export default function ContactPage() {
           </SlideIn>
           <SlideIn from="right" className="flex flex-col">
             <div className="relative min-h-[280px] flex-1 overflow-hidden rounded-[2px] bg-panel">
+              <p aria-hidden className="absolute inset-0 flex items-center justify-center text-[13px] text-mist/65">Loading map</p>
               <iframe
                 title={`Map of ${office.name}`}
                 src={office.mapEmbedUrl}

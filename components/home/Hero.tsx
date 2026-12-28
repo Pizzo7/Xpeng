@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { getModel, site } from "@/lib/data";
@@ -30,7 +30,7 @@ function SlideMedia({ slide, first }: { slide: Slide; first: boolean }) {
 
   return (
     <>
-      <Image
+      <Photo
         src={imageUrl(slide.image)}
         alt={getModel(slide.model).fullName}
         fill

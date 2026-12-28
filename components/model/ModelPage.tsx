@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { AppSection } from "@/components/home/AppSection";
 import { Blocks, Stats, wrap } from "@/components/info/Blocks";
@@ -151,7 +151,7 @@ export function ModelPage({ page }: { page: ModelPageData }) {
             {others.map((model, index) => (
               <SlideIn key={model.id} from={sideFor(index, 5)}>
                 <Link href={model.href} className="group block text-center">
-                  <Image
+                  <Photo
                     src={`/models/finder/${model.id}.webp`}
                     alt=""
                     width={1800}

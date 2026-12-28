@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { externalProps } from "@/lib/nav";
@@ -151,7 +151,7 @@ export function NavDropdown({
                       : "translate-y-4 opacity-0",
                   ].join(" ")}
                 >
-                  <Image
+                  <Photo
                     src={`/models/menu/${model.id}.webp`}
                     alt=""
                     width={190}

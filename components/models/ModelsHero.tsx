@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { models } from "@/lib/data";
 import { imageUrl } from "@/lib/media";
 
@@ -8,7 +8,7 @@ export function ModelsHero() {
   return (
     <section className="relative flex min-h-[56svh] items-end overflow-hidden bg-mist">
       {featured ? (
-        <Image
+        <Photo
           src={imageUrl(featured.image)}
           alt={`${featured.fullName} exterior`}
           fill

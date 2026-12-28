@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { useState } from "react";
 import { SlideIn } from "@/components/motion/SlideIn";
@@ -27,7 +27,7 @@ function Picture({
       className={`fade-rise group relative overflow-hidden rounded-[2px] bg-white/5 ${className}`}
       style={{ animationDelay: `${delay}s` }}
     >
-      <Image
+      <Photo
         src={imageUrl(shot.image, id)}
         alt={shot.label}
         fill

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { site } from "@/lib/data";
 import { imageUrl } from "@/lib/media";
@@ -13,7 +13,7 @@ export function AppSection() {
       <div className="mx-auto grid max-w-[1100px] items-center gap-10 md:grid-cols-2 md:gap-16">
         <SlideIn from="left">
           <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-panel-cool to-ink-soft">
-            <Image
+            <Photo
               src={imageUrl(image)}
               alt={imageAlt}
               fill
@@ -35,7 +35,7 @@ export function AppSection() {
                 rel="noopener noreferrer"
                 className="transition-opacity hover:opacity-80"
               >
-                <Image src="/app/appstore.png" alt="Download on the App Store" width={600} height={200} sizes="150px" className="h-11 w-auto" />
+                <Photo src="/app/appstore.png" alt="Download on the App Store" width={600} height={200} sizes="150px" className="h-11 w-auto" />
               </a>
             ) : null}
             {site.links.googlePlay ? (
@@ -45,7 +45,7 @@ export function AppSection() {
                 rel="noopener noreferrer"
                 className="transition-opacity hover:opacity-80"
               >
-                <Image src="/app/google-play.png" alt="Get it on Google Play" width={600} height={200} sizes="150px" className="h-11 w-auto" />
+                <Photo src="/app/google-play.png" alt="Get it on Google Play" width={600} height={200} sizes="150px" className="h-11 w-auto" />
               </a>
             ) : null}
           </div>

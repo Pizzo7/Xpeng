@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { useEffect, useRef, useState } from "react";
 import { useFilmsAllowed, usePrefersReducedMotion } from "@/lib/motion";
 import { imageUrl, videoUrl } from "@/lib/media";
@@ -71,7 +71,7 @@ export function MediaFrame({
 
   return (
     <>
-      <Image
+      <Photo
         src={imageUrl(media.image, id)}
         alt={alt}
         fill

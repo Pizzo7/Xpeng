@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { useCallback, useRef } from "react";
 import { useOnScroll } from "@/lib/motion";
 
@@ -35,7 +35,7 @@ export function ParallaxImage({
   return (
     <div ref={frameRef} className="absolute inset-0 overflow-hidden">
       <div ref={imageRef} className="absolute -inset-[10%]" style={{ transform: `translateY(-${DRIFT}%)` }}>
-        <Image src={src} alt={alt} fill sizes={sizes} className={className} />
+        <Photo src={src} alt={alt} fill sizes={sizes} className={className} />
       </div>
     </div>
   );

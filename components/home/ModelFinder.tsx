@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { useState } from "react";
 import { SlideIn } from "@/components/motion/SlideIn";
@@ -73,7 +73,7 @@ export function ModelFinder({ title, body }: TextBlock) {
             {active.name}
           </span>
           <div key={active.id} className="fade-from-side absolute inset-0">
-          <Image
+          <Photo
             src={`/models/finder/${active.id}.webp`}
             alt={`${active.fullName} preview`}
             fill

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { ActionLink } from "@/components/info/Parts";
 import { PinnedRail, RailCard } from "@/components/motion/PinnedRail";
 import { imageUrl } from "@/lib/media";
@@ -31,7 +31,7 @@ export function WhyBrand({ title, body, action, cards }: HomeContent["why"]) {
           body={card.body}
           number={i + 1}
           media={
-            <Image
+            <Photo
               src={imageUrl(card.image)}
               alt=""
               fill

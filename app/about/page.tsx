@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { Stats } from "@/components/info/Blocks";
 import { CtaBand, InfoHero, Notes, PhotoCards, Section, SectionIntro, Split } from "@/components/info/Parts";
@@ -58,7 +58,7 @@ export default function AboutPage() {
           {models.models.map((model, index) => (
             <SlideIn key={model.id} from={sideFor(index, 3)}>
               <Link href={model.href} className="group block text-center">
-                <Image src={`/models/finder/${model.id}.webp`} alt="" width={1800} height={605} sizes="(min-width: 1024px) 420px, 50vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-105" />
+                <Photo src={`/models/finder/${model.id}.webp`} alt="" width={1800} height={605} sizes="(min-width: 1024px) 420px, 50vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-105" />
                 <span className="mt-3 block text-lg font-semibold text-mist">{model.name}</span>
                 <span className="mt-0.5 block text-[13px] text-mist/65">{model.tagline}</span>
               </Link>

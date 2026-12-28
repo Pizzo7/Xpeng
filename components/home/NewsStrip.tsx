@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { site } from "@/lib/data";
 import { imageUrl } from "@/lib/media";
@@ -28,7 +28,7 @@ export function NewsStrip({ title, body, stories, joined = false }: HomeContent[
                 className="group block"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-panel">
-                  <Image
+                  <Photo
                     src={imageUrl(story.image)}
                     alt=""
                     fill

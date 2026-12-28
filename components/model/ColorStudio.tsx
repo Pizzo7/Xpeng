@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { useState } from "react";
 import { Swatches } from "@/components/model/Swatches";
 import { SlideIn } from "@/components/motion/SlideIn";
@@ -30,7 +30,7 @@ export function ColorStudio({ page }: { page: ModelPageData }) {
           </span>
           <div className="relative aspect-[1800/605]">
             {colors.map((color, index) => (
-              <Image
+              <Photo
                 key={color.name}
                 src={imageUrl(`studio/${color.image}`, page.id)}
                 alt={index === active ? `${page.fullName} in ${color.name}` : ""}

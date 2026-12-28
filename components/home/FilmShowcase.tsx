@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SlideIn } from "@/components/motion/SlideIn";
@@ -74,7 +74,7 @@ export function FilmShowcase({ title, body, items: films }: HomeContent["films"]
         <div className="mt-6 grid gap-4 sm:mt-7 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6">
           <SlideIn from="left">
             <div ref={stageRef} className="relative aspect-video overflow-hidden rounded-[2px] bg-black">
-              <Image
+              <Photo
                 key={`${film.model}-${film.file}`}
                 src={`/models/${film.model}/${film.file}.webp`}
                 alt={`${model.fullName}: ${film.title}`}
@@ -100,6 +100,13 @@ export function FilmShowcase({ title, body, items: films }: HomeContent["films"]
                 onEnded={() => show((active + 1) % films.length)}
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
               />
+              {/* The visitor chose a film that is still loading */}
+              {wanted && run && !playing ? (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute bottom-3 right-3 z-20 h-11 w-11 animate-spin rounded-full border-2 border-transparent border-t-white sm:bottom-4 sm:right-4"
+                />
+              ) : null}
               <button
                 type="button"
                 aria-label={run ? "Pause film" : "Play film"}
@@ -129,7 +136,7 @@ export function FilmShowcase({ title, body, items: films }: HomeContent["films"]
                       className={`group relative flex h-full w-full items-center gap-4 py-2.5 pr-2 lg:py-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${selected ? "bg-white/[0.07]" : "hover:bg-white/[0.04]"}`}
                     >
                       <span className="relative block aspect-video w-[104px] shrink-0 lg:w-[96px] overflow-hidden rounded-[2px]">
-                        <Image
+                        <Photo
                           src={`/models/${item.model}/${item.file}.webp`}
                           alt=""
                           fill

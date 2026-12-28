@@ -19,6 +19,7 @@ export function MapPlaceholder({ mapUrl, label, lat, lng }: MapPlaceholderProps)
   if (hasPin) {
     return (
       <div className="relative h-48 overflow-hidden bg-ink-muted sm:h-56">
+        <p aria-hidden className="absolute inset-0 flex items-center justify-center text-[13px] text-mist/65">Loading map</p>
         <iframe
           title={`Map, ${label}`}
           src={embedUrl(lat, lng)}

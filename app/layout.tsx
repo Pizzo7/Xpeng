@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageProgress } from "@/components/layout/PageProgress";
 import { CookieNotice } from "@/components/layout/CookieNotice";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { JsonLdOrganization } from "@/components/seo/JsonLdOrganization";
@@ -64,6 +65,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <PageProgress />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

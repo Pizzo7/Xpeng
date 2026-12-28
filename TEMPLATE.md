@@ -109,6 +109,8 @@ change its text and pictures.
 
   Films start after the page has loaded, and never for visitors who save data or prefer
   less motion.
+- **While loading:** pictures show a grey placeholder, and a thin bar in the `accentBright`
+  colour runs across the top while the next page loads. Nothing to set up.
 - **Limits:** `npm run check:site` warns about originals over 2 MB and films over 5 MB.
 - **Raw downloads** belong in `media-source/`, which is not committed or published.
 

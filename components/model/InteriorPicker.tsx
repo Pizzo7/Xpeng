@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { useState } from "react";
 import { Swatches } from "@/components/model/Swatches";
 import { imageUrl } from "@/lib/media";
@@ -13,7 +13,7 @@ export function InteriorPicker({ id, name, options }: { id: string; name: string
     <div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-panel sm:aspect-[2/1] sm:max-h-[72vh] sm:w-full">
         {options.map((option, index) => (
-          <Image
+          <Photo
             key={option.name}
             src={imageUrl(option.image, id)}
             alt={index === active ? `${name} interior in ${option.name}` : ""}

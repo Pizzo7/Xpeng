@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { imageUrl } from "@/lib/media";
 import type { HomeContent } from "@/lib/types";
@@ -16,7 +16,7 @@ function Tile({
 }) {
   return (
     <div className={`group relative overflow-hidden rounded-[2px] ${className}`}>
-      <Image
+      <Photo
         src={imageUrl(image)}
         alt=""
         fill
