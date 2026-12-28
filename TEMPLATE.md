@@ -17,6 +17,7 @@ so replace all of them on a new site.
 5. **Add your models** (see [Adding a model](#adding-a-model)) and remove the XPENG ones.
 6. **Write the homepage** in `site/home.json` and the other pages in `site/pages/`.
    Read every text. The warranty, range and charging figures in the example are XPENG's.
+   `legal.json` follows Ghanaian law and describes this site. Have it checked for each country.
 7. **Check it**: `npm run check:site` lists missing pictures, broken links and unknown models.
 8. **Remove the old media**: `npm run check:site -- --unused` lists files nothing uses.
 9. **Replace the browser icons**: `app/icon.png` and `app/apple-icon.png`.
@@ -64,7 +65,7 @@ Write `{brand}` in a content file and the site fills in the value from `site/con
 | `{siteName}`, `{company}`, `{distributor}` | XPENG Ghana, the company name, the distributor line |
 | `{country}` | Ghana |
 | `{citiesOr}`, `{citiesAnd}` | Accra, Takoradi or Kumasi |
-| `{phone}`, `{whatsapp}`, `{email}` | Contact details |
+| `{phone}`, `{whatsapp}`, `{email}`, `{address}` | Contact details |
 | `{tel}`, `{links.news}` | For `href` only: a phone link, or an address from `links` |
 
 A misspelled word stops the build and tells you where it is.

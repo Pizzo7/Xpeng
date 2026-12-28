@@ -376,7 +376,19 @@ export interface TechnologyPage {
   notes: string[];
 }
 
+export interface LegalSection {
+  /** Address of the section, e.g. /privacy#rights */
+  id: string;
+  title: string;
+  /** Paragraphs. A list inside it is shown as bullet points. */
+  body: (string | string[])[];
+}
+
 export interface LegalPage extends Page {
   headline: string;
-  body: string;
+  intro: string;
+  updated: string;
+  sections: LegalSection[];
+  /** Related documents, shown at the end */
+  links: (Action & { body: string })[];
 }

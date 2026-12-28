@@ -15,6 +15,7 @@ const config = configJson as unknown as {
   phone: string;
   whatsapp: string;
   email: string;
+  headOffice: { shortAddress: string };
   cities: string[];
   links: Record<string, string>;
 };
@@ -33,6 +34,7 @@ const words: Record<string, string> = {
   tel: `tel:${digits(config.phone)}`,
   whatsapp: config.whatsapp,
   email: config.email,
+  address: config.headOffice.shortAddress,
   ...Object.fromEntries(Object.entries(config.links).map(([key, url]) => [`links.${key}`, url])),
 };
 

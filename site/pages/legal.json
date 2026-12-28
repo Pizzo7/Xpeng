@@ -2,17 +2,261 @@
   "privacy": {
     "meta": {
       "title": "Privacy Policy",
-      "description": "Privacy policy for {siteName} customers and website visitors."
+      "description": "How {siteName} collects, uses and protects your personal information."
     },
     "headline": "Privacy Policy",
-    "body": "{siteName} respects your privacy. When you book a test drive, request a quote, or contact our team, we collect only the details needed to respond, such as your name, phone number, email, preferred city, and message.\n\nWe use this information to confirm appointments, share model information, and improve our customer experience. We do not sell your personal data. Access is limited to authorised staff and service partners who help fulfil your request.\n\nYou may ask us to update or delete your contact details by emailing {email}. This policy may be updated as our services grow; the latest version will always appear on this page."
+    "intro": "This page explains what personal information we collect, why we need it and what you can ask us to do with it.",
+    "updated": "28 December 2026",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "When this policy applies",
+        "body": [
+          "It covers this website, and the enquiries, test drives, showroom visits, sales and service that you arrange with us in {country}.",
+          "The {brand} App and the connected services in your car are run by {brand}, the manufacturer. {brand}'s own privacy policy covers those. Other websites that we link to have their own policies too."
+        ]
+      },
+      {
+        "id": "responsible",
+        "title": "Who is responsible for your information",
+        "body": [
+          "{company}, the {brand} distributor in {country}, decides how the information you give us is used. In this policy, \"we\" and \"us\" mean this company."
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "What we collect",
+        "body": [
+          "We collect what you choose to give us, and a small amount of technical information.",
+          [
+            "Contact details: your name, phone number and email address.",
+            "Your request: the model, city, showroom, date and time you choose, and your message.",
+            "Sales and service records, if you buy or service a car with us: for example your order, your vehicle identification number and the work done.",
+            "Technical information: your internet address, browser type and the pages requested, which web servers record to run and protect the site."
+          ],
+          "The contact form does not save your message on this website. It opens WhatsApp or your email app with the text ready, and you decide whether to send it."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "How we use it",
+        "body": [
+          [
+            "To answer your questions and prepare a quote.",
+            "To arrange and confirm test drives, visits and service.",
+            "To sell, deliver and look after your car.",
+            "To keep the records that the law requires.",
+            "To keep this website safe and working."
+          ],
+          "We use your information because you asked us for something, because we have an agreement with you, because the law requires it, or because you agreed. We send marketing messages only if you agree, and you can stop them at any time."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "How long we keep it, and how we protect it",
+        "body": [
+          "We keep your information for as long as we need it for the reasons above, or for as long as the law requires. After that we delete it or remove the details that identify you.",
+          "We take reasonable steps to protect it, and only people who need it for their work may use it. No system is perfectly secure. If something goes wrong with your information, we will act as the law requires.",
+          "If you sell your {brand}, please tell us, so that we do not contact you about a car you no longer own."
+        ]
+      },
+      {
+        "id": "transfers",
+        "title": "Information outside {country}",
+        "body": [
+          "Some of the services we use, such as email, WhatsApp and website hosting, may store information in other countries. When that happens, we remain responsible for handling your information as Ghanaian law requires."
+        ]
+      },
+      {
+        "id": "sharing",
+        "title": "Who we share it with",
+        "body": [
+          "We do not sell your personal information. We share it only when needed with:",
+          [
+            "our showrooms and service partners in {country}, to help with your request;",
+            "{brand}, for example for a warranty claim, a safety recall or technical support;",
+            "companies that provide our email, messaging, hosting and IT services;",
+            "the authorities, when the law requires it."
+          ]
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights",
+        "body": [
+          "Under the Data Protection Act, 2012 (Act 843) you can ask us to:",
+          [
+            "tell you what information we hold about you, and give you a copy;",
+            "correct it, or delete it when we no longer have a reason to keep it;",
+            "stop using it in a way that you object to;",
+            "stop sending you marketing."
+          ],
+          "Write to {email}. We may ask you to show who you are first. If you are not happy with our answer, you can complain to the Data Protection Commission of {country} at dataprotection.org.gh."
+        ]
+      },
+      {
+        "id": "children",
+        "title": "Children",
+        "body": [
+          "This website is meant for adults. We do not knowingly collect information from children. If you think a child has given us their details, tell us and we will delete them."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies and similar tools",
+        "body": [
+          "This website does not use advertising or tracking cookies. It saves one small note in your browser to remember that you closed the cookie message. You can remove it in your browser settings.",
+          "The maps on our contact and showroom pages come from OpenStreetMap. When a map loads, OpenStreetMap receives your internet address, as any website does."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes to this policy",
+        "body": [
+          "We may update this page. The date at the top shows the latest version. If a change is important, we will make it easy to notice."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact us",
+        "body": [
+          "{company}, {address}, {country}. Phone: {phone}. Email: {email}"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "href": "https://www.xpeng.com/policy",
+        "label": "{brand} global privacy policy",
+        "body": "For the {brand} App, your {brand} account and connected car services."
+      },
+      {
+        "href": "https://www.xpeng.com/cookie-policy",
+        "label": "{brand} global cookie policy",
+        "body": "For xpeng.com."
+      }
+    ]
   },
   "terms": {
     "meta": {
       "title": "Terms of Use",
-      "description": "Terms of use for the {siteName} website."
+      "description": "The rules for using the {siteName} website."
     },
     "headline": "Terms of Use",
-    "body": "By using the {siteName} website, you agree to browse model information, showroom details, and forms for personal enquiry purposes only.\n\nVehicle specifications, pricing, colours, and availability shown on this site are illustrative and may change. Final offers are confirmed by {siteName} in writing at the point of sale.\n\nContent on this site, including text, imagery, and branding, belongs to {siteName} or its licensors and may not be copied for commercial use without permission.\n\nFor sales, service, or ownership questions, contact our Accra Experience Centre or email {email}."
+    "intro": "These are the rules for using this website. They are separate from the contract you sign when you buy a car.",
+    "updated": "28 December 2026",
+    "sections": [
+      {
+        "id": "important",
+        "title": "Important information",
+        "body": [
+          "This website is run by {company}, the {brand} distributor in {country}. By using it, you accept these terms. If you do not agree with them, please do not use the site.",
+          "You must be 18 or older to book a test drive or make an agreement with us. We may update these terms, and the date at the top shows the latest version."
+        ]
+      },
+      {
+        "id": "cars",
+        "title": "Cars, prices and availability",
+        "body": [
+          "Pictures, colours, features, specifications and driving ranges are a guide. Many come from the manufacturer and may describe a version sold in another country. Cars for {country} can be different.",
+          "Nothing on this website is a final offer. The price, equipment and delivery time of your car are the ones we confirm in writing when you buy."
+        ]
+      },
+      {
+        "id": "test-drives",
+        "title": "Test drives",
+        "body": [
+          "A request on this website is not a confirmed booking. We will contact you to agree a time. You need a valid driving licence, and we may ask you to sign a short form before you drive."
+        ]
+      },
+      {
+        "id": "assistance",
+        "title": "Driving assistance",
+        "body": [
+          "Features such as XPILOT ASSIST and automatic parking help the driver. They do not replace the driver. Always follow the owner's manual and the rules of the road. Some features may not be available in {country}."
+        ]
+      },
+      {
+        "id": "account",
+        "title": "{brand} account and app",
+        "body": [
+          "You do not need an account to use this website. The {brand} App and {brand} account belong to {brand}, and {brand}'s own user agreement applies to them, including when you control your car from your phone."
+        ]
+      },
+      {
+        "id": "behaviour",
+        "title": "Using this website fairly",
+        "body": [
+          "Please give correct information, and use the site only for lawful purposes. You must not:",
+          [
+            "damage the site, overload it or try to get into parts that are not public;",
+            "send harmful software, spam or false requests;",
+            "use another person's details without their permission."
+          ]
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Text, pictures and trademarks",
+        "body": [
+          "The {brand} name, logo, pictures, films and texts belong to {brand}, to us or to others who let us use them. You may view and share pages for personal use. Ask us before you copy or use anything for business."
+        ]
+      },
+      {
+        "id": "links",
+        "title": "Links to other websites",
+        "body": [
+          "We link to other sites, such as xpeng.com, WhatsApp, app stores and maps. We do not control them and are not responsible for what they show or how they work."
+        ]
+      },
+      {
+        "id": "warranty",
+        "title": "No promise that the site is perfect",
+        "body": [
+          "We work to keep this website correct and available, but we cannot promise that it will always be complete, up to date or free of errors. The warranty on your car is a separate document, and these terms do not change it."
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "Our responsibility",
+        "body": [
+          "As far as the law allows, we are not responsible for losses that nobody could reasonably expect from using this website.",
+          "These terms do not remove any right that the law gives you as a consumer, and they do not limit our responsibility where the law does not allow it."
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Law and disagreements",
+        "body": [
+          "The laws of {country} apply to these terms. If you have a problem, please talk to us first, so that we can try to solve it. If we cannot, you may take the matter to the courts of {country} or to the authority responsible."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Your privacy",
+        "body": [
+          "Our Privacy Policy explains how we handle your personal information."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact us",
+        "body": [
+          "{company}, {address}, {country}. Phone: {phone}. Email: {email}"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "href": "/privacy",
+        "label": "Privacy Policy",
+        "body": "How we handle your information."
+      },
+      {
+        "href": "https://www.xpeng.com/user-agreement",
+        "label": "{brand} global user agreement",
+        "body": "For the {brand} App and your {brand} account."
+      }
+    ]
   }
 }

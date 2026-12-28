@@ -26,8 +26,8 @@ export function CookieNotice() {
         className="cookie-notice fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 z-[60] mx-auto max-w-xl rounded-sm border border-transparent bg-ink-soft/95 p-4 shadow-2xl backdrop-blur-md sm:left-6 sm:right-auto"
       >
         <p className="text-sm text-mist-dim leading-relaxed">
-          We use essential cookies to keep this site working. See our{" "}
-          <Link href="/privacy" className="text-mist hover:underline">
+          We use only what this site needs to work, and no tracking cookies. See our{" "}
+          <Link href="/privacy#cookies" className="text-mist hover:underline">
             Privacy Policy
           </Link>
           .
