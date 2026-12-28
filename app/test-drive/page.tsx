@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testDriveContent as content } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { confirmsByEmail } from "@/lib/test-drive-email";
 
 export const metadata = pageMetadata({ ...content.meta, path: "/test-drive" });
 
@@ -41,7 +42,7 @@ export default function TestDrivePage() {
             </div>
           </LoadIn>
           <Suspense fallback={<div className="min-h-[40rem]" />}>
-            <TestDriveFormWithParams />
+            <TestDriveFormWithParams confirmsByEmail={confirmsByEmail} />
           </Suspense>
           <div className="lg:hidden">{help}</div>
         </div>

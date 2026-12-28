@@ -373,6 +373,8 @@ export interface TestDriveContent extends Page, TextBlock {
   steps: string[];
   /** Above the phone and WhatsApp links */
   help: string;
+  /** The automatic email to the customer */
+  confirmation: { subject: string; title: string; body: string; next: string; ignore: string };
 }
 
 export interface TechnologyPage {

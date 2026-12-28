@@ -7,5 +7,12 @@
     "We contact you to confirm the exact time.",
     "Come to the showroom and drive."
   ],
-  "help": "Prefer to talk to someone?"
+  "help": "Prefer to talk to someone?",
+  "confirmation": {
+    "subject": "We received your {brand} test drive request",
+    "title": "Your request is with us",
+    "body": "Thank you for choosing to drive {aBrand}. We have received your request, and these are the details you sent us.",
+    "next": "Our team will contact you to confirm the exact time. Your visit is not final until then. To change anything, reply to this email or send us a message.",
+    "ignore": "You received this email because someone used your address to request a test drive on our website. If it was not you, you can ignore it."
+  }
 }

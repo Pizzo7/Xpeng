@@ -13,10 +13,9 @@ import Photo from "@/components/ui/Photo";
 import { LoadIn } from "@/components/motion/LoadIn";
 import { FieldShake } from "@/components/motion/FieldShake";
 import { models, site, whatsappLink } from "@/lib/data";
+import { longDate, times } from "@/lib/test-drive";
 
 const showroomCities = new Set(site.showrooms.map((room) => room.city));
-/** The team confirms the exact time, so the form only asks for the part of the day. */
-const times = ["Morning", "Afternoon", "Any time"];
 const SEND_TIMEOUT_MS = 25000;
 
 /** Today on the visitor's own calendar, as 2027-01-31. */
@@ -24,12 +23,6 @@ function today(): string {
   const now = new Date();
   const two = (value: number) => String(value).padStart(2, "0");
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-}
-
-function longDate(value: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-  }).format(new Date(`${value}T00:00:00Z`));
 }
 
 const schema = z
@@ -52,6 +45,7 @@ const schema = z
     preferredTime: z.string().min(1, "Please choose a time of day"),
     preferWhatsApp: z.boolean().optional(),
     message: z.string().max(3000, "Please use a shorter message").optional(),
+    fax: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (showroomCities.has(data.city) && !data.showroomId) {
@@ -92,10 +86,17 @@ function bookingLink(data: FormValues): string {
 
 type Status =
   | { name: "idle" | "sending" }
-  | { name: "sent"; data: FormValues }
+  | { name: "sent"; data: FormValues; confirmed: boolean }
   | { name: "failed"; data: FormValues; offline: boolean };
 
-export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) {
+export function TestDriveForm({
+  initialModel = "",
+  confirmsByEmail = false,
+}: {
+  initialModel?: string;
+  /** Customers who leave an email address get a copy of their booking. */
+  confirmsByEmail?: boolean;
+}) {
   const knownModel = models.models.some((model) => model.id === initialModel)
     ? initialModel
     : "";
@@ -125,6 +126,7 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
       preferredTime: "",
       preferWhatsApp: false,
       message: "",
+      fax: "",
     },
   });
 
@@ -165,7 +167,8 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
         signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
       if (!res.ok) throw new Error("Request failed");
-      setStatus({ name: "sent", data });
+      const { confirmed } = (await res.json()) as { confirmed?: boolean };
+      setStatus({ name: "sent", data, confirmed: Boolean(confirmed) });
       // Their contact details stay, in case they book a second car.
       reset({ ...data, model: "", preferredDate: "", preferredTime: "", message: "" });
     } catch {
@@ -189,6 +192,11 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
           Thank you, {data.name.split(/\s+/)[0]}. We will {data.preferWhatsApp ? "message you on WhatsApp" : "contact you"} at{" "}
           <span className="font-semibold text-mist">{data.phone}</span> to confirm the exact time. Your visit is not final until then.
         </p>
+        {status.confirmed ? (
+          <p className="mt-2 break-words text-sm leading-relaxed text-mist-dim">
+            We sent a copy to <span className="font-semibold text-mist">{data.email}</span>. If you do not see it, check your spam folder.
+          </p>
+        ) : null}
         <dl className="mt-5 divide-y divide-black/10 border-y border-black/10 text-sm">
           {summary(data).map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4 py-3">
@@ -356,6 +364,9 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
               error={errors.email?.message}
               {...register("email")}
             />
+            {confirmsByEmail && !errors.email ? (
+              <p className="mt-1.5 text-[13px] text-mist-dim">We will send you a copy of your booking.</p>
+            ) : null}
           </FieldShake>
           <FieldShake shake={Boolean(errors.message)}>
             <Textarea
@@ -364,6 +375,9 @@ export function TestDriveForm({ initialModel = "" }: { initialModel?: string }) 
               {...register("message")}
             />
           </FieldShake>
+          <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <input type="text" tabIndex={-1} autoComplete="off" {...register("fax")} />
+          </div>
         </fieldset>
 
         {status.name === "failed" ? (
